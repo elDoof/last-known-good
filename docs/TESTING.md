@@ -18,6 +18,10 @@ Read this first.
 - **No other graphics chip.** The claim of 60 frames a second on modest hardware rests on the low setting's margin here.
 - **The Windows build is unsigned**, so Windows warns at the first start.
 
+The updater was tried once for real on macOS: a signed 1.0.9 build found release 1.1.0 on GitHub, downloaded and checked it,
+swapped itself and started again with a valid signature. The same on Windows and Linux has not been tried; the shell script
+that Linux shares with macOS has tests, the PowerShell script for Windows has never been run.
+
 ## How to repeat it
 
 | Command | What it does |
