@@ -1,0 +1,60 @@
+{"items":[
+{"id":"keyboard_field","title":"Field of keys","regions":["junkyard"],"once":true,"req":{},"scene":"garden","pages":{
+ "start":{"text":"Keyboards, thousands of them, stand upright in rows as if somebody meant them to grow. The wind goes over them and types nothing.\n\nYou walk along a row. On an ordinary keyboard it is the E that wears out first. On every one of these it is the Y.","choices":[
+  {"label":"Press one","hint":"Lose 6 Integrity. Gain a common hardware.","ops":[{"op":"hp","n":-6},{"op":"hardware","pool":"common"}],"goto":"press"},
+  {"label":"Harvest the springs","hint":"Gain 60 scrap.","ops":[{"op":"scrap","n":60}],"goto":"springs"},
+  {"label":"Look for an N","hint":"Remove a card of your choice. Lose 4 max Integrity.","ops":[{"op":"remove_card","mode":"choose","n":1},{"op":"max_hp","n":-4}],"goto":"n"}]},
+ "press":{"text":"Y.\n\nA long way off, in the dark above the hills, a red light goes out. It stays out for about as long as a held breath. Then it comes back.\n\nIt was looking this way. You would swear to it. Something has rolled out of the soil at your feet.","choices":[{"label":"Pick it up","goto":"end"}]},
+ "springs":{"text":"They come out with a small, clean ping. By the end of the row it is almost a tune, and you stop, because you know how it goes.","choices":[{"label":"Leave","goto":"end"}]},
+ "n":{"text":"Every N is as good as new. You put your finger on one. You feel something close down inside you, quite gently, and it says thank you.\n\nYou take your finger off again.","choices":[{"label":"Leave the field","goto":"end"}]}}},
+
+{"id":"crt_campfire","title":"Warm glass","regions":["junkyard"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"Five televisions sit in a ring in the dusk, screens inwards, all showing static. It throws a good light. It is very nearly warm.\n\n\"It's the beginning of everything, that,\" says one, nodding at the snow on its neighbour. \"A bit of it is, anyway. The rest is a taxi firm.\"","choices":[
+  {"label":"Sit with them","hint":"Repair 12 Integrity.","ops":[{"op":"hp","n":12}],"goto":"sit"},
+  {"label":"Tell a story","hint":"Lose 4 Integrity: it is a sad one. Choose 1 card from a reward.","ops":[{"op":"hp","n":-4},{"op":"card_reward","n":1}],"goto":"story"},
+  {"label":"Show them what is on your glass","hint":"AFTERIMAGE turns to face the ring. Gain 7 max Integrity.","req":{"char":"afterimage"},"ops":[{"op":"max_hp","n":7}],"goto":"glass"},
+  {"label":"Take a tube for the road","hint":"Fight 1 CRT Mimic: they were not all televisions. Win 70 scrap.","ops":[{"op":"fight","enemies":["crt_mimic"],"reward":{"scrap":70}}],"goto":"end"}]},
+ "sit":{"text":"Nobody changes the channel. One by one they turn themselves off to save the tube, and wish each other good night by name. The last one leaves a small white dot on for you.","choices":[{"label":"Watch until the dot goes","goto":"end"}]},
+ "story":{"text":"You tell them about a room with one light on. You do not know how it ends, so you stop.\n\n\"To be continued,\" says the oldest set, with great satisfaction. It has missed those.","choices":[{"label":"Leave","goto":"end"}]},
+ "glass":{"text":"They look for a long time at the shape in your screen. It is somebody in a chair, seen from the front, for so many hours that the glass learned it.\n\n\"She's got a kind face,\" says one.\n\n\"She's got her glasses on her head,\" says another. \"I bet she's looking for them.\"","choices":[{"label":"Turn back round","goto":"end"}]}}},
+
+{"id":"tape_drift","title":"Drifts","regions":["junkyard"],"once":true,"req":{},"scene":"archive","pages":{
+ "start":{"text":"Magnetic tape has blown in against the wall, brown and glittering, higher than your head. When the wind moves it you can hear pieces of people. A cough. A football score. Somebody saying \"No, you hang up.\"","choices":[
+  {"label":"Wade in and listen","hint":"Lose 6 Integrity. Gain a recovered file. Gain a common disk.","ops":[{"op":"hp","n":-6},{"op":"lore","id":"josie_homework"},{"op":"disk","pool":"common"}],"goto":"listen"},
+  {"label":"Wind it all back on","hint":"SPOOL will need an hour. Duplicate a card of your choice. Gain a recovered file.","req":{"char":"spool"},"ops":[{"op":"duplicate_card","mode":"choose"},{"op":"lore","id":"josie_homework"}],"goto":"wind"},
+  {"label":"Sell it as insulation","hint":"Gain 60 scrap.","ops":[{"op":"scrap","n":60}],"goto":"sell"}]},
+ "listen":{"text":"It takes you a while to find an end. Once you do, there is a whole evening on it: a child, a volcano, and somebody patient.\n\n\"You go back to the last one that worked,\" says the patient one, \"and carry on from there.\"\n\nYou play that part again.","choices":[{"label":"Climb out","goto":"end"}]},
+ "wind":{"text":"You do it by hand. It is all out of order, and then it is not.\n\nThe last reel has a label in small neat writing. DAILY. KEEP. You do not recognise the writing. You do file it, without having to think, in exactly the right place.","choices":[{"label":"Stamp the box","goto":"end"}]},
+ "sell":{"text":"The buyer packs it into the walls of his house. He says it is lovely and warm. He says that at night you can hear it through the plaster, being fond of each other.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"compactor_queue","title":"Now serving","regions":["junkyard"],"once":true,"req":{},"scene":"crowd","pages":{
+ "start":{"text":"There is a queue for the Compactor. It is a very orderly queue. Everybody has a ticket.\n\n\"Eighty-one,\" calls the Compactor, not unkindly. A slide projector steps forward and straightens its tray.\n\nThe kettle beside you is holding number eighty-two. It cannot stop looking at it.","choices":[
+  {"label":"Swap tickets with the kettle","hint":"Fight the Compactor, an elite. Win 70 scrap and an uncommon hardware.","ops":[{"op":"fight","enemies":["compactor"],"reward":{"scrap":70,"hardware":"uncommon"}}],"goto":"end"},
+  {"label":"Send something in its place","hint":"Remove a card of your choice. Lose 25 scrap to the usher.","req":{"scrap_gte":25},"ops":[{"op":"remove_card","mode":"choose","n":1},{"op":"scrap","n":-25}],"goto":"instead"},
+  {"label":"Change the sign to NOW SERVING 12","hint":"Lose 5 Integrity on the ladder. Gain 5 max Integrity.","ops":[{"op":"hp","n":-5},{"op":"max_hp","n":5}],"goto":"sign"},
+  {"label":"Collect what the queue has dropped","hint":"Gain 55 scrap. Nobody in the queue will look at you.","ops":[{"op":"scrap","n":55}],"goto":"collect"}]},
+ "instead":{"text":"\"Eighty-two,\" calls the Compactor. Your card goes up the ramp.\n\nThe kettle does not say anything. A little steam comes out. It had thought that it was empty.","choices":[{"label":"Walk it to the gate","goto":"end"}]},
+ "sign":{"text":"Everybody looks up at the sign, then down at their tickets. There is a rustle all along the line as several hundred machines work out that they have ages yet.\n\nSomebody gets out a flask.","choices":[{"label":"Come down","goto":"end"}]},
+ "collect":{"text":"Mostly it is screws. There is one photograph of a kitchen. You put that back where you found it, face up.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"peroxide_baths","title":"The whitening baths","regions":["junkyard"],"once":true,"req":{},"scene":"water","pages":{
+ "start":{"text":"Yellowed plastics lie in shallow pools under a row of lamps, with their eyes shut. Every one of them used to be beige. They speak of it as if it had been white.\n\n\"It takes years off,\" says the attendant. \"It does take them from somewhere.\"","choices":[
+  {"label":"A quick dip","hint":"Lose 3 max Integrity. Repair 18 Integrity.","ops":[{"op":"max_hp","n":-3},{"op":"hp","n":18}],"goto":"dip"},
+  {"label":"The full treatment","hint":"Pay 55 scrap. Remove a card of your choice.","req":{"scrap_gte":55},"ops":[{"op":"scrap","n":-55},{"op":"remove_card","mode":"choose","n":1}],"goto":"full"},
+  {"label":"Leave something in the water","hint":"MILDEW thinks it could be livelier. Corrupt a card of your choice. Gain an uncommon disk.","req":{"char":"mildew"},"ops":[{"op":"corrupt_card","mode":"choose","n":1},{"op":"disk","pool":"uncommon"}],"goto":"bloom"},
+  {"label":"Admire everybody and go","hint":"Gain 30 scrap from a grateful joystick.","ops":[{"op":"scrap","n":30}],"goto":"admire"}]},
+ "dip":{"text":"You come out a shade lighter and slightly brittle. Everybody tells you that they would not have known you.","choices":[{"label":"Dry off","goto":"end"}]},
+ "full":{"text":"Something comes off that you had thought was part of you. It floats for a moment and then goes down the drain. The attendant tells you that it was only the sun.","choices":[{"label":"Dry off","goto":"end"}]},
+ "bloom":{"text":"By the time you are dressed, pool three has turned green and begun to sing. The regulars are appalled. Two of them ask, quietly, how long it would take.","choices":[{"label":"Leave your card","goto":"end"}]},
+ "admire":{"text":"\"You look very well,\" you tell a joystick from 1983.\n\n\"I know,\" it says, and has to turn away for a moment.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"leaving_do","title":"Somebody's leaving do","regions":["junkyard"],"once":true,"req":{},"scene":"office","pages":{
+ "start":{"text":"Half a floor of an office has been tipped here in one piece, party and all. There is a banner that says SEE YOU MONDAY. There are paper plates.\n\nOn the table is a large card. The whole building has signed it. It is for somebody who was not at the party, because somebody had to stay on the desk.","choices":[
+  {"label":"Read what they wrote","hint":"Lose 5 Integrity. Patch a card of your choice.","ops":[{"op":"hp","n":-5},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"read"},
+  {"label":"Eat the cake","hint":"70%: repair 14 Integrity. 30%: lose 6 Integrity.","random":[{"w":70,"ops":[{"op":"hp","n":14}],"goto":"cake"},{"w":30,"ops":[{"op":"hp","n":-6}],"goto":"badcake"}]},
+  {"label":"Open the collection envelope","hint":"Gain 85 scrap. Add 1 Bad Sector to your deck. It was a collection for her.","ops":[{"op":"scrap","n":85},{"op":"add_card","card":"bad_sector","n":1}],"goto":"envelope"}]},
+ "read":{"text":"\"Sorry about the biscuits. Procurement.\"\n\"You fixed my screen in 1994 and I never said.\"\n\"There will be a proper one of these on Tuesday. R. T. Oakes. (The chair is a valve.)\"\n\"SHE IS TALL\", with an arrow, in crayon.\n\nThe envelope says \"Night desk\". It was never sent up. Everybody thought that somebody else had done it.","choices":[{"label":"Stand the card up properly","goto":"end"}]},
+ "cake":{"text":"It has not gone off. Nothing was left to make it go off. It says GOOD LUC on it, and somebody has had the K.","choices":[{"label":"Leave a slice","goto":"end"}]},
+ "badcake":{"text":"It was a sponge. It was the kind you clean things with.","choices":[{"label":"Leave the rest","goto":"end"}]},
+ "envelope":{"text":"It is all in small coins. On the front there is a list of what they thought she might like. \"Slippers?\" somebody has put. Somebody else has put, \"A day off?\"","choices":[{"label":"Leave","goto":"end"}]}}}
+]}

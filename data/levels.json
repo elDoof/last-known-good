@@ -1,0 +1,12 @@
+{"items":[
+{"level":1,"name":"Mature product","desc":"Enemies have 8% more Integrity.","mods":[{"mod":"enemy_hp_pct","n":0.08}]},
+{"level":2,"name":"Maintenance mode","desc":"Enemies deal 8% more damage.","mods":[{"mod":"enemy_dmg_pct","n":0.08}]},
+{"level":3,"name":"End of sale","desc":"Vendors charge 15% more. You find 10% less scrap.","mods":[{"mod":"shop_discount","n":-0.15},{"mod":"scrap_pct","n":-0.1}]},
+{"level":4,"name":"Security fixes only","desc":"Elites have 15% more Integrity and deal 10% more damage.","mods":[{"mod":"elite_hp_pct","n":0.15},{"mod":"elite_dmg_pct","n":0.1}]},
+{"level":5,"name":"Extended support","desc":"Repairing at a Maintenance Bay restores 10 points less of your Integrity: 20%, not 30%.","mods":[{"mod":"rest_heal","n":-0.1}]},
+{"level":6,"name":"End of support","desc":"Bosses have 15% more Integrity and deal 10% more damage.","mods":[{"mod":"boss_hp_pct","n":0.15},{"mod":"boss_dmg_pct","n":0.1}]},
+{"level":7,"name":"Spare parts only","desc":"Start each run with 1 Bad Sector in your deck. You have 1 less disk slot.","mods":[{"mod":"start_junk","n":1},{"mod":"potion_slots","n":-1}]},
+{"level":8,"name":"Unsupported configuration","desc":"Start each run with 1 random corrupted card and 10% less of your Integrity. Each act has 1 more elite.","mods":[{"mod":"start_corrupt","n":1},{"mod":"start_hp_pct","n":-0.1},{"mod":"extra_elites","n":1}]},
+{"level":9,"name":"Obsolete","desc":"You overheat at 1 less Heat. You have 5 less max Integrity.","mods":[{"mod":"heat_cap","n":-1},{"mod":"max_hp","n":-5}]},
+{"level":10,"name":"Scheduled for disposal","desc":"Every enemy starts each fight with 1 Voltage. Enemies have a further 7% more Integrity.","mods":[{"mod":"enemy_start_voltage","n":1},{"mod":"enemy_hp_pct","n":0.07}]}
+]}

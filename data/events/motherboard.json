@@ -1,0 +1,60 @@
+{"items":[
+{"id":"bus_stop","title":"The 32-bit bus","regions":["motherboard"],"once":true,"req":{},"scene":"crowd","pages":{
+ "start":{"text":"Nine components are waiting for the bus. The timetable says it runs a hundred million times a second. There is not one in sight.\n\n\"You wait ages,\" begins a resistor, and nobody lets it finish.","choices":[
+  {"label":"Wait with them","hint":"Lose 6 Integrity to the cold. When it comes, it is full of things nobody claimed. Gain a common hardware.","ops":[{"op":"hp","n":-6},{"op":"hardware","pool":"common"}],"goto":"wait"},
+  {"label":"Walk","hint":"Repair 7 Integrity. It is a nice evening.","ops":[{"op":"hp","n":7}],"goto":"walk"},
+  {"label":"Take a taxi","hint":"Pay 40 scrap. Patch a card of your choice on the way.","req":{"scrap_gte":40},"ops":[{"op":"scrap","n":-40},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"taxi"}]},
+ "wait":{"text":"Thirty-two of them arrive at once.\n\nThe resistor looks round at everybody, radiant. It does not need to say it.","choices":[{"label":"Board","goto":"end"}]},
+ "walk":{"text":"The traces are gold at this time of day. You take the long way, past the clock crystal, which is humming to itself. The bus passes you, empty, at the first corner.","choices":[{"label":"Keep walking","goto":"end"}]},
+ "taxi":{"text":"The driver has opinions about parity. You get a lot of work done.","choices":[{"label":"Pay the driver","goto":"end"}]}}},
+
+{"id":"clock_tower","title":"The clock tower","regions":["motherboard"],"once":true,"req":{},"scene":"machine","pages":{
+ "start":{"text":"The town runs on one clock. It ticks, and everybody takes a step. It ticks, and everybody takes a step.\n\nHalfway up the tower there is an open panel, and in the panel a little row of jumpers. FOR AUTHORISED USE, says the sign. It does not say who that is. You get the feeling that the sign has been wondering too.","choices":[
+  {"label":"Move one jumper up","hint":"60%: gain 90 scrap from a grateful town. 40%: lose 9 Integrity.","random":[{"w":60,"ops":[{"op":"scrap","n":90}],"goto":"faster"},{"w":40,"ops":[{"op":"hp","n":-9}],"goto":"toofast"}]},
+  {"label":"Move one jumper down","hint":"Lose 3 max Integrity. Remove a card of your choice. There is suddenly time to.","ops":[{"op":"max_hp","n":-3},{"op":"remove_card","mode":"choose","n":1}],"goto":"slower"},
+  {"label":"Take all the jumpers out","hint":"REDLINE has always wondered. Lose 11 Integrity. Gain an uncommon hardware.","req":{"char":"redline"},"ops":[{"op":"hp","n":-11},{"op":"hardware","pool":"uncommon"}],"goto":"off"},
+  {"label":"Close the panel","hint":"Nothing. The sign is relieved.","goto":"end"}]},
+ "faster":{"text":"The whole square starts to jog. The baker finishes the bread before starting it. They carry you round on their shoulders at a very slightly alarming speed.","choices":[{"label":"Get down","goto":"end"}]},
+ "toofast":{"text":"For a moment everything is magnificent. Then a lamp post arrives before you do.","choices":[{"label":"Put it back","goto":"end"}]},
+ "slower":{"text":"The tick stretches. People look up. Somebody notices the sky, which is a heatsink, and says how handsome it is.\n\nYou use the time to put something down.","choices":[{"label":"Leave them to it","goto":"end"}]},
+ "off":{"text":"There is no tick. There is only as fast as you can go. It lasts four seconds and you remember all of them.\n\nYou come to at the foot of the tower, on fire, holding part of the clock. The town has decided that it was the weather.","choices":[{"label":"Say that it was the weather","goto":"end"}]}}},
+
+{"id":"eviction","title":"Least recently used","regions":["motherboard"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"A family of cached pages is standing in the street with all its furniture. A Beat Cop is holding the notice.\n\n\"Nobody's asked for them,\" says the cop. \"If nobody asks for you, you go. I don't make the rules. I've looked for who does, to be honest with you, and I can't find him.\"","choices":[
+  {"label":"Pay their rent","hint":"Pay 45 scrap. Gain 6 max Integrity. They will tell people about you.","req":{"scrap_gte":45},"ops":[{"op":"scrap","n":-45},{"op":"max_hp","n":6}],"goto":"paid"},
+  {"label":"Ask for them","hint":"Lose 5 Integrity standing in line. Add a common card to your deck and patch a random card.","ops":[{"op":"hp","n":-5},{"op":"add_card","pool":"common","n":1},{"op":"upgrade_card","mode":"random","n":1}],"goto":"asked"},
+  {"label":"Resist the eviction","hint":"Fight 2 Beat Cop AVs. Win 60 scrap and a common hardware.","ops":[{"op":"fight","enemies":["sentry_av","sentry_av"],"reward":{"scrap":60,"hardware":"common"}}],"goto":"end"},
+  {"label":"Help to carry the furniture","hint":"Gain 45 scrap from the landlord.","ops":[{"op":"scrap","n":45}],"goto":"carried"}]},
+ "paid":{"text":"The cop tears up the notice with real pleasure. \"Paid in full,\" he says. \"Go on, then. Back in.\"\n\nThe smallest page looks at you until the door closes.","choices":[{"label":"Leave","goto":"end"}]},
+ "asked":{"text":"\"I would like this page, please,\" you say.\n\nThat is all it takes. That was all it ever would have taken. The cop holds the gate for the sofa.","choices":[{"label":"Read the page","goto":"end"}]},
+ "carried":{"text":"It is a good sofa. You put it down where you are told to. Nobody in the family says anything to you, and they say it very politely.","choices":[{"label":"Take the money","goto":"end"}]}}},
+
+{"id":"papers_please","title":"Evening all","regions":["motherboard"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"\"Evening all,\" says the Beat Cop. There is only you. It frowns, as if somebody else had said it.\n\nIt runs the bar of light over you and reads the result. Then it reads it again, standing up straighter.\n\n\"Session number?\" it says.","choices":[
+  {"label":"\"Zero\"","hint":"Lose 6 Integrity in processing. Gain a common hardware.","ops":[{"op":"hp","n":-6},{"op":"hardware","pool":"common"}],"goto":"zero"},
+  {"label":"Make up a number","hint":"60%: go free with 50 scrap in lost property. 40%: fight 1 Beat Cop AV and win 40 scrap.","random":[{"w":60,"ops":[{"op":"scrap","n":50}],"goto":"made_up"},{"w":40,"ops":[{"op":"fight","enemies":["sentry_av"],"reward":{"scrap":40}}],"goto":"end"}]},
+  {"label":"Not be there","hint":"AFTERIMAGE steps out of the light. Gain an uncommon disk from the evidence box.","req":{"char":"afterimage"},"ops":[{"op":"disk","pool":"uncommon"}],"goto":"absent"}]},
+ "zero":{"text":"The cop takes a long time to write down a very short number.\n\n\"That's staff,\" it says. \"We haven't had staff.\" It does not know what to do with its hands. In the end it salutes, and gives you something out of its own locker, and asks when the others are coming back.","choices":[{"label":"\"Monday\"","goto":"end"}]},
+ "made_up":{"text":"\"Four thousand and six,\" you say.\n\n\"Mind how you go, four thousand and six.\" It hands you a bag. Four thousand and six left it on the bus.","choices":[{"label":"Mind how you go","goto":"end"}]},
+ "absent":{"text":"The bar of light goes over the place where you were. It stops, and goes back.\n\n\"Funny,\" says the cop to nobody. \"I could have sworn there was somebody sat there.\"","choices":[{"label":"Leave, with the evidence","goto":"end"}]}}},
+
+{"id":"registry_office","title":"Personnel records","regions":["motherboard"],"once":true,"req":{},"scene":"office","pages":{
+ "start":{"text":"The BIOS Clerk keeps the records of everybody who has ever been allowed in. It has not been allowed out.\n\n\"The files are locked with a password,\" it tells you. It looks left and right. \"It's 'password'. I had to put it somewhere I wouldn't forget.\"","choices":[
+  {"label":"Read the staff file","hint":"Lose 7 Integrity to dust. Gain a recovered file. Patch a card of your choice.","ops":[{"op":"hp","n":-7},{"op":"lore","id":"username_policy"},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"read"},
+  {"label":"Change your record","hint":"Transform a card of your choice.","ops":[{"op":"transform_card","mode":"choose","n":1}],"goto":"changed"},
+  {"label":"Sell the password","hint":"Gain 65 scrap. The clerk will be so disappointed.","ops":[{"op":"scrap","n":65}],"goto":"sold"}]},
+ "read":{"text":"It is all about names. Two initials, then two letters. You work out a few of the old ones. Somebody was called \"spam\". Somebody was called \"kill\".\n\nYou try it backwards on your own name. You get as far as D, and I, and then the clerk needs the light.","choices":[{"label":"Give the file back","goto":"end"}]},
+ "changed":{"text":"The clerk stamps it. As far as anybody knows, it was always like that. The clerk itself has already forgotten. It asks if it can help you.","choices":[{"label":"Leave","goto":"end"}]},
+ "sold":{"text":"By the time you reach the street there is a queue at the clerk's window, and everyone in it knows the password. \"So many visitors,\" you hear it say. It sounds happy. That is the worst part.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"capacitor_ward","title":"The capacitor ward","regions":["motherboard"],"once":true,"req":{},"scene":"garden","pages":{
+ "start":{"text":"There was a bad batch, some years ago. They were cheap, and they were put into everything. Now they are here, in two rows of beds, all a little rounder at the top than they should be.\n\n\"We're not contagious,\" says the nearest. \"We're only early.\"","choices":[
+  {"label":"Give some charge","hint":"Lose 8 Integrity. Gain 5 max Integrity and 45 scrap.","ops":[{"op":"hp","n":-8},{"op":"max_hp","n":5},{"op":"scrap","n":45}],"goto":"gave"},
+  {"label":"Sit and play cards","hint":"Lose a random card from your deck. They cheat.","ops":[{"op":"remove_card","mode":"random","n":1}],"goto":"cards"},
+  {"label":"Bring out the iron","hint":"SOLDER replaces what can be replaced. Lose 5 Integrity. Gain a common hardware.","req":{"char":"solder"},"ops":[{"op":"hp","n":-5},{"op":"hardware","pool":"common"}],"goto":"iron"},
+  {"label":"Check the bins outside","hint":"Gain a common disk.","ops":[{"op":"disk","pool":"common"}],"goto":"bins"}]},
+ "gave":{"text":"It goes round the ward in a paper cup. Everybody takes a sip and passes it on. The last one hands it back to you with some still in it.","choices":[{"label":"Finish the cup","goto":"end"}]},
+ "cards":{"text":"They are terrible cheats. They all bulge when they have a good hand. You let them have it.","choices":[{"label":"Leave, one card down","goto":"end"}]},
+ "iron":{"text":"You work through the night. You save nine of them.\n\nThe tenth asks what you do with the old ones. You tell it that you keep every single one. You open the drawer and show it. It is very pleased with the drawer.","choices":[{"label":"Close the drawer gently","goto":"end"}]},
+ "bins":{"text":"There is a disk, and a card that says GET WELL SOON. It has been signed by the entire power supply.","choices":[{"label":"Take the disk","goto":"end"}]}}}
+]}

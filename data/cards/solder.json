@@ -1,0 +1,155 @@
+{"items":[
+
+{"id":"solder_strike","name":"Percussive Maintenance","char":"solder","type":"exploit","rarity":"starter","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":6}],
+ "up":{"ops":[{"op":"damage","n":9}]},
+ "flavor":"Step one: hit it. Step two: hit it knowingly."},
+
+{"id":"solder_block","name":"Anti-Static Mat","char":"solder","type":"utility","rarity":"starter","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":5}],
+ "up":{"ops":[{"op":"firewall","n":8}]},
+ "flavor":"Please ground yourself. Emotionally, too."},
+
+{"id":"solder_sig1","name":"Receipt Printer","char":"solder","type":"peripheral","rarity":"starter","cost":1,"size":1,"charges":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"damage","n":4,"target":"random"}]}],
+ "up":{"triggers":[{"on":"turn_end","ops":[{"op":"damage","n":6,"target":"random"}]}]},
+ "flavor":"Every shot is itemised. Please retain for your records."},
+
+{"id":"solder_sig2","name":"Power Cycle","char":"solder","type":"utility","rarity":"starter","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":4},{"op":"recharge","n":1},{"op":"run_tasks","n":1,"kind":"any"}],
+ "up":{"ops":[{"op":"firewall","n":7},{"op":"recharge","n":1},{"op":"run_tasks","n":1,"kind":"any"}]},
+ "flavor":"Off. Count to ten. On. Nobody has ever counted to ten."},
+
+{"id":"loopback_plug","name":"Loopback Plug","char":"solder","type":"peripheral","rarity":"common","cost":1,"size":1,"charges":4,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"exploit_hit","ops":[{"op":"hurt","n":4,"target":"enemy"}]}],
+ "up":{"triggers":[{"on":"exploit_hit","ops":[{"op":"hurt","n":6,"target":"enemy"}]}]},
+ "flavor":"Whatever you send comes straight back out, slightly angrier."},
+
+{"id":"box_fan","name":"Box Fan","char":"solder","type":"peripheral","rarity":"common","cost":1,"size":1,"charges":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"firewall","n":4},{"op":"heat","n":-1}]}],
+ "up":{"triggers":[{"on":"turn_end","ops":[{"op":"firewall","n":5},{"op":"heat","n":-2}]}]},
+ "flavor":"Approved cooling solution. Approved by whoever left the side panel off."},
+
+{"id":"surge_protector","name":"Surge Protector","char":"solder","type":"peripheral","rarity":"common","cost":1,"size":1,"charges":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"hit_taken","ops":[{"op":"hurt","n":5,"target":"enemy"}]}],
+ "on_end":[{"op":"firewall","n":3}],
+ "up":{"triggers":[{"on":"hit_taken","ops":[{"op":"hurt","n":7,"target":"enemy"}]}],"on_end":[{"op":"firewall","n":5}]},
+ "flavor":"The warranty covers connected equipment. You are connected equipment."},
+
+{"id":"safely_remove_hardware","name":"Safely Remove Hardware","char":"solder","type":"utility","rarity":"common","cost":0,"target":"none","keywords":[],
+ "ops":[{"op":"end_tasks","mode":"choose","then":[{"op":"draw","n":2}]}],
+ "up":{"ops":[{"op":"end_tasks","mode":"choose","then":[{"op":"draw","n":2},{"op":"firewall","n":5}]}]},
+ "flavor":"The device is in use. By whom, it will not say."},
+
+{"id":"bad_capacitor","name":"Bad Capacitor","char":"solder","type":"process","rarity":"common","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"firewall","n":2}]}],
+ "on_end":[{"op":"damage","n":6,"target":"all"}],
+ "up":{"on_end":[{"op":"damage","n":9,"target":"all"}]},
+ "flavor":"Holds a charge and a grudge. End Task releases both."},
+
+{"id":"daisy_chain","name":"Daisy Chain","char":"solder","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":{"base":5,"x":2,"per":"running"}}],
+ "up":{"ops":[{"op":"damage","n":{"base":6,"x":3,"per":"running"}}]},
+ "flavor":"Terminate both ends. The cable, ideally."},
+
+{"id":"clean_desk_policy","name":"Clean Desk Policy","char":"solder","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":{"base":5,"x":1,"per":"ram_free"}}],
+ "up":{"ops":[{"op":"firewall","n":{"base":6,"x":2,"per":"ram_free"}}]},
+ "flavor":"A clear desk is a secure desk. An empty one is a redundancy."},
+
+{"id":"drop_test","name":"Drop Test","char":"solder","type":"exploit","rarity":"common","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":14},{"op":"recharge","n":1}],
+ "up":{"ops":[{"op":"damage","n":19},{"op":"recharge","n":1}]},
+ "flavor":"Rated to one metre. The desk is higher than that."},
+
+{"id":"parts_drawer","name":"Parts Drawer","char":"solder","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"add_card","pool":"peripheral","n":1,"to":"hand","free":true,"volatile":true}],
+ "up":{"ops":[{"op":"add_card","pool":"peripheral","n":1,"to":"hand","free":true,"volatile":true,"upgraded":true}]},
+ "flavor":"Forty compartments. All of them are labelled MISC."},
+
+{"id":"matched_pair","name":"Matched Pair","char":"solder","type":"utility","rarity":"common","cost":1,"target":"none","keywords":["delete"],
+ "ops":[{"op":"ram","n":1},{"op":"firewall","n":5}],
+ "up":{"ops":[{"op":"ram","n":1},{"op":"firewall","n":5},{"op":"draw","n":1}]},
+ "flavor":"Two identical memory modules. Only one of them works. Do not tell them which."},
+
+{"id":"uninterruptible_supply","name":"Uninterruptible Supply","char":"solder","type":"process","rarity":"uncommon","cost":2,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","ops":[{"op":"recharge","n":1}]}],
+ "up":{"cost":1},
+ "flavor":"Has been beeping since the last day. Nobody has asked why."},
+
+{"id":"interrupt_request","name":"Interrupt Request","char":"solder","type":"utility","rarity":"uncommon","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"run_tasks","n":1,"kind":"any"},{"op":"if","cond":{"overclocked":true},"then":[{"op":"recharge","n":1},{"op":"run_tasks","n":1,"kind":"any"}],"else":[]}],
+ "up":{"cost":0},
+ "flavor":"There are sixteen of these. The sound card has taken nine."},
+
+{"id":"line_printer","name":"Line Printer","char":"solder","type":"peripheral","rarity":"uncommon","cost":2,"size":2,"charges":4,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"damage","n":5,"target":"all"}]}],
+ "on_end":[{"op":"damage","n":5,"target":"all"}],
+ "up":{"triggers":[{"on":"turn_end","ops":[{"op":"damage","n":7,"target":"all"}]}],"on_end":[{"op":"damage","n":7,"target":"all"}]},
+ "flavor":"Six hundred lines a minute. Hearing protection sold separately, then discontinued."},
+
+{"id": "killall", "name": "Killall", "char": "solder", "type": "exploit", "rarity": "uncommon", "cost": 1, "target": "enemy", "keywords": [], "ops": [{"op": "end_tasks", "mode": "all", "then": [{"op": "damage", "n": 10, "target": "enemy"}]}], "up": {"ops": [{"op": "end_tasks", "mode": "all", "then": [{"op": "damage", "n": 14, "target": "enemy"}]}]}, "flavor": "Read the manual page first. It means something different here."},
+
+{"id":"exit_handler","name":"Exit Handler","char":"solder","type":"process","rarity":"uncommon","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"task_ended","ops":[{"op":"hurt","n":4,"target":"all"}]}],
+ "up":{"triggers":[{"on":"task_ended","ops":[{"op":"hurt","n":6,"target":"all"}]}]},
+ "flavor":"Every program gets one last thing to say. Most of them shout it."},
+
+{"id":"hot_spare","name":"Hot Spare","char":"solder","type":"process","rarity":"uncommon","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[],
+ "on_end":[{"op":"cpu","n":1},{"op":"retrieve","from":"discard","n":1,"mode":"choose","to":"hand","filter":{"type":"peripheral"}}],
+ "stored":[{"on":"task_ended","ops":[{"op":"firewall","n":3}]}],
+ "up":{"on_end":[{"op":"cpu","n":1},{"op":"retrieve","from":"discard","n":2,"mode":"choose","to":"hand","filter":{"type":"peripheral"}}]},
+ "flavor":"Spun up, idle, waiting for a colleague to fail. Sends flowers."},
+
+{"id": "bench_supply", "name": "Bench Supply", "char": "solder", "type": "process", "rarity": "uncommon", "cost": 2, "size": 1, "target": "none", "keywords": [], "ops": [], "triggers": [{"on": "turn_start", "ops": [{"op": "cpu", "n": 1}, {"op": "heat", "n": 1}]}], "up": {"cost": 1}, "flavor": "The current limit knob is decorative."},
+
+{"id":"forklift_upgrade","name":"Forklift Upgrade","char":"solder","type":"exploit","rarity":"uncommon","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":{"base":8,"x":3,"per":"ram_used"}}],
+ "up":{"ops":[{"op":"damage","n":{"base":10,"x":4,"per":"ram_used"}}]},
+ "flavor":"The migration plan is a forklift. The rollback plan is also a forklift."},
+
+{"id":"raised_floor","name":"Raised Floor","char":"solder","type":"process","rarity":"uncommon","cost":2,"size":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"firewall","n":9},{"op":"heat","n":-1}]}],
+ "up":{"triggers":[{"on":"turn_end","ops":[{"op":"firewall","n":12},{"op":"heat","n":-1}]}]},
+ "flavor":"Lift a tile. Cables, a screwdriver, a sandwich from 1994."},
+
+{"id":"pick_and_place","name":"Pick-and-Place Machine","char":"solder","type":"process","rarity":"rare","cost":2,"size":2,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","ops":[{"op":"add_card","pool":"peripheral","n":1,"to":"hand","free":true,"volatile":true}]}],
+ "up":{"triggers":[{"on":"turn_start","ops":[{"op":"add_card","pool":"peripheral","n":1,"to":"hand","free":true,"volatile":true,"upgraded":true}]}]},
+ "flavor":"Nine thousand parts an hour, for a product line that ended decades ago."},
+
+{"id":"ship_of_theseus","name":"Ship of Theseus","char":"solder","type":"process","rarity":"rare","cost":2,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"task_ended","ops":[{"op":"draw","n":1}]},{"on":"task_ended","every":2,"ops":[{"op":"cpu","n":1}]}],
+ "up":{"cost":1},
+ "flavor":"New board, new drive, new case. Same computer. Do not argue with it."},
+
+{"id":"big_iron","name":"Big Iron","char":"solder","type":"process","rarity":"rare","cost":3,"size":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_end","ops":[{"op":"damage","n":{"base":0,"x":3,"per":"ram_used"},"target":"all"},{"op":"heat","n":2}]}],
+ "up":{"triggers":[{"on":"turn_end","ops":[{"op":"damage","n":{"base":0,"x":4,"per":"ram_used"},"target":"all"},{"op":"heat","n":2}]}]},
+ "flavor":"They built the room around it. Then the building. Then the town."},
+
+{"id":"power_on_self_test","name":"Power-On Self-Test","char":"solder","type":"utility","rarity":"rare","cost":-1,"target":"none","keywords":[],
+ "ops":[{"op":"recharge","n":{"base":0,"x":1,"per":"x_cpu"}},{"op":"run_tasks","n":{"base":0,"x":1,"per":"x_cpu"},"kind":"any"}],
+ "up":{"ops":[{"op":"recharge","n":{"base":1,"x":1,"per":"x_cpu"}},{"op":"run_tasks","n":{"base":1,"x":1,"per":"x_cpu"},"kind":"any"}]},
+ "flavor":"One short beep means everything is fine. It has never been one short beep."},
+
+{"id":"swap_partition","name":"Swap Partition","char":"solder","type":"utility","rarity":"rare","cost":1,"target":"none","keywords":["delete"],
+ "ops":[{"op":"ram","n":3},{"op":"add_card","pool":"junk","n":2,"to":"draw"}],
+ "up":{"ops":[{"op":"ram","n":3},{"op":"add_card","pool":"junk","n":1,"to":"draw"}]},
+ "flavor":"It is memory in the sense that a skip is a wardrobe."}
+
+]}

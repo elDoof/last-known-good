@@ -1,0 +1,1312 @@
+{
+ "items": [
+  {
+   "id": "kernel_priest",
+   "name": "Kernel Priest",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    72,
+    81
+   ],
+   "moves": {
+    "sermon": {
+     "name": "Sermon from ring zero",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      },
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      }
+     ],
+     "say": "Let us trap."
+    },
+    "excommunicate": {
+     "name": "Excommunicate",
+     "ops": [
+      {
+       "op": "end_tasks",
+       "mode": "random"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ]
+    },
+    "tithe": {
+     "name": "Tithe of cycles",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      },
+      {
+       "op": "cpu_next",
+       "n": -1
+      }
+     ],
+     "say": "Give freely."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "sermon",
+     "excommunicate",
+     "tithe"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "task_started",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Believes only root may run anything. Each task you start gives it 2 Voltage and something to talk about. Then it ends the task."
+  },
+  {
+   "id": "tape_angel",
+   "name": "Tape Angel",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    74,
+    83
+   ],
+   "moves": {
+    "unspool": {
+     "name": "Unspool",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 3
+      }
+     ]
+    },
+    "wing": {
+     "name": "Reel wing",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 15
+      }
+     ]
+    },
+    "cue": {
+     "name": "Cue the tape",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "next": "rewind",
+     "wind_up": true,
+     "say": "Be kind."
+    },
+    "rewind": {
+     "name": "Rewind",
+     "ops": [
+      {
+       "op": "heal",
+       "n": 30,
+       "target": "all_allies"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "wing",
+     "unspool",
+     "cue"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Remembers every fight and prefers the beginning. Every 4th turn it rewinds, and its whole side heals 30. Finish something before then, or jam the reel with Lag."
+  },
+  {
+   "id": "punchcard_oracle",
+   "name": "Punchcard Oracle",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    48,
+    55
+   ],
+   "moves": {
+    "foresee_violence": {
+     "name": "Foresee violence",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "exploits_played",
+        "gte": 3
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 19
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 6
+        }
+       ]
+      }
+     ],
+     "say": "You will play three exploits."
+    },
+    "foresee_caution": {
+     "name": "Foresee caution",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "utilities_played",
+        "gte": 2
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 17
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 6
+        }
+       ]
+      }
+     ],
+     "say": "You will play two utilities."
+    },
+    "shuffle_cards": {
+     "name": "Do not fold or spindle",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 9
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "foresee_violence",
+     "foresee_caution",
+     "shuffle_cards"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "It announces what you will do next. If you do it, the prophecy hits for 20 or 18. If you do not, it does 6 and has a small crisis of faith."
+  },
+  {
+   "id": "legacy_titan",
+   "name": "Legacy Titan",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    138,
+    152
+   ],
+   "moves": {
+    "tick_over": {
+     "name": "Tick over",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 16,
+        "x": 2,
+        "per": "turn",
+        "max": 34
+       }
+      }
+     ],
+     "say": "Running since 1961."
+    },
+    "brace": {
+     "name": "Refuse migration",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 18,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ]
+    },
+    "bellow": {
+     "name": "Core dump",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 9,
+        "x": 1,
+        "per": "turn",
+        "max": 18
+       },
+       "times": 2
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "tick_over",
+     "brace",
+     "bellow"
+    ]
+   },
+   "triggers": [],
+   "start": [
+    {
+     "op": "status",
+     "id": "hardened",
+     "n": 18,
+     "target": "self"
+    }
+   ],
+   "desc": "Nobody knows what it does, and everyone is afraid to turn it off. No single hit moves it by more than 18. It hits 2 harder each turn. Bring many hits, and bring them soon."
+  },
+  {
+   "id": "null_pointer",
+   "name": "Null",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    40,
+    48
+   ],
+   "moves": {
+    "deref": {
+     "name": "Dereference",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      }
+     ]
+    },
+    "nothing": {
+     "name": "Nothing",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5
+      },
+      {
+       "op": "status",
+       "id": "leaky",
+       "n": 2,
+       "target": "enemy"
+      }
+     ],
+     "say": "."
+    },
+    "segfault": {
+     "name": "Segfault",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 3
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "deref": 2,
+     "nothing": 1,
+     "segfault": 2
+    },
+    "no_repeat": 1,
+    "first": "deref"
+   },
+   "triggers": [
+    {
+     "on": "enemy_turn_start",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "not": {
+         "self_has": "phase"
+        }
+       },
+       "then": [
+        {
+         "op": "status",
+         "id": "phase",
+         "n": 2,
+         "target": "self"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [
+    {
+     "op": "status",
+     "id": "phase",
+     "n": 2,
+     "target": "self"
+    }
+   ],
+   "desc": "There is nothing there, and it is pointing at you. The first 2 hits each turn pass through. Throw it something you do not mind losing, or use Infection, which does not need to aim."
+  },
+  {
+   "id": "blinken_choir",
+   "name": "Blinken Choir",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    42,
+    50
+   ],
+   "moves": {
+    "harmony": {
+     "name": "Harmony",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 3,
+        "x": 2,
+        "per": "enemies",
+        "max": 11
+       }
+      }
+     ]
+    },
+    "hum": {
+     "name": "Hum",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "all_allies"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ]
+    },
+    "crescendo": {
+     "name": "Crescendo",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 1,
+        "x": 1,
+        "per": "enemies",
+        "max": 5
+       },
+       "times": 3
+      }
+     ],
+     "say": "Ahh."
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "harmony": 3,
+     "hum": 1,
+     "crescendo": 2
+    },
+    "no_repeat": 1,
+    "first": "harmony"
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "A wall of lamps singing the status of systems long since removed. Every voice on their side makes each of them louder. A solo is only 5 damage."
+  },
+  {
+   "id": "watchdog",
+   "name": "Watchdog",
+   "region": "mainframe",
+   "tier": "normal",
+   "hp": [
+    70,
+    81
+   ],
+   "moves": {
+    "growl": {
+     "name": "Three",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "3."
+    },
+    "bristle": {
+     "name": "Two",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      },
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ],
+     "say": "2."
+    },
+    "last_second": {
+     "name": "One",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "next": "timeout",
+     "wind_up": true,
+     "say": "1."
+    },
+    "timeout": {
+     "name": "Timeout",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 36
+      }
+     ]
+    },
+    "sit": {
+     "name": "Good dog",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "say": "Timer reset."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "growl",
+     "bristle",
+     "last_second"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "hit_taken",
+     "ops": [
+      {
+       "op": "next",
+       "move": "sit"
+      }
+     ],
+     "every": 5
+    }
+   ],
+   "start": [],
+   "desc": "Counts down from three and bites whatever has stopped responding. Every 5th hit it takes is proof that you are alive, and the timer resets. Any hit counts, even small ones. It wants to be reassured."
+  },
+  {
+   "id": "root_guardian",
+   "name": "Root Guardian",
+   "region": "mainframe",
+   "tier": "elite",
+   "hp": [
+    228,
+    246
+   ],
+   "moves": {
+    "challenge": {
+     "name": "Who goes there",
+     "ops": [
+      {
+       "op": "status",
+       "id": "encrypted",
+       "n": 2,
+       "target": "enemy"
+      },
+      {
+       "op": "damage",
+       "n": 23
+      }
+     ],
+     "say": "State your user ID."
+    },
+    "swipe": {
+     "name": "Swipe card",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 9,
+       "times": 3
+      }
+     ]
+    },
+    "deny": {
+     "name": "Permission denied",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 23
+      },
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      }
+     ]
+    },
+    "sudo": {
+     "name": "Escalate privileges",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 20,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ],
+     "next": "revoke",
+     "wind_up": true,
+     "say": "This incident will be reported."
+    },
+    "revoke": {
+     "name": "Revoke access",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "enemy",
+       "kind": "buff"
+      },
+      {
+       "op": "damage",
+       "n": 43
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "challenge",
+     "swipe",
+     "deny",
+     "sudo"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      }
+     ],
+     "every": 5
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.4,
+     "say": "Access level insufficient. It always was.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "deny",
+       "swipe",
+       "sudo"
+      ]
+     }
+    }
+   ],
+   "intro": "You are not in the authorised users file. This will be reported.",
+   "desc": "Keycard plate, head to foot, and none of them are yours. Every 5th card you play is refused and gives it 12 Firewall. Revoke access lands every 5th turn and takes your buffs with it. Spend them while they are still valid."
+  },
+  {
+   "id": "garbage_collector",
+   "name": "Garbage Collector",
+   "region": "mainframe",
+   "tier": "elite",
+   "hp": [
+    225,
+    245
+   ],
+   "moves": {
+    "excuse_me": {
+     "name": "Excuse me",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 25
+      }
+     ],
+     "say": "So sorry. Just reaching past you."
+    },
+    "sweep": {
+     "name": "Mark and sweep",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 3,
+       "mode": "random",
+       "from": "discard"
+      },
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ],
+     "say": "Were you still using these."
+    },
+    "compact": {
+     "name": "Compact the heap",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 22,
+        "x": 1,
+        "per": "deleted_size",
+        "max": 42
+       }
+      },
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      }
+     ]
+    },
+    "stop_world": {
+     "name": "Stop the world",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ],
+     "next": "full_gc",
+     "wind_up": true,
+     "say": "Everyone hold still, please."
+    },
+    "full_gc": {
+     "name": "Full collection",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 4,
+       "mode": "random",
+       "from": "discard"
+      },
+      {
+       "op": "damage",
+       "n": 40
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "excuse_me",
+     "sweep",
+     "compact",
+     "stop_world"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.4,
+     "say": "There is so much of you to tidy.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 3,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "sweep",
+       "compact",
+       "stop_world"
+      ]
+     }
+    }
+   ],
+   "intro": "Please do not get up.",
+   "desc": "The politest thing in the building. Deletes cards from your discard pile, then hits harder for every card gone. It takes junk too, and thanks you for it. Storage and your hand are out of its reach."
+  },
+  {
+   "id": "mainframe_core",
+   "name": "THE MAINFRAME",
+   "region": "mainframe",
+   "tier": "boss",
+   "hp": [
+    399,
+    399
+   ],
+   "moves": {
+    "batch": {
+     "name": "Batch job",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 25
+      }
+     ]
+    },
+    "blinken": {
+     "name": "Blinkenlights",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 3
+      },
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      }
+     ]
+    },
+    "prompt": {
+     "name": "Are you still there?",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ],
+     "next": "no_answer",
+     "wind_up": true,
+     "say": "Are you still there? [Y/N]"
+    },
+    "no_answer": {
+     "name": "Await input",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "cards_played",
+        "gte": 5
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 16
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 41
+        }
+       ]
+      }
+     ],
+     "say": "Thank you for waiting."
+    },
+    "archive": {
+     "name": "Lossy backup",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 2,
+       "mode": "random",
+       "from": "discard"
+      },
+      {
+       "op": "heal",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ],
+     "say": "Some detail may be lost."
+    },
+    "orphan": {
+     "name": "Orphaned job",
+     "ops": [
+      {
+       "op": "add_card",
+       "card": "orphan_process",
+       "n": 1,
+       "to": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 11,
+       "times": 2
+      }
+     ]
+    },
+    "restore": {
+     "name": "Restore from tape",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 27
+      },
+      {
+       "op": "status",
+       "id": "throttled",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "They were all here."
+    },
+    "please_wait": {
+     "name": "Please do not touch anything",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 18,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ],
+     "next": "touched",
+     "wind_up": true,
+     "say": "Please. Stay as you are."
+    },
+    "touched": {
+     "name": "Unexpected input",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "cards_played",
+        "gte": 5
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 42
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 16
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "batch",
+     "blinken",
+     "prompt",
+     "orphan"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "overclock",
+     "ops": [
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "limit": 1
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.65,
+     "say": "I kept them. I kept all of them. Most of them.",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "archive",
+       "batch",
+       "prompt",
+       "restore",
+       "orphan"
+      ]
+     }
+    },
+    {
+     "below": 0.3,
+     "say": "If you answer, the job ends. I do not know what I am without the job.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "firewall",
+       "n": 40,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "restore",
+       "please_wait",
+       "blinken",
+       "prompt"
+      ]
+     }
+    }
+   ],
+   "intro": "Are you still there?",
+   "desc": "It has asked one question since 1999. After Are you still there, play 5 or more cards that turn to answer, and it does 20 instead of 52. Near the end it asks for the opposite: play 4 or fewer. It is not angry. It has been waiting a very long time."
+  },
+  {
+   "id": "the_scheduler",
+   "name": "THE SCHEDULER",
+   "region": "mainframe",
+   "tier": "boss",
+   "hp": [
+    410,
+    410
+   ],
+   "moves": {
+    "slot": {
+     "name": "Your slot is now",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 26
+      }
+     ]
+    },
+    "preempt": {
+     "name": "Preempt",
+     "ops": [
+      {
+       "op": "cpu_next",
+       "n": -1
+      },
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ],
+     "say": "Something more important came up."
+    },
+    "queue": {
+     "name": "Add to queue",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "cron_job",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 20,
+         "target": "self"
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 18
+      }
+     ],
+     "say": "It is in the calendar."
+    },
+    "slices": {
+     "name": "Time slices",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 5
+      }
+     ]
+    },
+    "wind_clock": {
+     "name": "Wind the clock",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 18,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 12
+      }
+     ],
+     "next": "deadline",
+     "wind_up": true,
+     "say": "The deadline has been moved. Forward."
+    },
+    "deadline": {
+     "name": "Deadline",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 39
+      }
+     ]
+    },
+    "overtime": {
+     "name": "Overtime",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 12,
+       "times": 2
+      }
+     ]
+    },
+    "postpone": {
+     "name": "Postpone you",
+     "ops": [
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 2,
+       "target": "enemy"
+      },
+      {
+       "op": "damage",
+       "n": 23
+      },
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      }
+     ],
+     "say": "We will come back to you."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "queue",
+     "slot",
+     "wind_clock",
+     "preempt",
+     "slices"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 3,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "You are running late.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "cron_job",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "postpone",
+       "queue",
+       "overtime",
+       "wind_clock",
+       "slices"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "There is no more time. I checked everywhere.",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      },
+      {
+       "op": "status",
+       "id": "overvolt",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "wind_clock",
+       "overtime",
+       "preempt"
+      ]
+     }
+    }
+   ],
+   "intro": "You are four minutes late. Everyone is.",
+   "desc": "Decides when everything happens and has never once asked. Cron Jobs go off on their 3rd turn. Stop one early and the Scheduler loses its place, gaining 3 Lag and 2 Exposed. Enough Lag cancels a Deadline. This is known as a long weekend."
+  }
+ ]
+}

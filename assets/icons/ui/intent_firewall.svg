@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="5" y="30" width="54" height="32" rx="3" fill="#F2EAD6" stroke="#F2EAD6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+<path d="M36.5 27 L36.5 18.95 L45 18.95 L32 4 L19 18.95 L27.5 18.95 L27.5 27 Z" fill="#F2EAD6" stroke="#F2EAD6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="5" y="30" width="54" height="32" rx="3" fill="#1B1A17" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="9" y="34" width="20" height="10" rx="1" fill="#4F7F8C" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="33" y="34" width="22" height="10" rx="1" fill="#4F7F8C" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="9" y="48" width="9" height="10" rx="1" fill="#4F7F8C" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="22" y="48" width="20" height="10" rx="1" fill="#4F7F8C" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="46" y="48" width="9" height="10" rx="1" fill="#4F7F8C" transform="translate(1.92 1.92) scale(0.94)"/>
+<path d="M36.5 27 L36.5 18.95 L45 18.95 L32 4 L19 18.95 L27.5 18.95 L27.5 27 Z" fill="#1B1A17" stroke="#1B1A17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+</svg>

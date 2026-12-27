@@ -1,0 +1,62 @@
+{"items":[
+{"id":"facilities_office","title":"Facilities","regions":["cooling"],"once":true,"req":{},"scene":"office","pages":{
+ "start":{"text":"The door says R. T. OAKES, FACILITIES. PLEASE KNOCK. You knock. Frost falls off the handle.\n\nInside there is a coat on a hook, a rack of cardigans, and a thermostat in a locked box. Around the box the machines of this floor have left small offerings: a fuse, a washer, a clean filter. They think that he is a god. He would have hated it.","choices":[
+  {"label":"Read the note on the desk","hint":"Lose 6 Integrity to the cold. Gain a recovered file and an uncommon disk.","ops":[{"op":"hp","n":-6},{"op":"lore","id":"to_whoever"},{"op":"disk","pool":"uncommon"}],"goto":"note"},
+  {"label":"Borrow a cardigan","hint":"Gain 6 max Integrity.","ops":[{"op":"max_hp","n":6}],"goto":"cardigan"},
+  {"label":"Adjust the thermostat","hint":"Fight 1 Watcher and 1 Fan Wraith. Win 60 scrap and a common hardware.","ops":[{"op":"fight","enemies":["watcher_drone","fan_wraith"],"reward":{"scrap":60,"hardware":"common"}}],"goto":"end"}]},
+ "note":{"text":"It is addressed to whoever has the building next. That appears to be you.\n\nMost of it is about a lift. You read the last paragraph twice, and then you look round for a kettle. You could not say why it feels so urgent.","choices":[{"label":"Put the note back where he left it","goto":"end"}]},
+ "cardigan":{"text":"There is a clipboard to sign. The last name on it is his own. Under REASON he has put \"cold\". Under DUE BACK he has put \"Monday\".\n\nYou sign underneath, and put the same.","choices":[{"label":"Close the door behind you","goto":"end"}]}}},
+
+{"id":"frozen_queue","title":"The queue","regions":["cooling"],"once":true,"req":{},"scene":"crowd","pages":{
+ "start":{"text":"Forty machines are standing in line outside a hatch, frozen solid. They are not trapped. The hatch froze first, and none of them wanted to lose their place.\n\nThe one at the front has its hand up to knock.","choices":[
+  {"label":"Chip them out","hint":"Lose 9 Integrity. Gain 100 scrap: they insist.","ops":[{"op":"hp","n":-9},{"op":"scrap","n":100}],"goto":"chip"},
+  {"label":"Go to the front","hint":"Gain an uncommon disk. Add 1 Bad Sector to your deck. All forty of them will remember.","ops":[{"op":"disk","pool":"uncommon"},{"op":"add_card","card":"bad_sector","n":1}],"goto":"front"},
+  {"label":"Stand near them and rev","hint":"REDLINE runs hot. Lose 5 Integrity. Gain an uncommon hardware.","req":{"char":"redline"},"ops":[{"op":"hp","n":-5},{"op":"hardware","pool":"uncommon"}],"goto":"rev"},
+  {"label":"Join the back","hint":"Repair 9 Integrity. It is peaceful.","ops":[{"op":"hp","n":9}],"goto":"back"}]},
+ "chip":{"text":"The first one finishes its knock.\n\nNobody answers. They look at each other. Then one of them says that they might as well wait a bit longer, now that they are here.","choices":[{"label":"Leave them to it","goto":"end"}]},
+ "front":{"text":"The hatch opens for you with no trouble at all. Behind you, very faintly, forty frozen machines go \"tut\".","choices":[{"label":"Do not turn round","goto":"end"}]},
+ "rev":{"text":"You take it to the red and hold it there. Ice comes off the ceiling. Forty machines steam gently, and someone starts to clap.\n\nThe hatch opens. It is a cupboard. It was always a cupboard. They cheer anyway, and give you what was in it.","choices":[{"label":"Cool off","goto":"end"}]},
+ "back":{"text":"The machine in front nods to you, or would. You stand there. It is oddly restful to be somewhere in particular in the order of things.","choices":[{"label":"Give up your place","goto":"end"}]}}},
+
+{"id":"fish_tank","title":"Do not feed the fish","regions":["cooling"],"once":true,"req":{},"scene":"water","pages":{
+ "start":{"text":"The main coolant tank has a window in it. Behind the window are fish: orange, unhurried, forty pixels long. They swim off one side and come back on the other.\n\nA pump is standing on a stool, sprinkling something into the water. \"I know they're a screensaver,\" it says, before you can speak. \"I know.\"","choices":[
+  {"label":"Feed them too","hint":"Pay 30 scrap. Repair 16 Integrity.","req":{"scrap_gte":30},"ops":[{"op":"scrap","n":-30},{"op":"hp","n":16}],"goto":"feed"},
+  {"label":"Tap the glass","hint":"50%: gain an uncommon hardware. 50%: lose 10 Integrity.","random":[{"w":50,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"tap"},{"w":50,"ops":[{"op":"hp","n":-10}],"goto":"crack"}]},
+  {"label":"Ask what they were saving","hint":"Remove a card of your choice. Lose 6 Integrity.","ops":[{"op":"remove_card","mode":"choose","n":1},{"op":"hp","n":-6}],"goto":"ask"}]},
+ "feed":{"text":"The flakes go straight through them and settle on the bottom. The fish turn towards you anyway. The pump swears that they never did that before.","choices":[{"label":"Stay a while","goto":"end"}]},
+ "tap":{"text":"Something in the weed taps back, and pushes a parcel out through the filter. You do not see what it was. The pump gets off its stool.","choices":[{"label":"Take the parcel","goto":"end"}]},
+ "crack":{"text":"It was old glass. You are now very cold, and quite clean. The fish are still swimming, in the air, where the water was. They have not noticed.","choices":[{"label":"Shake yourself off","goto":"end"}]},
+ "ask":{"text":"\"The screen,\" says the pump. \"If you leave one thing on it for too long, it stays. So when nobody came back, the fish came on. To keep the place moving.\"\n\nIt sprinkles a little more. \"They were only meant to do fifteen minutes.\"","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"spider_plant","title":"The green one","regions":["cooling"],"once":true,"req":{},"scene":"garden","pages":{
+ "start":{"text":"There is one warm room on this floor. In it, under a lamp on a timer, is a plant.\n\nIt was in a pot once. Now it is most of the room. Its bucket ran dry a long time ago, and the machines have been bringing it condensate ever since, a cupful at a time, in shifts. Nobody told them to. It is the only thing any of them has ever seen get bigger.","choices":[
+  {"label":"Take your turn with the cup","hint":"Lose 8 Integrity. Gain 7 max Integrity.","ops":[{"op":"hp","n":-8},{"op":"max_hp","n":7}],"goto":"water"},
+  {"label":"Ask for a cutting","hint":"Pay 35 scrap towards the lamp. Take the cutting with you.","req":{"scrap_gte":35},"ops":[{"op":"scrap","n":-35},{"op":"flag","id":"cutting"}],"goto":"cutting"},
+  {"label":"Sit under it","hint":"Repair 15 Integrity.","ops":[{"op":"hp","n":15}],"goto":"sit"},
+  {"label":"Give it your coffee","hint":"Needs 1 corrupted card. Corrupt a card of your choice. Gain an uncommon disk. It has had worse.","req":{"corrupted_gte":1},"ops":[{"op":"corrupt_card","mode":"choose","n":1},{"op":"disk","pool":"uncommon"}],"goto":"coffee"}]},
+ "water":{"text":"You pour slowly. The drone next in line checks the soil after you and gives a small nod. You are put down on the rota for Thursdays.","choices":[{"label":"Leave","goto":"end"}]},
+ "cutting":{"text":"They choose you a good one, with roots on it, and wrap it in a cardigan. They all want to hold it first.\n\n\"It likes a window,\" says the drone. None of them has seen a window. It was written on the pot.","choices":[{"label":"Carry it carefully","goto":"end"}]},
+ "sit":{"text":"The leaves are cool, and they move when you breathe out. It is very hard to be a machine in here. You keep forgetting to.","choices":[{"label":"Get up","goto":"end"}]},
+ "coffee":{"text":"It takes it black. By the time you reach the door it has put out a new leaf, in a colour that leaves do not come in.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"pump_confession","title":"Pressure relief","regions":["cooling"],"once":true,"req":{},"scene":"shrine","pages":{
+ "start":{"text":"A Pump Monk sits behind a grille, beating steadily. \"Speak,\" it says. \"It is only pressure. If you let it out here, it does not come out somewhere worse.\"\n\nThere is a stool. It has been worn into a shape by a great many people who were not going to stay long.","choices":[
+  {"label":"\"I leave things running\"","hint":"Lose 7 Integrity. Remove a card of your choice.","ops":[{"op":"hp","n":-7},{"op":"remove_card","mode":"choose","n":1}],"goto":"running"},
+  {"label":"\"There is something wrong with me\"","hint":"Needs 1 corrupted card. Cleanse up to 3 cards of your choice.","req":{"corrupted_gte":1},"ops":[{"op":"cleanse_card","mode":"choose","n":3}],"goto":"wrong"},
+  {"label":"\"I think that I left somebody\"","hint":"Lose 10 Integrity. Gain an uncommon hardware.","ops":[{"op":"hp","n":-10},{"op":"hardware","pool":"uncommon"}],"goto":"left"},
+  {"label":"\"I'm fine\"","hint":"Gain 20 scrap. It gives everybody their bus fare.","ops":[{"op":"scrap","n":20}],"goto":"fine"}]},
+ "running":{"text":"\"We all do,\" says the monk. \"Which one worries you?\" You find that you know straight away.","choices":[{"label":"Turn it off","goto":"end"}]},
+ "wrong":{"text":"The monk listens to the end. \"That is not a sin,\" it says. \"That is a rash.\" It passes a clean cloth through the grille.","choices":[{"label":"Leave, wiped","goto":"end"}]},
+ "left":{"text":"The beat misses, just once.\n\n\"Funny,\" says the monk. \"There is one other who comes here and says that. It is very big, and it does not fit in the box, so it whispers through the pipes. Only it says, 'I think that I sent somebody away.'\"","choices":[{"label":"Ask who. It has taken a vow","goto":"end"}]},
+ "fine":{"text":"\"Of course you are,\" says the monk. \"She always said that too.\" It does not seem to know who it means.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"black_ice","title":"Thin ice","regions":["cooling"],"once":true,"req":{},"scene":"water","pages":{
+ "start":{"text":"The drain has frozen from bank to bank. Halfway across, a hand's depth down, something with a ribbon on it is stuck in the ice.\n\nA Condensate Tick is sitting on the edge with its legs dangling. \"I'd go round,\" it says. \"Mind you, I've been saying that for years, and I'm still looking at it.\"","choices":[
+  {"label":"Go round","hint":"Nothing. The tick respects you.","goto":"end"},
+  {"label":"Walk out and dig","hint":"55%: gain an uncommon hardware. 45%: lose 12 Integrity.","random":[{"w":55,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"got"},{"w":45,"ops":[{"op":"hp","n":-12}],"goto":"through"}]},
+  {"label":"Lie flat and slide","hint":"Pay 40 scrap: some of it falls out of your pockets. Gain an uncommon disk from the far bank.","req":{"scrap_gte":40},"ops":[{"op":"scrap","n":-40},{"op":"disk","pool":"uncommon"}],"goto":"slide"},
+  {"label":"Race the tick for it","hint":"Fight 2 Condensate Ticks. Win 80 scrap and a common hardware.","ops":[{"op":"fight","enemies":["ice_tick","ice_tick"],"reward":{"scrap":80,"hardware":"common"}}],"goto":"end"}]},
+ "got":{"text":"It is a birthday present. The label has run. You hold it for a moment before you open it, in case anybody is coming.\n\nNobody comes. \"Many happy returns,\" says the tick, for form's sake.","choices":[{"label":"Open it","goto":"end"}]},
+ "through":{"text":"You do not so much fall through as get let in. The tick puts down a leg and hauls you out. It is stronger than it looks. It does not say that it told you so. It vibrates with not saying it.","choices":[{"label":"Drip","goto":"end"}]},
+ "slide":{"text":"You go over the top of the present, face to face with it, very slowly. It has a tag that says DO NOT OPEN TILL.\n\nThen you are across.","choices":[{"label":"Stand up","goto":"end"}]}}}
+]}

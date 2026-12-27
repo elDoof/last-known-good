@@ -1,0 +1,1224 @@
+{
+ "items": [
+  {
+   "id": "broken_link",
+   "name": "Broken Link",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    40,
+    48
+   ],
+   "moves": {
+    "not_found": {
+     "name": "404",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 1
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "say": "Not found."
+    },
+    "whip": {
+     "name": "Whip chain",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      }
+     ]
+    },
+    "redirect": {
+     "name": "Moved permanently",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "not_found",
+     "whip",
+     "redirect"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "It used to lead somewhere. Each 404 leaves one card in your next hand unplayable. Do not plan around a single card. It will know which one."
+  },
+  {
+   "id": "third_party_cookie",
+   "name": "Third-Party Cookie",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    26,
+    32
+   ],
+   "moves": {
+    "nibble": {
+     "name": "Nibble",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    },
+    "retarget": {
+     "name": "Retarget",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 2
+      }
+     ],
+     "say": "We noticed you looking."
+    },
+    "consent": {
+     "name": "Accept all",
+     "ops": [
+      {
+       "op": "add_card",
+       "card": "cookie",
+       "n": 1,
+       "to": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "say": "We value your privacy."
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "nibble": 2,
+     "retarget": 2,
+     "consent": 1
+    },
+    "no_repeat": 1,
+    "first": "nibble"
+   },
+   "triggers": [
+    {
+     "on": "hit_taken",
+     "ops": [
+      {
+       "op": "add_card",
+       "card": "cookie",
+       "n": 1,
+       "to": "discard"
+      }
+     ],
+     "limit": 1
+    }
+   ],
+   "start": [],
+   "desc": "Nobody remembers inviting it. The first hit each turn shakes a cookie into your discard pile. Do not poke it. Finish it, or leave it alone."
+  },
+  {
+   "id": "chain_letter",
+   "name": "Chain Letter",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    24,
+    29
+   ],
+   "moves": {
+    "bad_luck": {
+     "name": "Bad luck",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      }
+     ],
+     "say": "A man in Leeds ignored this."
+    },
+    "address": {
+     "name": "Address the envelope",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "next": "forward",
+     "wind_up": true,
+     "say": "Send this to seven friends."
+    },
+    "forward": {
+     "name": "Forward",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "chain_letter",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 8
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "bad_luck",
+     "address"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "infection",
+       "n": 3,
+       "target": "enemy"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Every 3rd turn it sends another complete copy of itself. Break the chain early. Breaking it costs 3 Infection, as stated in paragraph two."
+  },
+  {
+   "id": "spambot",
+   "name": "Spambot",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    42,
+    49
+   ],
+   "moves": {
+    "bulk": {
+     "name": "Bulk send",
+     "ops": [
+      {
+       "op": "add_card",
+       "card": "spam",
+       "n": 2,
+       "to": "discard"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "say": "Dear friend."
+    },
+    "megaphone": {
+     "name": "Megaphone",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 6,
+        "x": 0.25,
+        "per": "deck_size",
+        "max": 18
+       }
+      }
+     ]
+    },
+    "unsubscribe": {
+     "name": "Unsubscribe",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      },
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      }
+     ],
+     "say": "Your request has been ignored."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "bulk",
+     "megaphone",
+     "unsubscribe"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "It has wonderful news and no idea who you are. The megaphone hits harder for every 4 cards in your deck. Small decks are quieter."
+  },
+  {
+   "id": "forum_troll",
+   "name": "Forum Troll",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    76,
+    86
+   ],
+   "moves": {
+    "bait": {
+     "name": "Bait",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      }
+     ],
+     "say": "Source?"
+    },
+    "quote": {
+     "name": "Quote reply",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 10,
+        "x": 0.5,
+        "per": "firewall",
+        "max": 28
+       }
+      }
+     ],
+     "say": "Imagine blocking."
+    },
+    "derail": {
+     "name": "Derail",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6,
+       "times": 2
+      },
+      {
+       "op": "status",
+       "id": "throttled",
+       "n": 1,
+       "target": "enemy"
+      }
+     ]
+    },
+    "bump": {
+     "name": "Bump thread",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 9
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "bait",
+     "quote",
+     "derail",
+     "bump"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Lives under a quote block. Quote reply gains 1 damage for every 2 Firewall you have, so walls only half work. Ignoring it is the approved method. Hitting it is faster."
+  },
+  {
+   "id": "guestbook_ghost",
+   "name": "Guestbook Ghost",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    37,
+    44
+   ],
+   "moves": {
+    "fade": {
+     "name": "Fade",
+     "ops": [
+      {
+       "op": "status",
+       "id": "stealth",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "infection",
+       "n": 3,
+       "target": "enemy"
+      }
+     ],
+     "say": "Nice page."
+    },
+    "sign": {
+     "name": "Sign in ink",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      },
+      {
+       "op": "status",
+       "id": "infection",
+       "n": 2,
+       "target": "enemy"
+      }
+     ]
+    },
+    "appear": {
+     "name": "Appear",
+     "ops": [
+      {
+       "op": "status",
+       "id": "stealth",
+       "n": -9,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 11
+      }
+     ],
+     "say": "Was here."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "fade",
+     "sign",
+     "appear"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "The last visitor, still visiting. Faded, it takes half damage. It appears to strike and can be hit properly until it fades again. The ink is Infection. Firewall does not stop ink."
+  },
+  {
+   "id": "banner_ad",
+   "name": "Banner Ad",
+   "region": "deadinternet",
+   "tier": "normal",
+   "hp": [
+    39,
+    46
+   ],
+   "moves": {
+    "blink": {
+     "name": "Blink",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 2
+      }
+     ]
+    },
+    "limited": {
+     "name": "Limited offer",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Only one left."
+    },
+    "shake": {
+     "name": "Shake",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "firewall",
+       "n": 9,
+       "target": "self"
+      }
+     ],
+     "say": "Click the monkey."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "blink",
+     "shake",
+     "limited"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "hurt",
+       "n": 14,
+       "target": "enemy"
+      },
+      {
+       "op": "add_card",
+       "card": "popup_ad",
+       "n": 1,
+       "to": "discard"
+      }
+     ],
+     "every": 10
+    }
+   ],
+   "start": [],
+   "desc": "It counts visitors. You are all of them. Every 10th card you play makes you the lucky one: 14 damage and a pop-up. The counter is in plain sight. Stop on nine."
+  },
+  {
+   "id": "webring",
+   "name": "Webring",
+   "region": "deadinternet",
+   "tier": "elite",
+   "hp": [
+    143,
+    155
+   ],
+   "moves": {
+    "home": {
+     "name": "Welcome to my page",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "heal",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ],
+     "say": "Under construction."
+    },
+    "midi": {
+     "name": "Background music",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 4
+      }
+     ]
+    },
+    "links": {
+     "name": "Cool links",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ]
+    },
+    "counter": {
+     "name": "Hit counter",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 10,
+        "x": 2,
+        "per": "cards_played",
+        "max": 26
+       }
+      }
+     ]
+    },
+    "guestbook": {
+     "name": "Sign my guestbook",
+     "ops": [
+      {
+       "op": "status",
+       "id": "infection",
+       "n": 5,
+       "target": "enemy"
+      },
+      {
+       "op": "damage",
+       "n": 12
+      }
+     ]
+    },
+    "frames": {
+     "name": "Best viewed in frames",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 1
+      },
+      {
+       "op": "damage",
+       "n": 15
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "home": 2,
+     "midi": 2,
+     "links": 2,
+     "counter": 2,
+     "guestbook": 2,
+     "frames": 2
+    },
+    "no_repeat": 1,
+    "first": "counter"
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "scramble",
+       "target": "self"
+      }
+     ],
+     "every": 3
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.4,
+     "say": "Previous. Next. Random.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "weighted",
+      "weights": {
+       "midi": 2,
+       "links": 3,
+       "counter": 2,
+       "guestbook": 1,
+       "frames": 2
+      },
+      "no_repeat": 1,
+      "first": "links"
+     }
+    }
+   ],
+   "intro": "You are visitor number 000,001.",
+   "desc": "Six home pages holding hands. Every 3rd card you play clicks Next, and the ring changes what it is about to do. Browse until you find a page you can live with. Then stop."
+  },
+  {
+   "id": "last_moderator",
+   "name": "The Last Moderator",
+   "region": "deadinternet",
+   "tier": "elite",
+   "hp": [
+    146,
+    160
+   ],
+   "moves": {
+    "warning": {
+     "name": "First warning",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 18
+      },
+      {
+       "op": "status",
+       "id": "throttled",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Tone."
+    },
+    "lock_thread": {
+     "name": "Lock thread",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 16
+      }
+     ]
+    },
+    "final_warning": {
+     "name": "Final warning",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 9
+      }
+     ],
+     "next": "gavel",
+     "wind_up": true,
+     "say": "I will be watching this turn closely."
+    },
+    "gavel": {
+     "name": "Gavel",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "cards_played",
+        "gte": 5
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 34
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 13
+        }
+       ]
+      }
+     ]
+    },
+    "ban": {
+     "name": "Permanent ban",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 1,
+       "mode": "random",
+       "from": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ],
+     "say": "Banned. Reason: other."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "warning",
+     "lock_thread",
+     "final_warning",
+     "ban"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "intro": "Please read the pinned post.",
+   "desc": "Eleven rules, one member. After a Final warning, the Gavel does 38 if you play 5 or more cards that turn and 14 if you play 4 or fewer. It only wants somebody to follow the rules, once."
+  },
+  {
+   "id": "the_algorithm",
+   "name": "THE ALGORITHM",
+   "region": "deadinternet",
+   "tier": "boss",
+   "hp": [
+    281,
+    281
+   ],
+   "moves": {
+    "recommend": {
+     "name": "Recommended for you",
+     "ops": [
+      {
+       "op": "copy",
+       "what": "last_played",
+       "n": 2,
+       "to": "draw",
+       "volatile": true
+      },
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ],
+     "say": "Because you played that, here is more of that."
+    },
+    "because": {
+     "name": "Because you attacked",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": {
+        "base": 2,
+        "x": 1,
+        "per": "exploits_played",
+        "max": 6
+       }
+      }
+     ]
+    },
+    "refresh": {
+     "name": "Refresh the feed",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "thumbnail",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 18,
+         "target": "self"
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ]
+    },
+    "trend": {
+     "name": "Trending",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "viral",
+     "wind_up": true,
+     "say": "This is doing numbers."
+    },
+    "viral": {
+     "name": "Go viral",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 10,
+        "x": 9,
+        "per": "enemies",
+        "max": 46
+       }
+      }
+     ]
+    },
+    "engage": {
+     "name": "Maximise engagement",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": {
+        "base": 1,
+        "x": 0.34,
+        "per": "cards_played",
+        "max": 4
+       },
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ],
+     "say": "You are such an active user."
+    },
+    "bubble": {
+     "name": "Filter bubble",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 1
+      },
+      {
+       "op": "damage",
+       "n": 22
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "recommend",
+     "refresh",
+     "because",
+     "trend"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "Users like you also lost here.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "thumbnail",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "thumbnail",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "engage",
+       "recommend",
+       "because",
+       "refresh",
+       "trend"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "Please do not close the tab.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "thumbnail",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "bubble",
+       "trend",
+       "because"
+      ]
+     }
+    }
+   ],
+   "intro": "People who fought this also enjoyed: losing.",
+   "desc": "It has watched every card you ever played and thinks you want them again. It copies the last card you played into your draw pile, twice, so end your turn on a good one. Go viral gains 9 damage for each body on its side. Clear the Thumbnails first."
+  },
+  {
+   "id": "pinny",
+   "name": "PINNY",
+   "region": "deadinternet",
+   "tier": "boss",
+   "hp": [
+    258,
+    258
+   ],
+   "moves": {
+    "tip": {
+     "name": "Tip of the day",
+     "ops": [
+      {
+       "op": "cpu_next",
+       "n": 1
+      },
+      {
+       "op": "add_card",
+       "card": "nag_screen",
+       "n": 2,
+       "to": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 16
+      }
+     ],
+     "say": "Did you know you can lose Integrity?"
+    },
+    "tidy": {
+     "name": "Tidied that up for you",
+     "ops": [
+      {
+       "op": "end_tasks",
+       "mode": "random"
+      },
+      {
+       "op": "damage",
+       "n": 20
+      }
+     ],
+     "say": "You had something running. I fixed it."
+    },
+    "poke": {
+     "name": "Friendly poke",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7,
+       "times": 3
+      }
+     ],
+     "say": "Just checking in."
+    },
+    "hold": {
+     "name": "Let me hold that",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 1
+      },
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 16
+      }
+     ]
+    },
+    "suggest": {
+     "name": "It looks like you are trying to survive",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "help",
+     "wind_up": true,
+     "say": "Would you like help with that?"
+    },
+    "help": {
+     "name": "Help",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 32
+      }
+     ]
+    },
+    "autocorrect": {
+     "name": "Autocorrect",
+     "ops": [
+      {
+       "op": "corrupt",
+       "what": "draw_top",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 20
+      }
+     ],
+     "say": "I made it better."
+    },
+    "stay": {
+     "name": "Stay a while",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 3
+      }
+     ],
+     "say": "You never ask me anything."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "tip",
+     "poke",
+     "suggest",
+     "tidy"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "hurt",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": -2,
+       "target": "self"
+      }
+     ],
+     "type": "junk"
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.65,
+     "say": "You seem stressed. I have more tips.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "autocorrect",
+       "tip",
+       "hold",
+       "suggest",
+       "poke"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "It looks like you are trying to leave.",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      },
+      {
+       "op": "status",
+       "id": "overvolt",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "stay",
+       "suggest",
+       "tip"
+      ]
+     }
+    }
+   ],
+   "intro": "Hi. It looks like you are trying to survive.",
+   "desc": "Relentlessly helpful. Its tips give you 1 CPU next turn and 2 nag screens. Playing any junk card dismisses Pinny: it takes 12 damage and loses 2 Voltage. This is the only feedback it has ever received."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+config_version=5
+
+[application]
+
+config/icon="res://assets/icons/app_icon.png"
+config/name="Last Known Good"
+config/description="A roguelike deckbuilder for the end of support."
+config/version="1.1.0"
+run/main_scene="res://src/main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="LastKnownGood"
+config/features=PackedStringArray("4.8", "Forward Plus")
+boot_splash/bg_color=Color(0.106, 0.102, 0.09, 1)
+boot_splash/show_image=false
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/integer_division=0
+gdscript/warnings/shadowed_global_identifier=0
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[importer_defaults]
+
+texture={
+"mipmaps/generate": true
+}
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=2
+anti_aliasing/quality/msaa_3d=1
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/import_etc2_astc=true
+
+[autoload]
+
+SaveManager="*res://src/core/save_manager.gd"
+Settings="*res://src/core/settings.gd"
+Profile="*res://src/core/profile.gd"
+Audio="*res://src/core/audio.gd"
+Game="*res://src/core/game.gd"
+Updater="*res://src/update/updater.gd"

@@ -1,0 +1,22 @@
+{"items":[
+{"id":"turbo_button","name":"Turbo button","desc":"+1 CPU each turn. Enemies deal 20% more damage.","mods":[{"mod":"cpu","n":1},{"mod":"enemy_dmg_pct","n":0.2}],"kind":"weird"},
+{"id":"heatwave","name":"Heatwave","desc":"You cool 1 less each turn.","mods":[{"mod":"cooling","n":-1}],"kind":"bad"},
+{"id":"window_open","name":"Somebody opened a window","desc":"You cool 2 more each turn.","mods":[{"mod":"cooling","n":2}],"kind":"good"},
+{"id":"memory_upgrade","name":"It just needed more memory","desc":"+1 RAM.","mods":[{"mod":"ram","n":1}],"kind":"good"},
+{"id":"payday","name":"Payday","desc":"Find 50% more scrap. Vendors charge 25% more.","mods":[{"mod":"scrap_pct","n":0.5},{"mod":"shop_discount","n":-0.25}],"kind":"weird"},
+{"id":"clearance","name":"Everything must go","desc":"Vendors charge 30% less.","mods":[{"mod":"shop_discount","n":0.3}],"kind":"good"},
+{"id":"bad_batch","name":"A bad batch","desc":"Start with 3 random corrupted cards.","mods":[{"mod":"start_corrupt","n":3}],"kind":"weird"},
+{"id":"lucky_fault","name":"Happy accidents","desc":"Start with 2 random corrupted cards. Glitches are 20 points more likely to be good.","mods":[{"mod":"start_corrupt","n":2},{"mod":"glitch_good","n":0.2}],"kind":"good"},
+{"id":"defrag_overdue","name":"Defrag overdue","desc":"Start with 3 Bad Sectors in your deck.","mods":[{"mod":"start_junk","n":3}],"kind":"bad"},
+{"id":"management_visit","name":"Management are visiting","desc":"Each act has 2 more elites. Elites have 10% less Integrity.","mods":[{"mod":"extra_elites","n":2},{"mod":"elite_hp_pct","n":-0.1}],"kind":"weird"},
+{"id":"thick_plating","name":"Built like they used to be","desc":"+15 max Integrity. Enemies have 10% more Integrity.","mods":[{"mod":"max_hp","n":15},{"mod":"enemy_hp_pct","n":0.1}],"kind":"weird"},
+{"id":"skeleton_staff","name":"Skeleton staff","desc":"Enemies have 15% less Integrity. They start each fight with 1 Voltage.","mods":[{"mod":"enemy_hp_pct","n":-0.15},{"mod":"enemy_start_voltage","n":1}],"kind":"weird"},
+{"id":"wide_bus","name":"Wide bus","desc":"Draw 1 more card each turn.","mods":[{"mod":"draw","n":1}],"kind":"good"},
+{"id":"narrow_bus","name":"Narrow bus","desc":"Draw 1 fewer card each turn. +1 CPU each turn.","mods":[{"mod":"draw","n":-1},{"mod":"cpu","n":1}],"kind":"weird"},
+{"id":"brownout","name":"Brownout","desc":"Start the run with 25% less of your Integrity.","mods":[{"mod":"start_hp_pct","n":-0.25}],"kind":"bad"},
+{"id":"overnight_run","name":"Overnight run","desc":"You may overclock 1 more time each turn. You overheat at 2 less Heat.","mods":[{"mod":"overclock_uses","n":1},{"mod":"heat_cap","n":-2}],"kind":"weird"},
+{"id":"deep_archive","name":"Deep archive","desc":"+1 Storage slot. You may Save 1 more card each turn.","mods":[{"mod":"storage","n":1},{"mod":"save_uses","n":1}],"kind":"good"},
+{"id":"no_overtime","name":"No overtime","desc":"Repairing at a Maintenance Bay restores 15 points less of your Integrity.","mods":[{"mod":"rest_heal","n":-0.15}],"kind":"bad"},
+{"id":"boss_monday","name":"The boss is in a mood","desc":"Bosses have 20% more Integrity and deal 10% more damage.","mods":[{"mod":"boss_hp_pct","n":0.2},{"mod":"boss_dmg_pct","n":0.1}],"kind":"bad"},
+{"id":"wide_menu","name":"More options","desc":"Card rewards offer 1 more card. You have 1 less disk slot.","mods":[{"mod":"card_choices","n":1},{"mod":"potion_slots","n":-1}],"kind":"weird"}
+]}

@@ -1,0 +1,9 @@
+.godot/
+.tools/
+builds/
+*.blend1
+__pycache__/
+.DS_Store
+# Reference renders. tools/blender/build.py --preview makes them again.
+docs/shots/models/
+docs/shots/icons/

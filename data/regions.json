@@ -1,0 +1,23 @@
+{"items": [
+  {"id": "motherboard", "name": "THE MOTHERBOARD", "act": 1, "rule": "Bus Clock",
+   "rule_text": "Every 3rd turn, you and all enemies gain 1 Voltage.",
+   "triggers": [{"on": "turn_start", "every": 3, "ops": [{"op": "status", "id": "voltage", "n": 1, "target": "self"}, {"op": "status", "id": "voltage", "n": 1, "target": "all"}]}], "mods": []},
+  {"id": "junkyard", "name": "THE JUNKYARD", "act": 1, "rule": "Salvage",
+   "rule_text": "When an enemy dies, add a random common card to your hand. It costs 0 and is Volatile.",
+   "triggers": [{"on": "enemy_killed", "ops": [{"op": "add_card", "pool": "common", "n": 1, "to": "hand", "free": true, "volatile": true}]}], "mods": []},
+  {"id": "cooling", "name": "THE COOLING CHAMBERS", "act": 2, "rule": "Deep Freeze",
+   "rule_text": "You cool 2 more Heat each turn. If your Heat is 0 at the end of your turn, gain 1 Lag.",
+   "triggers": [{"on": "turn_end", "if": {"per": "heat", "eq": 0}, "ops": [{"op": "status", "id": "lag", "n": 1, "target": "self"}]}],
+   "mods": [{"mod": "cooling", "n": 2}]},
+  {"id": "blackmarket", "name": "THE BLACK MARKET", "act": 2, "rule": "Protection Money",
+   "rule_text": "Enemies carry 50% more scrap. Overclocking also costs 5 scrap.",
+   "triggers": [], "mods": [{"mod": "overclock_scrap", "n": 5}, {"mod": "scrap_pct", "n": 0.5}]},
+  {"id": "deadinternet", "name": "THE DEAD INTERNET", "act": 2, "rule": "Link Rot",
+   "rule_text": "At the end of your turn, the top card of your draw pile is corrupted for this fight.",
+   "triggers": [{"on": "turn_end", "ops": [{"op": "corrupt", "what": "draw_top", "n": 1}]}], "mods": []},
+  {"id": "mainframe", "name": "THE MAINFRAME", "act": 3, "rule": "Oversight",
+   "rule_text": "From the 9th card you play in a turn, each card adds 1 Heat.",
+   "triggers": [{"on": "card_played", "if": {"per": "cards_played", "gte": 9}, "ops": [{"op": "heat", "n": 1}]}], "mods": []},
+  {"id": "secret", "name": "SESSION 0", "act": 4, "rule": "No rules",
+   "rule_text": "Nobody wrote any for here.", "triggers": [], "mods": []}
+]}

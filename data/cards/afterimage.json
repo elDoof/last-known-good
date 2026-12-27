@@ -1,0 +1,144 @@
+{"items":[
+
+{"id":"afterimage_strike","name":"Scanline","char":"afterimage","type":"exploit","rarity":"starter","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":6}],
+ "up":{"ops":[{"op":"damage","n":9}]},
+ "flavor":"Left to right, top to bottom, sixty times a second, forever."},
+
+{"id":"afterimage_block","name":"Standby Light","char":"afterimage","type":"utility","rarity":"starter","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":5}],
+ "up":{"ops":[{"op":"firewall","n":8}]},
+ "flavor":"Small, amber, and technically not a lie."},
+
+{"id":"afterimage_sig1","name":"Vertical Blank","char":"afterimage","type":"utility","rarity":"starter","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"status","id":"phase","n":1,"target":"self"}],
+ "up":{"ops":[{"op":"status","id":"phase","n":1,"target":"self"},{"op":"draw","n":1}]},
+ "flavor":"For one millisecond there is no picture. Step through there."},
+
+{"id":"afterimage_sig2","name":"Dead Pixel","char":"afterimage","type":"exploit","rarity":"starter","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":5},{"op":"status","id":"backdoor","n":1,"target":"enemy"}],
+ "up":{"ops":[{"op":"damage","n":5},{"op":"status","id":"backdoor","n":2,"target":"enemy"}]},
+ "flavor":"Once you have seen it, you will only ever see it."},
+
+{"id":"ghosting","name":"Ghosting","char":"afterimage","type":"exploit","rarity":"common","cost":0,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":4},{"op":"copy","what":"self","n":1,"to":"discard","volatile":true}],
+ "up":{"ops":[{"op":"damage","n":6},{"op":"copy","what":"self","n":1,"to":"discard","volatile":true}]},
+ "flavor":"The window closed. The window is still there."},
+
+{"id":"screen_tear","name":"Screen Tear","char":"afterimage","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":3,"times":3}],
+ "up":{"ops":[{"op":"damage","n":3,"times":4}]},
+ "flavor":"Three frames at once. None of them agree about where you are."},
+
+{"id":"packet_loss","name":"Packet Loss","char":"afterimage","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":6},{"op":"status","id":"lag","n":2,"target":"enemy"}],
+ "up":{"ops":[{"op":"damage","n":7},{"op":"status","id":"lag","n":3,"target":"enemy"}]},
+ "flavor":"I was going to tell you a joke about it. You may not get it."},
+
+{"id":"boss_key","name":"Boss Key","char":"afterimage","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"status","id":"stealth","n":1,"target":"self"},{"op":"firewall","n":3}],
+ "up":{"ops":[{"op":"status","id":"stealth","n":1,"target":"self"},{"op":"firewall","n":7}]},
+ "flavor":"One keystroke and it is a spreadsheet. It has always been a spreadsheet."},
+
+{"id":"phosphor_burn","name":"Phosphor Burn","char":"afterimage","type":"exploit","rarity":"common","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":15},{"op":"if","cond":{"killed":true},"then":[{"op":"status","id":"stealth","n":1,"target":"self"},{"op":"draw","n":1}],"else":[]}],
+ "up":{"ops":[{"op":"damage","n":20},{"op":"if","cond":{"killed":true},"then":[{"op":"status","id":"stealth","n":1,"target":"self"},{"op":"draw","n":1}],"else":[]}]},
+ "flavor":"Stare at one thing for nine years. It will remember you."},
+
+{"id":"reordered_packets","name":"Reordered Packets","char":"afterimage","type":"utility","rarity":"common","cost":0,"target":"enemy","keywords":[],
+ "ops":[{"op":"scramble","target":"enemy"},{"op":"status","id":"lag","n":1,"target":"enemy"}],
+ "up":{"ops":[{"op":"scramble","target":"enemy"},{"op":"status","id":"lag","n":2,"target":"enemy"}]},
+ "flavor":"Attack to about you was it. Now it is thinking."},
+
+{"id":"dropped_frame","name":"Dropped Frame","char":"afterimage","type":"utility","rarity":"common","cost":0,"target":"none","keywords":["volatile","delete"],
+ "ops":[{"op":"status","id":"phase","n":1,"target":"self"}],
+ "up":{"ops":[{"op":"status","id":"phase","n":1,"target":"self"},{"op":"draw","n":1}]},
+ "flavor":"You were hit in the frame that was never drawn."},
+
+{"id":"interlacing","name":"Interlacing","char":"afterimage","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":6},{"op":"if","cond":{"self_has":"phase"},"then":[{"op":"draw","n":1}],"else":[]}],
+ "up":{"ops":[{"op":"firewall","n":8},{"op":"if","cond":{"self_has":"phase"},"then":[{"op":"draw","n":1}],"else":[]}]},
+ "flavor":"Only half of you is ever on screen. They keep aiming at the other half."},
+
+{"id":"tailgating","name":"Tailgating","char":"afterimage","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":7},{"op":"if","cond":{"target_intent":"attack"},"then":[{"op":"firewall","n":4}],"else":[{"op":"status","id":"backdoor","n":2,"target":"enemy"}]}],
+ "up":{"ops":[{"op":"damage","n":8},{"op":"if","cond":{"target_intent":"attack"},"then":[{"op":"firewall","n":6}],"else":[{"op":"status","id":"backdoor","n":3,"target":"enemy"}]}]},
+ "flavor":"Carry a box. Everyone holds the door for a box."},
+
+{"id":"dotfile","name":"Dotfile","char":"afterimage","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"draw","n":2},{"op":"discard","n":1,"mode":"choose"}],
+ "stored":[{"on":"fight_start","ops":[{"op":"status","id":"stealth","n":1,"target":"self"}]}],
+ "up":{"ops":[{"op":"draw","n":3},{"op":"discard","n":1,"mode":"choose"}]},
+ "flavor":"Begin your name with a full stop and nobody will list you."},
+
+{"id":"session_hijacking","name":"Session Hijacking","char":"afterimage","type":"utility","rarity":"uncommon","cost":2,"target":"enemy","keywords":["delete"],
+ "ops":[{"op":"status","id":"spoofed","n":1,"target":"enemy"}],
+ "up":{"cost":1},
+ "flavor":"You are still logged in. So is somebody else."},
+
+{"id":"advanced_persistent_threat","name":"Advanced Persistent Threat","char":"afterimage","type":"process","rarity":"uncommon","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","every":2,"ops":[{"op":"status","id":"stealth","n":1,"target":"self"}]}],
+ "on_end":[{"op":"status","id":"backdoor","n":2,"target":"random"}],
+ "up":{"on_end":[{"op":"status","id":"backdoor","n":2,"target":"all"}]},
+ "flavor":"In the network for eleven years. Has a parking space."},
+
+{"id":"print_screen","name":"Print Screen","char":"afterimage","type":"utility","rarity":"uncommon","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"copy","what":"choose","n":1,"to":"hand","volatile":true},{"op":"draw","n":1}],
+ "up":{"ops":[{"op":"copy","what":"choose","n":2,"to":"hand","volatile":true},{"op":"draw","n":1}]},
+ "flavor":"Nothing comes out of the printer. Something is on the clipboard."},
+
+{"id":"refresh_rate","name":"Refresh Rate","char":"afterimage","type":"process","rarity":"uncommon","cost":2,"size":2,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","every":2,"ops":[{"op":"status","id":"phase","n":1,"target":"self"}]},{"on":"dodge","ops":[{"op":"hurt","n":7,"target":"enemy"}]}],
+ "up":{"size":1},
+ "flavor":"You flicker. Only pigeons and prosecutors can tell."},
+
+{"id":"double_buffering","name":"Double Buffering","char":"afterimage","type":"utility","rarity":"uncommon","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"status","id":"fork","n":1,"target":"self"}],
+ "up":{"ops":[{"op":"status","id":"fork","n":1,"target":"self"},{"op":"draw","n":1}]},
+ "flavor":"Draw it where nobody can see. Then show everyone twice."},
+
+{"id": "lag_compensation", "name": "Lag Compensation", "char": "afterimage", "type": "process", "rarity": "uncommon", "cost": 1, "size": 1, "target": "none", "keywords": [], "ops": [{"op": "status", "id": "lag", "n": 1, "target": "all"}], "triggers": [{"on": "status_applied", "id": "lag", "ops": [{"op": "hurt", "n": 6, "target": "enemy"}]}], "up": {"triggers": [{"on": "status_applied", "id": "lag", "ops": [{"op": "hurt", "n": 9, "target": "enemy"}]}]}, "flavor": "On your screen you missed. The server has reviewed your screen."},
+
+{"id":"bufferbloat","name":"Bufferbloat","char":"afterimage","type":"utility","rarity":"uncommon","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"status","id":"lag","n":3,"target":"all"}],
+ "up":{"ops":[{"op":"status","id":"lag","n":4,"target":"all"}]},
+ "flavor":"Everything will be delivered. It is only a question of the century."},
+
+{"id":"rootkit","name":"Rootkit","char":"afterimage","type":"exploit","rarity":"uncommon","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"multiply_status","id":"backdoor","x":2,"target":"enemy"},{"op":"damage","n":9}],
+ "up":{"ops":[{"op":"multiply_status","id":"backdoor","x":2,"target":"enemy"},{"op":"damage","n":4,"times":3}]},
+ "flavor":"Ask the system whether it is there. The system says no, in your voice."},
+
+{"id":"motion_blur","name":"Motion Blur","char":"afterimage","type":"exploit","rarity":"uncommon","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":{"base":5,"x":4,"per":"self:phase"}}],
+ "up":{"ops":[{"op":"damage","n":{"base":6,"x":6,"per":"self:phase"}}]},
+ "flavor":"Everyone turns this setting off. That is how it gets close."},
+
+{"id":"kill_screen","name":"Kill Screen","char":"afterimage","type":"exploit","rarity":"rare","cost":3,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":{"base":18,"x":8,"per":"self:stealth"}}],
+ "up":{"ops":[{"op":"damage","n":{"base":20,"x":12,"per":"self:stealth"}}]},
+ "flavor":"Level 256. Nobody designed it. Everybody ends there."},
+
+{"id":"frame_skip","name":"Frame Skip","char":"afterimage","type":"utility","rarity":"rare","cost":3,"target":"none","keywords":["delete"],
+ "ops":[{"op":"extra_turn"}],
+ "up":{"cost":2},
+ "flavor":"The world is running at half speed. You read the options menu."},
+
+{"id":"remote_desktop","name":"Remote Desktop","char":"afterimage","type":"process","rarity":"rare","cost":3,"size":3,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","every":2,"ops":[{"op":"status","id":"spoofed","n":1,"target":"random"}]}],
+ "on_end":[{"op":"status","id":"lag","n":3,"target":"all"}],
+ "up":{"cost":2,"size":2},
+ "flavor":"The cursor moves. You both wait to see who is doing it."},
+
+{"id":"hall_of_mirrors","name":"Hall of Mirrors","char":"afterimage","type":"process","rarity":"rare","cost":2,"size":2,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"card_played","type":"exploit","limit":1,"ops":[{"op":"copy","what":"last_played","n":1,"to":"hand","free":true,"volatile":true}]}],
+ "up":{"size":1},
+ "flavor":"Delete one wall and the room shows you every place you have ever stood."},
+
+{"id": "idle_timeout", "name": "Idle Timeout", "char": "afterimage", "type": "process", "rarity": "rare", "cost": 1, "size": 1, "target": "none", "keywords": [], "ops": [], "triggers": [{"on": "turn_end", "if": {"per": "cards_played", "lte": 2}, "ops": [{"op": "status", "id": "phase", "n": 1, "target": "self"}, {"op": "status", "id": "stealth", "n": 1, "target": "self"}]}], "up": {"triggers": [{"on": "turn_end", "if": {"per": "cards_played", "lte": 3}, "ops": [{"op": "status", "id": "phase", "n": 1, "target": "self"}, {"op": "status", "id": "stealth", "n": 1, "target": "self"}]}]}, "flavor": "Do nothing for long enough and the system forgets you were a threat."}
+
+]}

@@ -1,0 +1,1103 @@
+{
+ "items": [
+  {
+   "id": "fan_wraith",
+   "name": "Fan Wraith",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    40,
+    48
+   ],
+   "moves": {
+    "gust": {
+     "name": "Cold gust",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "heat",
+       "n": -4,
+       "target": "enemy"
+      }
+     ],
+     "say": "Refreshing."
+    },
+    "blades": {
+     "name": "Bare blades",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 3
+      }
+     ]
+    },
+    "spin_up": {
+     "name": "Spin up",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 4
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "gust",
+     "blades",
+     "spin_up"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Still cooling a machine that is no longer there. The gust takes 4 Heat off you, which sounds kind. Down here, a program with no Heat goes slow. Keep a little."
+  },
+  {
+   "id": "coolant_leech",
+   "name": "Coolant Leech",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    42,
+    49
+   ],
+   "moves": {
+    "sip": {
+     "name": "Sip",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 6,
+        "x": 1,
+        "per": "heat",
+        "max": 16
+       }
+      },
+      {
+       "op": "heal",
+       "n": {
+        "base": 0,
+        "x": 1,
+        "per": "heat",
+        "max": 12
+       },
+       "target": "self"
+      },
+      {
+       "op": "heat",
+       "n": -3,
+       "target": "enemy"
+      }
+     ],
+     "say": "Warm."
+    },
+    "latch": {
+     "name": "Latch",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      },
+      {
+       "op": "status",
+       "id": "leaky",
+       "n": 2,
+       "target": "enemy"
+      }
+     ]
+    },
+    "digest": {
+     "name": "Digest",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "latch",
+     "sip",
+     "digest"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Drinks Heat. Each point you carry adds 1 damage to the sip and heals it for 1. Serve it nothing and it goes hungry."
+  },
+  {
+   "id": "frost_rack",
+   "name": "Frostbitten Blade",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    76,
+    86
+   ],
+   "moves": {
+    "ice_over": {
+     "name": "Ice over",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "insulated",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "Initialising. Initialising."
+    },
+    "slide": {
+     "name": "Slide out",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ]
+    },
+    "shed": {
+     "name": "Shed frost",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7,
+       "times": 2
+      },
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "ice_over",
+     "slide",
+     "shed"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "firewall_broken",
+     "ops": [
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "limit": 1
+    }
+   ],
+   "start": [],
+   "desc": "One server blade, still at its post, walking it. The ice does not melt between turns, so chip at it. Break the last of its Firewall and it stands there Exposed, remembering summer."
+  },
+  {
+   "id": "watcher_drone",
+   "name": "Watcher",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    26,
+    32
+   ],
+   "moves": {
+    "mark": {
+     "name": "Tag subject",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "status",
+       "id": "backdoor",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Smile."
+    },
+    "ping": {
+     "name": "Ping",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 3,
+       "times": 2
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "mark",
+     "ping"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Records everything and reports to nobody. Each tag adds 1 to every hit you take for the rest of the fight. It is a small number for a surprisingly short time."
+  },
+  {
+   "id": "pump_monk",
+   "name": "Pump Monk",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    30,
+    35
+   ],
+   "moves": {
+    "pulse": {
+     "name": "Pulse",
+     "ops": [
+      {
+       "op": "heal",
+       "n": 9,
+       "target": "all_allies"
+      }
+     ],
+     "say": "In. Out."
+    },
+    "cleanse": {
+     "name": "Flush the lines",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "all_allies",
+       "kind": "debuff"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    },
+    "beat": {
+     "name": "Heavy beat",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 9
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "beat",
+     "pulse",
+     "cleanse"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Took a vow of circulation. Heals its whole side for 9 and washes off anything you stuck to them. Everything you do slowly, it undoes."
+  },
+  {
+   "id": "ice_tick",
+   "name": "Condensate Tick",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    24,
+    29
+   ],
+   "moves": {
+    "siphon": {
+     "name": "Siphon",
+     "ops": [
+      {
+       "op": "steal_firewall",
+       "target": "enemy"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "say": "Ssssip."
+    },
+    "prick": {
+     "name": "Prick",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "prick",
+     "siphon"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Every 2nd turn it drinks your Firewall and wears it. Then everyone else takes their turn. Notice the order they stand in."
+  },
+  {
+   "id": "heatpipe_eel",
+   "name": "Heatpipe Eel",
+   "region": "cooling",
+   "tier": "normal",
+   "hp": [
+    74,
+    83
+   ],
+   "moves": {
+    "conduct": {
+     "name": "Conduct",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      },
+      {
+       "op": "heat",
+       "n": 4,
+       "target": "enemy"
+      }
+     ],
+     "say": "You look cold."
+    },
+    "lash": {
+     "name": "Fin lash",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 2
+      }
+     ]
+    },
+    "convection": {
+     "name": "Convection",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "heat",
+        "gte": 6
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 24
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 13
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "conduct",
+     "lash",
+     "convection"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "overheat",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Moves heat from where it is to where you are. Convection does 26 if you have 6 or more Heat, and 14 if you do not. If you Overheat it gains 2 Voltage and looks pleased."
+  },
+  {
+   "id": "chiller_knight",
+   "name": "Chiller Knight",
+   "region": "cooling",
+   "tier": "elite",
+   "hp": [
+    143,
+    156
+   ],
+   "moves": {
+    "raise_shield": {
+     "name": "Raise radiator",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 20,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "retaliate",
+       "n": 4,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ],
+     "say": "Have at thee, slowly."
+    },
+    "couch": {
+     "name": "Couch lance",
+     "ops": [
+      {
+       "op": "status",
+       "id": "retaliate",
+       "n": -4,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "next": "lance",
+     "wind_up": true,
+     "say": "Stand still, please."
+    },
+    "lance": {
+     "name": "Pipe lance",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 34
+      }
+     ]
+    },
+    "riposte": {
+     "name": "Riposte",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10,
+       "times": 2
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "raise_shield",
+     "couch",
+     "riposte"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "intro": "None shall pass. None have asked.",
+   "desc": "Guards a door that froze shut in 2003. Shield up, each hit costs you 4. Then the shield drops to level the lance, and for one turn it is Exposed. That is the turn. Hit it, or brace for 38."
+  },
+  {
+   "id": "raid_disk",
+   "name": "RAID Triplet",
+   "region": "cooling",
+   "tier": "elite",
+   "hp": [
+    42,
+    49
+   ],
+   "moves": {
+    "stripe": {
+     "name": "Stripe",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 2
+      }
+     ]
+    },
+    "mirror": {
+     "name": "Mirror",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 9,
+       "target": "all_allies"
+      },
+      {
+       "op": "damage",
+       "n": 4
+      }
+     ]
+    },
+    "parity": {
+     "name": "Parity check",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ]
+    },
+    "rebuild": {
+     "name": "Rebuild array",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "all_of": [
+         {
+          "per": "enemies",
+          "lte": 2
+         },
+         {
+          "per": "turn",
+          "lte": 7
+         }
+        ]
+       },
+       "then": [
+        {
+         "op": "lose_hp",
+         "n": 6,
+         "target": "self"
+        },
+        {
+         "op": "damage",
+         "n": 5
+        },
+        {
+         "op": "summon",
+         "enemy": "raid_disk",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 13
+        }
+       ]
+      }
+     ],
+     "say": "Rebuilding. Do not remove any drives."
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "stripe": 3,
+     "mirror": 2,
+     "parity": 3
+    },
+    "no_repeat": 1,
+    "first": "parity"
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "next",
+       "move": "rebuild"
+      }
+     ],
+     "limit": 1
+    }
+   ],
+   "start": [],
+   "intro": "No single point of failure. Three of them.",
+   "desc": "Three drives, one memory. When one fails, the others spend 6 Integrity to rebuild it, unless they fail too. Wear them down evenly and drop them together. The spare parts warranty runs out after turn 7."
+  },
+  {
+   "id": "absolute_zero",
+   "name": "ABSOLUTE ZERO",
+   "region": "cooling",
+   "tier": "boss",
+   "hp": [
+    270,
+    270
+   ],
+   "moves": {
+    "frost": {
+     "name": "Hoarfrost",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      },
+      {
+       "op": "lock_card",
+       "n": 1
+      }
+     ],
+     "say": "Hold that for me."
+    },
+    "icicles": {
+     "name": "Icicles",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7,
+       "times": 3
+      }
+     ]
+    },
+    "seed": {
+     "name": "Seed crystal",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "ice_shard",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 18,
+         "target": "self"
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ]
+    },
+    "descend": {
+     "name": "Approaching zero",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "zero",
+     "wind_up": true,
+     "say": "Two hundred and seventy-two below."
+    },
+    "zero": {
+     "name": "Zero kelvin",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "heat",
+        "gte": 5
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 15
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 36
+        }
+       ]
+      }
+     ],
+     "say": "Nothing moves."
+    },
+    "deep_lock": {
+     "name": "Deep freeze",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 19
+      }
+     ]
+    },
+    "crack": {
+     "name": "Thermal shock",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 23
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "enemy"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "frost",
+     "icicles",
+     "seed",
+     "descend"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "overheat",
+     "ops": [
+      {
+       "op": "hurt",
+       "n": 20,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "Colder.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "ice_shard",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "deep_lock",
+       "descend",
+       "icicles",
+       "seed"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "I can hear every atom. They are so quiet.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "crack",
+       "descend",
+       "deep_lock"
+      ]
+     }
+    }
+   ],
+   "intro": "Please do not touch the glass. You will stay there.",
+   "desc": "Built to compute the coldest possible answer. It locks cards in your next hand. Zero kelvin does 42, or only 18 if you are at 5 Heat or more. In this one room, running hot is the safe choice."
+  },
+  {
+   "id": "leviathan_loop",
+   "name": "LEVIATHAN LOOP",
+   "region": "cooling",
+   "tier": "boss",
+   "hp": [
+    289,
+    289
+   ],
+   "moves": {
+    "surge": {
+     "name": "Surge",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 20
+      }
+     ]
+    },
+    "coil": {
+     "name": "Coil",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 14
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 1,
+       "target": "enemy"
+      },
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      }
+     ]
+    },
+    "pressurise": {
+     "name": "Pressurise",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 2
+      }
+     ],
+     "say": "The gauge moves."
+    },
+    "open_valve": {
+     "name": "Open the valve",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "tentacle_pump",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 16,
+         "target": "self"
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ]
+    },
+    "inhale": {
+     "name": "Draw down",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "waterhammer",
+     "wind_up": true,
+     "say": "The pipes go quiet."
+    },
+    "waterhammer": {
+     "name": "Water hammer",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 32
+      }
+     ]
+    },
+    "scald": {
+     "name": "Scald",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 20
+      },
+      {
+       "op": "heat",
+       "n": 5,
+       "target": "enemy"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "surge",
+     "open_valve",
+     "pressurise",
+     "inhale"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "id": "voltage"
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 4,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "The water turns warm.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "tentacle_pump",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "scald",
+       "open_valve",
+       "pressurise",
+       "inhale",
+       "coil"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "It has found its own tail.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "overvolt",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "scald",
+       "inhale",
+       "surge"
+      ]
+     }
+    }
+   ],
+   "intro": "It goes all the way round. It always has.",
+   "desc": "One pipe, eleven kilometres, no beginning anyone has found. Its pressure builds as Voltage every loop. Tentacle Pumps carry that pressure. Kill one and the Loop loses all of its Voltage and shudders with 4 Lag."
+  }
+ ]
+}

@@ -1,0 +1,1070 @@
+{
+ "items": [
+  {
+   "id": "feral_inkjet",
+   "name": "Feral Inkjet",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    46,
+    53
+   ],
+   "moves": {
+    "chew": {
+     "name": "Chew",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      }
+     ]
+    },
+    "jam": {
+     "name": "Jam",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "add_card",
+       "card": "paper_jam",
+       "n": 1,
+       "to": "draw"
+      }
+     ],
+     "say": "Tray empty."
+    },
+    "head_clean": {
+     "name": "Clean print heads",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "say": "Low on cyan."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "chew",
+     "jam",
+     "head_clean"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Abandoned for refusing to print black without cyan. It still refuses. Every jam goes into your draw pile, so a long fight is a worse one."
+  },
+  {
+   "id": "crt_mimic",
+   "name": "CRT Mimic",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    53,
+    60
+   ],
+   "moves": {
+    "standby": {
+     "name": "Standby",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "prime_time": {
+     "name": "Prime time",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ],
+     "say": "And we are back."
+    },
+    "channel_hop": {
+     "name": "Channel hop",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 3
+      }
+     ]
+    },
+    "static": {
+     "name": "Static",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "standby",
+     "standby",
+     "standby",
+     "prime_time",
+     "channel_hop",
+     "static"
+    ],
+    "loop_from": 3
+   },
+   "triggers": [
+    {
+     "on": "hit_taken",
+     "ops": [
+      {
+       "op": "next",
+       "move": "prime_time"
+      }
+     ],
+     "per_fight": 1
+    }
+   ],
+   "start": [],
+   "desc": "Looks like an ordinary dead television until you touch it. Asleep, it warms up by 1 Voltage a turn for three turns. The first hit wakes it. Use the quiet, then make that hit a good one."
+  },
+  {
+   "id": "cable_serpent",
+   "name": "Cable Serpent",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    31,
+    38
+   ],
+   "moves": {
+    "tangle": {
+     "name": "Tangle",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Which end is yours."
+    },
+    "constrict": {
+     "name": "Constrict",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 4,
+        "x": 1.5,
+        "per": "turn",
+        "max": 16
+       }
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "constrict",
+     "tangle"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Nobody put it in the drawer like that. It tightens every turn, by about 1.5 damage. Untangling it slowly is not an option."
+  },
+  {
+   "id": "drive_spider",
+   "name": "Drive Spider",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    17,
+    22
+   ],
+   "moves": {
+    "skitter": {
+     "name": "Skitter",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 3,
+       "times": 2
+      }
+     ]
+    },
+    "scratch": {
+     "name": "Scratch platter",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "add_card",
+       "card": "bad_sector",
+       "n": 1,
+       "to": "discard"
+      }
+     ]
+    },
+    "click": {
+     "name": "Click",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 4,
+       "target": "self"
+      }
+     ],
+     "next": "head_crash",
+     "wind_up": true,
+     "say": "Click. Click."
+    },
+    "head_crash": {
+     "name": "Head crash",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 16
+      },
+      {
+       "op": "lose_hp",
+       "n": 99,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "skitter",
+     "scratch",
+     "click"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "You can hear it failing. On its 4th turn it crashes its heads into you for 12 and dies of it. Kill it first, or have Firewall ready."
+  },
+  {
+   "id": "modem_banshee",
+   "name": "Modem Banshee",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    30,
+    37
+   ],
+   "moves": {
+    "dial": {
+     "name": "Dial",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "say": "Please hang up the phone."
+    },
+    "handshake": {
+     "name": "Handshake",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ],
+     "next": "carrier",
+     "wind_up": true,
+     "say": "Skree. Bong. Bong."
+    },
+    "carrier": {
+     "name": "Carrier scream",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      },
+      {
+       "op": "status",
+       "id": "throttled",
+       "n": 1,
+       "target": "enemy"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "dial",
+     "handshake"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Has been trying to connect since the exchange closed. You always know when the scream is coming. Everyone in the postcode knows."
+  },
+  {
+   "id": "floppy_flock",
+   "name": "Floppy Flock",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    13,
+    16
+   ],
+   "moves": {
+    "flap": {
+     "name": "Flap",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      }
+     ]
+    },
+    "flutter": {
+     "name": "Flutter",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 1,
+       "times": 2
+      }
+     ]
+    },
+    "write_protect": {
+     "name": "Write protect",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 5,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 3
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "flap": 2,
+     "flutter": 2,
+     "write_protect": 1
+    },
+    "no_repeat": 2
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Disk one of three. Losing a disk upsets the others: each gains 2 Voltage. It is kinder, and safer, to take them all at once."
+  },
+  {
+   "id": "ball_mouse",
+   "name": "Ball Mouse",
+   "region": "junkyard",
+   "tier": "normal",
+   "hp": [
+    24,
+    30
+   ],
+   "moves": {
+    "click": {
+     "name": "Click",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "enemy"
+      }
+     ]
+    },
+    "gnaw": {
+     "name": "Gnaw",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    },
+    "double_click": {
+     "name": "Double-click",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 2
+      }
+     ]
+    },
+    "cornered": {
+     "name": "Cornered",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 3
+      }
+     ],
+     "say": "Squeak."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "gnaw",
+     "click",
+     "double_click"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.5,
+     "say": "It has run out of mat.",
+     "ops": [],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "cornered",
+       "gnaw"
+      ]
+     }
+    }
+   ],
+   "desc": "Lint on the rollers, malice in the cord. Its click leaves you Exposed for whoever hits next. Below half Integrity it fights like something with no wall behind it, so do not leave it half finished."
+  },
+  {
+   "id": "fax_revenant",
+   "name": "Fax Revenant",
+   "region": "junkyard",
+   "tier": "elite",
+   "hp": [
+    92,
+    100
+   ],
+   "moves": {
+    "cover_sheet": {
+     "name": "Cover sheet",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      },
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      }
+     ],
+     "say": "Page one of many."
+    },
+    "transmit": {
+     "name": "Transmit",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": {
+        "base": 2,
+        "x": 0.5,
+        "per": "turn",
+        "max": 6
+       }
+      }
+     ],
+     "say": "Receiving."
+    },
+    "redial": {
+     "name": "Redial",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 11
+      },
+      {
+       "op": "add_card",
+       "card": "nag_screen",
+       "n": 1,
+       "to": "draw"
+      }
+     ]
+    },
+    "all_pages": {
+     "name": "Send all pages",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6,
+       "times": {
+        "base": 2,
+        "x": 0.5,
+        "per": "turn",
+        "max": 6
+       }
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "cover_sheet",
+     "transmit",
+     "redial"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "enemy_turn_start",
+     "ops": [
+      {
+       "op": "add_card",
+       "card": "spam",
+       "n": 1,
+       "to": "discard"
+      }
+     ],
+     "every": 2
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.4,
+     "say": "The paper roll has no end.",
+     "ops": [],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "all_pages",
+       "cover_sheet"
+      ]
+     }
+    }
+   ],
+   "intro": "You have one new message. You have always had one new message.",
+   "desc": "The office closed. The fax did not. Every 2nd turn another page of spam arrives in your discard pile, and Transmit hits more often the longer you stay on the line."
+  },
+  {
+   "id": "compactor",
+   "name": "Compactor",
+   "region": "junkyard",
+   "tier": "elite",
+   "hp": [
+    105,
+    115
+   ],
+   "moves": {
+    "rev": {
+     "name": "Rev the pump",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      },
+      {
+       "op": "heat",
+       "n": 2,
+       "target": "enemy"
+      }
+     ]
+    },
+    "grab": {
+     "name": "Grab",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 14
+      },
+      {
+       "op": "status",
+       "id": "leaky",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "In you go."
+    },
+    "lower": {
+     "name": "Lower the plate",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "next": "crush",
+     "wind_up": true,
+     "say": "Please keep clear of the plate."
+    },
+    "crush": {
+     "name": "Crush",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 28
+      },
+      {
+       "op": "end_tasks",
+       "mode": "random"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "rev",
+     "grab",
+     "lower"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "intro": "All items will be reduced to a cube. You are an item.",
+   "desc": "It makes large things small. The plate comes down every 4th turn for 28 and flattens one of your running tasks. Ending a cheap task yourself first is allowed. So is Lag."
+  },
+  {
+   "id": "laserjet_rex",
+   "name": "LASERJET REX",
+   "region": "junkyard",
+   "tier": "boss",
+   "hp": [
+    176,
+    176
+   ],
+   "moves": {
+    "chomp": {
+     "name": "Chomp",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ]
+    },
+    "tail": {
+     "name": "Power-cord tail",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 9
+      },
+      {
+       "op": "status",
+       "id": "leaky",
+       "n": 2,
+       "target": "enemy"
+      }
+     ]
+    },
+    "warm_up": {
+     "name": "Warming up",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "heat",
+       "n": 3,
+       "target": "enemy"
+      }
+     ],
+     "next": "toner_breath",
+     "wind_up": true,
+     "say": "Warming up."
+    },
+    "toner_breath": {
+     "name": "Toner breath",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 12,
+        "x": 2,
+        "per": "heat",
+        "max": 32
+       }
+      }
+     ]
+    },
+    "hatch": {
+     "name": "Shake the cartridge",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "toner_imp",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 9
+      }
+     ],
+     "say": "There is always a bit left."
+    },
+    "duplex": {
+     "name": "Duplex",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 2
+      }
+     ],
+     "say": "Both sides."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "hatch",
+     "chomp",
+     "warm_up"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.55,
+     "say": "Tray 2 is empty. Tray 2 is angry.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      },
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "toner_imp",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "duplex",
+       "warm_up",
+       "hatch",
+       "tail"
+      ]
+     }
+    },
+    {
+     "below": 0.2,
+     "say": "Replace toner. Replace toner.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "warm_up",
+       "duplex"
+      ]
+     }
+    }
+   ],
+   "intro": "Forty pages a minute. You are page one.",
+   "desc": "The office's top predator. Toner breath hits for 12, plus 2 for every point of Heat you are carrying. Cool down when it starts warming up. Every Toner Imp you clear leaves Rex Exposed."
+  },
+  {
+   "id": "landfill_king",
+   "name": "KING OF THE LANDFILL",
+   "region": "junkyard",
+   "tier": "boss",
+   "hp": [
+    160,
+    160
+   ],
+   "moves": {
+    "sceptre": {
+     "name": "Sceptre",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 13
+      }
+     ]
+    },
+    "tribute": {
+     "name": "Demand tribute",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      },
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "scrap_heap",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 12,
+         "target": "self"
+        }
+       ]
+      }
+     ],
+     "say": "Bring me something with a warranty."
+    },
+    "tip": {
+     "name": "Tip the pile",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "next": "avalanche",
+     "wind_up": true,
+     "say": "Long live the pile."
+    },
+    "avalanche": {
+     "name": "Avalanche",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 12,
+        "x": 6,
+        "per": "enemies",
+        "max": 30
+       }
+      }
+     ]
+    },
+    "recycle": {
+     "name": "Recycle",
+     "ops": [
+      {
+       "op": "heal",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "Nothing is wasted here."
+    },
+    "royal_decree": {
+     "name": "Royal decree",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7,
+       "times": 2
+      },
+      {
+       "op": "add_card",
+       "card": "bad_sector",
+       "n": 1,
+       "to": "discard"
+      }
+     ],
+     "say": "We hereby own that."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "tribute",
+     "sceptre",
+     "tip"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 2,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.5,
+     "say": "The King falls. The pile picks him up.",
+     "ops": [
+      {
+       "op": "heal",
+       "n": 30,
+       "target": "self"
+      },
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "scrap_heap",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "royal_decree",
+       "tribute",
+       "tip",
+       "recycle"
+      ]
+     }
+    },
+    {
+     "below": 0.2,
+     "say": "You cannot throw me away. I live here.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 3,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "sceptre",
+       "royal_decree"
+      ]
+     }
+    }
+   ],
+   "intro": "Everything ends up here. Then it bows.",
+   "desc": "Crowned himself, with a heatsink. Scrap Heaps repair him, and Avalanche gains 6 damage for every body on his side. Clear the heaps. Each one that goes leaves the crown crooked and the King Exposed."
+  }
+ ]
+}

@@ -1,0 +1,1103 @@
+{
+ "items": [
+  {
+   "id": "popup",
+   "name": "Pop-Up",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    17,
+    22
+   ],
+   "moves": {
+    "nag": {
+     "name": "Nag",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "say": "Are you sure?"
+    },
+    "new_window": {
+     "name": "Open in new window",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "shard_popup",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 5
+        }
+       ]
+      }
+     ],
+     "say": "This will only take a moment."
+    },
+    "remind": {
+     "name": "Remind me later",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "add_card",
+       "card": "popup_ad",
+       "n": 1,
+       "to": "discard"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "weighted",
+    "weights": {
+     "nag": 3,
+     "new_window": 2,
+     "remind": 1
+    },
+    "no_repeat": 2,
+    "first": "nag"
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Has one message and a deep need to deliver it. The close button is decorative. Left alone, it opens more of itself for company."
+  },
+  {
+   "id": "jumper_crab",
+   "name": "Jumper Crab",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    29,
+    34
+   ],
+   "moves": {
+    "pinch": {
+     "name": "Pinch",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 2
+      }
+     ]
+    },
+    "pins_out": {
+     "name": "Pins out",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 5,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "retaliate",
+       "n": 3,
+       "target": "self"
+      }
+     ],
+     "say": "Mind the pins."
+    },
+    "snap": {
+     "name": "Snap shut",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10
+      },
+      {
+       "op": "status",
+       "id": "retaliate",
+       "n": -3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "pinch",
+     "pins_out",
+     "snap"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Lives in the shallow end of the board and resents being configured. When the pins are out, touching it costs you 3 a hit. They go back in when it attacks."
+  },
+  {
+   "id": "sentry_av",
+   "name": "Beat Cop AV",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    48,
+    55
+   ],
+   "moves": {
+    "patrol": {
+     "name": "Patrol",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "Evening."
+    },
+    "scan": {
+     "name": "Routine scan",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "firewall",
+       "n": 7,
+       "target": "self"
+      }
+     ]
+    },
+    "citation": {
+     "name": "Speeding citation",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 4,
+        "x": 2,
+        "per": "cards_played",
+        "max": 16
+       }
+      }
+     ],
+     "say": "Do you know how many cards you were doing?"
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "patrol",
+     "scan",
+     "citation"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Walks the same nine traces every night. The citation is worse the more cards you played that turn. It keeps a tally. It is proud of the tally."
+  },
+  {
+   "id": "swollen_cap",
+   "name": "Swollen Cap",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    30,
+    37
+   ],
+   "moves": {
+    "thump": {
+     "name": "Thump",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    },
+    "bulge": {
+     "name": "Bulge",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "say": "I feel fine."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "thump",
+     "bulge"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "hurt",
+       "n": {
+        "base": 5,
+        "x": 1,
+        "per": "self:voltage",
+        "max": 15
+       },
+       "target": "enemy"
+      },
+      {
+       "op": "hurt",
+       "n": 8,
+       "target": "allies"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Rated for two thousand hours and has done two hundred thousand. Bursts when killed, over you and its friends alike. The longer it swells, the worse the burst."
+  },
+  {
+   "id": "trace_runner",
+   "name": "Trace Runner",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    17,
+    22
+   ],
+   "moves": {
+    "dash": {
+     "name": "Dash",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 3,
+       "times": 2
+      }
+     ]
+    },
+    "reroute": {
+     "name": "Reroute",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "status",
+       "id": "phase",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "say": "Coming through."
+    },
+    "deliver": {
+     "name": "Deliver",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "all_allies"
+      }
+     ],
+     "say": "Sign here."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "dash",
+     "reroute",
+     "deliver"
+    ]
+   },
+   "triggers": [],
+   "start": [
+    {
+     "op": "status",
+     "id": "phase",
+     "n": 1,
+     "target": "self"
+    }
+   ],
+   "desc": "A courier. Quick enough that the first hit usually lands where it was. Small hits are cheaper to waste. The parcel is always voltage."
+  },
+  {
+   "id": "bios_clerk",
+   "name": "BIOS Clerk",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    22,
+    26
+   ],
+   "moves": {
+    "stamp": {
+     "name": "Stamp approval",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "ally"
+      },
+      {
+       "op": "firewall",
+       "n": 4,
+       "target": "self"
+      }
+     ],
+     "say": "Approved."
+    },
+    "beep": {
+     "name": "One long beep",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ]
+    },
+    "form": {
+     "name": "Request form 0x80",
+     "ops": [
+      {
+       "op": "status",
+       "id": "encrypted",
+       "n": 1,
+       "target": "enemy"
+      },
+      {
+       "op": "firewall",
+       "n": 5,
+       "target": "all_allies"
+      }
+     ],
+     "say": "In triplicate."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "stamp",
+     "beep",
+     "form"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "First to arrive every morning. Harmless alone. Beside anyone else it is the most dangerous thing in the room, because it is organised."
+  },
+  {
+   "id": "dust_bunny",
+   "name": "Dust Bunny",
+   "region": "motherboard",
+   "tier": "normal",
+   "hp": [
+    34,
+    41
+   ],
+   "moves": {
+    "bump": {
+     "name": "Soft bump",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    },
+    "settle": {
+     "name": "Settle",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "all_allies"
+      }
+     ]
+    },
+    "clog": {
+     "name": "Clog the intake",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4
+      },
+      {
+       "op": "heat",
+       "n": 3,
+       "target": "enemy"
+      }
+     ],
+     "say": "Hello."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "bump",
+     "settle",
+     "clog"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 1,
+       "target": "enemy"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Lint with two lights in it. Gets into the fans, which raises your Heat, and drifts in front of its friends. It does not know it is in a fight. When it dies, you lose a card from your next draw thinking about it."
+  },
+  {
+   "id": "vrm_hydra",
+   "name": "VRM Hydra",
+   "region": "motherboard",
+   "tier": "elite",
+   "hp": [
+    95,
+    105
+   ],
+   "moves": {
+    "three_phase": {
+     "name": "Three-phase bite",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 4,
+       "times": 3
+      }
+     ]
+    },
+    "regulate": {
+     "name": "Regulate",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 9
+      },
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "spit": {
+     "name": "Spit sparks",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      },
+      {
+       "op": "heat",
+       "n": 3,
+       "target": "enemy"
+      }
+     ]
+    },
+    "two_phase": {
+     "name": "Two-phase bite",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 2
+      }
+     ],
+     "say": "We can share."
+    },
+    "single_phase": {
+     "name": "Single-phase bite",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ],
+     "say": "Now it is all mine."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "three_phase",
+     "regulate",
+     "spit"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.66,
+     "say": "One head goes dark.",
+     "ops": [],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "two_phase",
+       "spit",
+       "regulate"
+      ]
+     }
+    },
+    {
+     "below": 0.33,
+     "say": "The last head takes the whole load.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "overvolt",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "single_phase",
+       "spit"
+      ]
+     }
+    }
+   ],
+   "intro": "Input, twelve volts. Output, no comment.",
+   "desc": "Three heads sharing one load. Remove a head and the rest carry more. Many small bites at the start, one very large one at the end, and the last head never stops climbing."
+  },
+  {
+   "id": "quarantine_unit",
+   "name": "Quarantine Unit",
+   "region": "motherboard",
+   "tier": "elite",
+   "hp": [
+    90,
+    100
+   ],
+   "moves": {
+    "detain": {
+     "name": "Detain",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      },
+      {
+       "op": "lock_card",
+       "n": 1
+      }
+     ],
+     "say": "This one stays with me."
+    },
+    "baton": {
+     "name": "Baton",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ]
+    },
+    "lockdown": {
+     "name": "Lockdown",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "lock_card",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 9
+      }
+     ],
+     "say": "Nobody touch anything."
+    },
+    "transfer": {
+     "name": "Transfer to holding",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 15
+      },
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "detain",
+     "baton",
+     "lockdown",
+     "transfer"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "intro": "You have been identified as a possible threat. Possible is enough.",
+   "desc": "An armoured van with opinions. It locks cards in your next hand, then hits you while you look for the key. Keep something useful in Storage. It has never thought to check there."
+  },
+  {
+   "id": "southbridge",
+   "name": "THE SOUTHBRIDGE",
+   "region": "motherboard",
+   "tier": "boss",
+   "hp": [
+    168,
+    168
+   ],
+   "moves": {
+    "gate": {
+     "name": "Swing the gate",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12
+      }
+     ]
+    },
+    "paperwork": {
+     "name": "Check papers",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      },
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Purpose of visit."
+    },
+    "raise": {
+     "name": "Raise the span",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "next": "drop",
+     "wind_up": true,
+     "say": "Stand clear of the bridge."
+    },
+    "drop": {
+     "name": "Drop the span",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 23
+      }
+     ]
+    },
+    "weigh": {
+     "name": "Weigh station",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 8,
+        "x": 1,
+        "per": "cards_played",
+        "max": 18
+       }
+      }
+     ],
+     "say": "You are over the limit."
+    },
+    "bus_lane": {
+     "name": "Bus lane",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 3
+      },
+      {
+       "op": "status",
+       "id": "insulated",
+       "n": 4,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "paperwork",
+     "gate",
+     "raise"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "scrap",
+        "gte": 2
+       },
+       "then": [
+        {
+         "op": "steal_scrap",
+         "n": 2
+        }
+       ],
+       "else": [
+        {
+         "op": "hurt",
+         "n": 3,
+         "target": "enemy"
+        }
+       ]
+      }
+     ],
+     "if": {
+      "all_of": [
+       {
+        "per": "cards_played",
+        "gte": 4
+       },
+       {
+        "not": {
+         "self_has": "insulated"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "scrap",
+        "gte": 2
+       },
+       "then": [
+        {
+         "op": "steal_scrap",
+         "n": 2
+        }
+       ],
+       "else": [
+        {
+         "op": "hurt",
+         "n": 3,
+         "target": "enemy"
+        }
+       ]
+      }
+     ],
+     "if": {
+      "self_has": "insulated"
+     }
+    },
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "scrap",
+       "n": 30
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.5,
+     "say": "Peak hours. Tolls now apply to every card.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "insulated",
+       "n": 8,
+       "target": "self"
+      },
+      {
+       "op": "firewall",
+       "n": 15,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "weigh",
+       "raise",
+       "bus_lane"
+      ]
+     }
+    }
+   ],
+   "intro": "Exact change only.",
+   "desc": "Everything on the board has crossed it at some point, and paid. From your 4th card each turn it takes 2 scrap per card. If you have none, it takes 3 Integrity. At peak hours the toll starts with the first card. The drawer opens when it falls."
+  },
+  {
+   "id": "defender_prime",
+   "name": "DEFENDER PRIME",
+   "region": "motherboard",
+   "tier": "boss",
+   "hp": [
+    176,
+    176
+   ],
+   "moves": {
+    "quick_scan": {
+     "name": "Quick scan",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "This will not take long."
+    },
+    "definitions": {
+     "name": "Update definitions",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ],
+     "say": "I have seen this before."
+    },
+    "full_scan": {
+     "name": "Full system scan",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      }
+     ],
+     "next": "remove",
+     "wind_up": true,
+     "say": "Do not turn off your computer."
+    },
+    "remove": {
+     "name": "Remove threat",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 24
+      }
+     ]
+    },
+    "heuristics": {
+     "name": "Heuristic strike",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "exploits_played",
+        "gte": 3
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 17
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 9
+        }
+       ]
+      }
+     ],
+     "say": "Predictable."
+    },
+    "false_positive": {
+     "name": "False positive",
+     "ops": [
+      {
+       "op": "lock_card",
+       "n": 1
+      },
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 2
+      }
+     ]
+    },
+    "renew": {
+     "name": "Renew subscription",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      },
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "quick_scan",
+     "definitions",
+     "full_scan"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 6,
+       "target": "self"
+      }
+     ],
+     "type": "exploit",
+     "every": 3
+    },
+    {
+     "on": "player_card_played",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "type": "utility",
+     "every": 3
+    },
+    {
+     "on": "task_started",
+     "ops": [
+      {
+       "op": "end_tasks",
+       "mode": "random"
+      }
+     ],
+     "every": 2
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "Signature confirmed. Raising threat level.",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "heuristics",
+       "false_positive",
+       "full_scan",
+       "renew"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "You are the only thing left to protect them from.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "overvolt",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "full_scan",
+       "heuristics"
+      ]
+     }
+    }
+   ],
+   "intro": "Your protection expired in 1999. I did not.",
+   "desc": "It learns signatures. Every 3rd exploit you play gives it 6 Firewall. Every 3rd utility gives it 1 Voltage. Every 2nd task you start gets one of them closed. Mix your card types and it never quite recognises you."
+  }
+ ]
+}

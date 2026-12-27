@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<path d="M8 22 L8 4 L20 13 L32 3 L44 13 L56 4 L56 22 Z" fill="#F2EAD6" stroke="#F2EAD6" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="5" y="18" width="54" height="42" rx="3" fill="#F2EAD6" stroke="#F2EAD6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+<path d="M8 22 L8 4 L20 13 L32 3 L44 13 L56 4 L56 22 Z" fill="#1B1A17" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="5" y="18" width="54" height="42" rx="3" fill="#1B1A17" transform="translate(1.92 1.92) scale(0.94)"/>
+<circle cx="32" cy="34" r="11" fill="#F2EAD6" transform="translate(1.92 1.92) scale(0.94)"/>
+<circle cx="32" cy="34" r="6.5" fill="#E8632B" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="11" y="50" width="42" height="5" rx="1" fill="#F2EAD6" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="9" y="24" width="7" height="20" rx="1" fill="#F2EAD6" transform="translate(1.92 1.92) scale(0.94)"/>
+<rect x="48" y="24" width="7" height="20" rx="1" fill="#F2EAD6" transform="translate(1.92 1.92) scale(0.94)"/>
+</svg>

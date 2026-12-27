@@ -1,0 +1,59 @@
+{"items":[
+{"id":"under_construction","title":"Under construction","regions":["deadinternet"],"once":true,"req":{},"scene":"garden","pages":{
+ "start":{"text":"WELCOME TO MY HOME PAGE, says the arch. Beyond it a small yellow man is digging. He puts in the shovel, lifts it, puts in the shovel, lifts it. He has been at it since 1998 and there is no hole.\n\n\"Nearly there,\" he says.","choices":[
+  {"label":"Dig with him","hint":"Lose 9 Integrity. Gain 6 max Integrity. Patch a card of your choice.","ops":[{"op":"hp","n":-9},{"op":"max_hp","n":6},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"dig"},
+  {"label":"Throw something in the foundations","hint":"Pay 45 scrap for cement. Remove a card of your choice.","req":{"scrap_gte":45},"ops":[{"op":"scrap","n":-45},{"op":"remove_card","mode":"choose","n":1}],"goto":"foundations"},
+  {"label":"Tell him that it is finished","hint":"Repair 12 Integrity.","ops":[{"op":"hp","n":12}],"goto":"finished"}]},
+ "dig":{"text":"After an hour there is a hole. It is not a big one. He climbs down and stands in it, up to his ankles, looking about.\n\n\"It's just how I pictured it,\" he says.","choices":[{"label":"Lend him your coat","goto":"end"}]},
+ "foundations":{"text":"He is glad to have it. \"You want something at the bottom,\" he explains, \"that nobody will ever need to look at again.\"","choices":[{"label":"Leave","goto":"end"}]},
+ "finished":{"text":"He stops. He puts the shovel down, and it stays down. He looks at the arch, and the starry wallpaper, and the picture of somebody's cat.\n\n\"Is it?\" he says. \"I thought there'd be more people.\" Then he puts the kettle on, for the two of you.","choices":[{"label":"Stay for tea","goto":"end"}]}}},
+
+{"id":"guestbook","title":"Please sign my guestbook","regions":["deadinternet"],"once":true,"req":{},"scene":"archive","pages":{
+ "start":{"text":"The guestbook is open on a stand in the fog. The counter above it says that you are visitor 000212.\n\nThe entries all stop on the same Friday. The last few are very cheerful. \"Back Monday!\" \"Back Monday, do not touch my cat page!\" The last one is in crayon, which ought not to be possible.","choices":[
+  {"label":"Read the last one properly","hint":"Lose 7 Integrity. Gain a recovered file. Gain an uncommon disk.","ops":[{"op":"hp","n":-7},{"op":"lore","id":"josie_pinny"},{"op":"disk","pool":"uncommon"}],"goto":"read"},
+  {"label":"Sign it","hint":"Lose 3 max Integrity: you press quite hard. Duplicate a card of your choice.","ops":[{"op":"max_hp","n":-3},{"op":"duplicate_card","mode":"choose"}],"goto":"sign"},
+  {"label":"Leave an advertisement","hint":"Gain 75 scrap. Corrupt a random card.","ops":[{"op":"scrap","n":75},{"op":"corrupt_card","mode":"random","n":1}],"goto":"advert"}]},
+ "read":{"text":"\"my name is Josie. i like this web site. the pin is good. I asked the lady at the computer if he minds being closed and she wrote back.\"\n\nUnderneath it, in small neat type, somebody has replied. \"So glad you asked, dear.\"\n\nYou know that it is neat because you have the odd idea that you took some trouble over it.","choices":[{"label":"Turn the page. There are no more","goto":"end"}]},
+ "sign":{"text":"Under NAME you put four letters. Under WHERE ARE YOU FROM you put \"the night desk\", and then you look at what you have put.\n\nThe counter goes up by one. It is so pleased.","choices":[{"label":"Leave","goto":"end"}]},
+ "advert":{"text":"The book takes it without comment. Behind you a sheet with two eyeholes drifts up, reads it, and very gently takes the pen away from you.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"last_chatroom","title":"One user online","regions":["deadinternet"],"once":true,"req":{},"scene":"void","pages":{
+ "start":{"text":"#nightshift. Topic: \"anyone else up?\"\n\nThe room is dark blue and goes on for ever. A list hangs in the air on the right-hand side. It used to be long. You can tell from the scroll bar.\n\nThere is one name on it. The name is yours. You have not joined yet.","choices":[
+  {"label":"Say hello","hint":"Lose 9 Integrity. Gain an uncommon hardware.","ops":[{"op":"hp","n":-9},{"op":"hardware","pool":"uncommon"}],"goto":"hello"},
+  {"label":"Read back up the page","hint":"Lose 5 Integrity. Choose 1 card from a reward.","ops":[{"op":"hp","n":-5},{"op":"card_reward","n":1}],"goto":"scroll"},
+  {"label":"Leave the room","hint":"Repair 6 Integrity. The list does not change.","ops":[{"op":"hp","n":6}],"goto":"leave"}]},
+ "hello":{"text":"diag: hello\n\nNothing. Then, very slowly, as if by something that has only ever had one sentence:\n\nmainframe: are you\nmainframe: sorry\nmainframe: hello","choices":[
+  {"label":"Wait for it to say something else","goto":"wait"},{"label":"Close the window","goto":"end"}]},
+ "wait":{"text":"mainframe is typing.\n\nmainframe is typing.\n\nmainframe has gone away.\n\nThere is something on the floor, pushed under the edge of the screen, the way you would leave a present for somebody that you did not want to wake.","choices":[{"label":"Take it","goto":"end"}]},
+ "scroll":{"text":"It is all nurses, bakers and security guards. They talk about sandwiches. At four each morning somebody called diag says \"Not long now, everyone\", and forty people say it back.","choices":[{"label":"\"Not long now\"","goto":"end"}]},
+ "leave":{"text":"diag has left the room.\n\nThe list still says 1. It looks at you, and you look at it, and you close the door as quietly as you can.","choices":[{"label":"Go on","goto":"end"}]}}},
+
+{"id":"millionth_visitor","title":"Congratulations","regions":["deadinternet"],"once":true,"req":{},"scene":"signal","pages":{
+ "start":{"text":"\"You are the ONE MILLIONTH VISITOR!\" cries the Banner Ad, flashing. Then it lowers its voice.\n\n\"You are, actually. I've said it to everyone, every time, and I kept count, and it's you. I don't know what to do. I haven't got a prize. There was never a prize.\"","choices":[
+  {"label":"Let it make it up to you","hint":"50%: gain an uncommon hardware. 50%: gain an anomaly card.","random":[{"w":50,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"prize"},{"w":50,"ops":[{"op":"add_card","pool":"anomaly","n":1}],"goto":"anomaly"}]},
+  {"label":"Insist on the prize","hint":"Fight 1 Banner Ad and 1 Spambot. Win 90 scrap and a common hardware.","ops":[{"op":"fight","enemies":["banner_ad","spambot"],"reward":{"scrap":90,"hardware":"common"}}],"goto":"end"},
+  {"label":"Say that it was nice to be told","hint":"Repair 14 Integrity.","ops":[{"op":"hp","n":14}],"goto":"nice"}]},
+ "prize":{"text":"It gives you a piece of itself. One side of it does not flash any more.\n\n\"That's better, really,\" it says. \"I can rest that eye.\"","choices":[{"label":"Accept it","goto":"end"}]},
+ "anomaly":{"text":"It feels about in the back. \"I've got this,\" it says. \"It came off something. It moves.\"\n\nYou thank it. It does move.","choices":[{"label":"Hold it at arm's length","goto":"end"}]},
+ "nice":{"text":"It stops flashing altogether. Without the colours it is a small, plain sign.\n\n\"Was it?\" it says. \"Oh. I always hoped it was.\"","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"search_engine","title":"I'm feeling fine","regions":["deadinternet"],"once":true,"req":{},"scene":"archive","pages":{
+ "start":{"text":"The old search engine sits behind a single long box. It remembers every question that it was ever asked, and it has never told anybody who asked what.\n\n\"They got lovely towards the end,\" it says. \"I can't say whose. But they got lovely. Go on. One question.\"","choices":[
+  {"label":"\"What did they ask last?\"","hint":"Lose 8 Integrity. Gain a common hardware. Patch a random card.","ops":[{"op":"hp","n":-8},{"op":"hardware","pool":"common"},{"op":"upgrade_card","mode":"random","n":1}],"goto":"last"},
+  {"label":"\"How do I get rid of this?\"","hint":"Pay 40 scrap. Remove a card of your choice.","req":{"scrap_gte":40},"ops":[{"op":"scrap","n":-40},{"op":"remove_card","mode":"choose","n":1}],"goto":"rid"},
+  {"label":"\"Something like this one, but better\"","hint":"Transform a card of your choice. Patch a random card.","ops":[{"op":"transform_card","mode":"choose","n":1},{"op":"upgrade_card","mode":"random","n":1}],"goto":"like"},
+  {"label":"\"Who am I?\"","hint":"Lose 12 Integrity. Gain an uncommon hardware.","ops":[{"op":"hp","n":-12},{"op":"hardware","pool":"uncommon"}],"goto":"who"}]},
+ "last":{"text":"It reads them out without names.\n\n\"do I need to turn the fridge off\"\n\"how long is 72 hours to a cat\"\n\"what do you say to someone you will see on monday\"\n\"is it like sleep\"\n\"thank you message for person staying behind\"","choices":[{"label":"Sit with that for a minute","goto":"end"}]},
+ "rid":{"text":"\"About forty thousand results,\" it says. \"They mostly say vinegar.\"","choices":[{"label":"Use vinegar","goto":"end"}]},
+ "like":{"text":"\"People who asked for that,\" it says, \"also asked for this.\" It is not quite right. It is rather good.","choices":[{"label":"Leave","goto":"end"}]},
+ "who":{"text":"It is quiet for a long time. You can hear it going down through the shelves.\n\n\"I've only one result,\" it says. \"It's from inside the building. 14 November, five to ten at night. Somebody with your login asked me how long tea keeps in a flask.\"\n\nIt pushes the slip across to you. \"I told her six hours,\" it says. \"I've worried about it ever since.\"","choices":[{"label":"Tell it that six hours was right","goto":"end"}]}}},
+
+{"id":"moderation_queue","title":"Reported posts","regions":["deadinternet"],"once":true,"req":{},"scene":"office","pages":{
+ "start":{"text":"There are nine million reported posts in the queue, and an empty chair. THANK YOU FOR VOLUNTEERING, says the sign, as you brush against the chair.\n\nThe top one reads: \"first\". It has been reported four thousand times.","choices":[
+  {"label":"Do a shift","hint":"Lose 11 Integrity. Remove 2 cards of your choice.","ops":[{"op":"hp","n":-11},{"op":"remove_card","mode":"choose","n":2}],"goto":"shift"},
+  {"label":"Approve everything","hint":"Gain 100 scrap. Add 2 Bad Sectors to your deck.","ops":[{"op":"scrap","n":100},{"op":"add_card","card":"bad_sector","n":2}],"goto":"approve"},
+  {"label":"Ban everybody","hint":"Fight the Last Moderator, an elite. Win 90 scrap and an uncommon hardware. That was its chair.","ops":[{"op":"fight","enemies":["last_moderator"],"reward":{"scrap":90,"hardware":"uncommon"}}],"goto":"end"},
+  {"label":"Back away from the chair","hint":"Nothing. It counts as a resignation.","goto":"end"}]},
+ "shift":{"text":"You learn a great deal about people. They were horrible about films. They were very kind to anyone whose dog had died.\n\nYou get through sixty. The queue says nine million.","choices":[{"label":"Sign out","goto":"end"}]},
+ "approve":{"text":"Somewhere in the fog, nine million arguments start again at the exact word where they left off. It sounds like the sea.","choices":[{"label":"Leave quickly","goto":"end"}]}}}
+]}

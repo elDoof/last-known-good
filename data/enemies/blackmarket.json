@@ -1,0 +1,1226 @@
+{
+ "items": [
+  {
+   "id": "bootleg",
+   "name": "Bootleg",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    40,
+    48
+   ],
+   "moves": {
+    "mystery": {
+     "name": "Press a button",
+     "ops": [
+      {
+       "op": "random_of",
+       "options": [
+        [
+         {
+          "op": "damage",
+          "n": 14
+         }
+        ],
+        [
+         {
+          "op": "damage",
+          "n": 4,
+          "times": 4
+         }
+        ],
+        [
+         {
+          "op": "firewall",
+          "n": 14,
+          "target": "self"
+         }
+        ],
+        [
+         {
+          "op": "damage",
+          "n": 7
+         },
+         {
+          "op": "heat",
+          "n": 3,
+          "target": "enemy"
+         }
+        ],
+        [
+         {
+          "op": "heal",
+          "n": 8,
+          "target": "self"
+         }
+        ]
+       ]
+      }
+     ],
+     "say": "Which one is jump."
+    },
+    "knockoff": {
+     "name": "Knock-off punch",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ]
+    },
+    "cart_tilt": {
+     "name": "Tilt the cartridge",
+     "ops": [
+      {
+       "op": "random_of",
+       "options": [
+        [
+         {
+          "op": "status",
+          "id": "voltage",
+          "n": 2,
+          "target": "self"
+         },
+         {
+          "op": "damage",
+          "n": 6
+         }
+        ],
+        [
+         {
+          "op": "lose_hp",
+          "n": 8,
+          "target": "self"
+         },
+         {
+          "op": "damage",
+          "n": 11
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "mystery",
+     "knockoff",
+     "mystery",
+     "cart_tilt"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Ninety-nine games in one, all of them the same game. Nobody knows what the buttons do, including it. Defend for the worst case or gamble on the best."
+  },
+  {
+   "id": "keygen_bard",
+   "name": "Keygen Bard",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    28,
+    33
+   ],
+   "moves": {
+    "verse": {
+     "name": "Verse",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "all_allies"
+      },
+      {
+       "op": "damage",
+       "n": 3
+      }
+     ]
+    },
+    "chorus": {
+     "name": "Chorus",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "all_allies"
+      }
+     ],
+     "say": "Sixteen kilobytes of joy."
+    },
+    "solo": {
+     "name": "Arpeggio",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 2,
+       "times": 4
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "verse",
+     "solo",
+     "chorus"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "hit_taken",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": -1,
+       "target": "all_allies"
+      }
+     ],
+     "limit": 1
+    }
+   ],
+   "start": [],
+   "desc": "Wrote one song and never stopped it. The song raises Voltage for its whole side. Hit the bard and it loses its place: once a turn, everyone on that side loses 1."
+  },
+  {
+   "id": "miner_hog",
+   "name": "Miner Hog",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    79,
+    92
+   ],
+   "moves": {
+    "root": {
+     "name": "Root for coins",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 13
+      },
+      {
+       "op": "steal_scrap",
+       "n": 8
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "say": "Proof of pork."
+    },
+    "exhaust": {
+     "name": "Exhaust",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 11
+      },
+      {
+       "op": "heat",
+       "n": 3,
+       "target": "enemy"
+      }
+     ]
+    },
+    "stampede": {
+     "name": "Stampede",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "root",
+     "exhaust",
+     "stampede"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "scrap",
+       "n": 24
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "desc": "Six graphics cards and an appetite. It eats 8 scrap at a time and gets stronger for it. Twenty-four scrap falls out when it dies, so whether you profit is a question of speed."
+  },
+  {
+   "id": "skimmer",
+   "name": "Skimmer",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    26,
+    32
+   ],
+   "moves": {
+    "swipe": {
+     "name": "Swipe",
+     "ops": [
+      {
+       "op": "steal_card"
+      },
+      {
+       "op": "damage",
+       "n": 4
+      }
+     ],
+     "say": "Card declined."
+    },
+    "pat_down": {
+     "name": "Pat down",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 7
+      }
+     ]
+    },
+    "pocket": {
+     "name": "Check the exits",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 5
+      }
+     ],
+     "next": "leave",
+     "wind_up": true
+    },
+    "leave": {
+     "name": "Leave quietly",
+     "ops": [
+      {
+       "op": "flee"
+      }
+     ],
+     "say": "Thank you for your custom."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "swipe",
+     "pat_down",
+     "pocket"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Takes a card on its 1st turn and leaves with it on its 4th. You have until then to discuss the matter."
+  },
+  {
+   "id": "dongle_dealer",
+   "name": "Dongle Dealer",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    42,
+    49
+   ],
+   "moves": {
+    "plug": {
+     "name": "Plug one in",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "ram_free",
+        "gte": 1
+       },
+       "then": [
+        {
+         "op": "ram",
+         "n": -1
+        },
+        {
+         "op": "damage",
+         "n": 5
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 10
+        }
+       ]
+      }
+     ],
+     "say": "You will need this for that."
+    },
+    "licence": {
+     "name": "Licence check",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 7,
+        "x": 3,
+        "per": "running",
+        "max": 16
+       }
+      }
+     ],
+     "say": "And do you own that."
+    },
+    "sample": {
+     "name": "Free sample",
+     "ops": [
+      {
+       "op": "cpu_next",
+       "n": 1
+      },
+      {
+       "op": "add_card",
+       "card": "bloatware",
+       "n": 1,
+       "to": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 6
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "licence",
+     "sample",
+     "plug",
+     "licence",
+     "sample"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Every coat pocket holds a dongle for something you already own. It fills your RAM for the rest of the fight, and Licence check adds 3 damage per task you have running."
+  },
+  {
+   "id": "macro_thug",
+   "name": "Macro Thug",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    72,
+    81
+   ],
+   "moves": {
+    "ctrl": {
+     "name": "Control",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 10
+      }
+     ],
+     "say": "Control."
+    },
+    "alt": {
+     "name": "Alternate",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "firewall",
+       "n": 10,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      }
+     ],
+     "say": "Alternate."
+    },
+    "del": {
+     "name": "Delete",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6,
+       "times": 4
+      }
+     ],
+     "say": "You know the last one."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "ctrl",
+     "alt",
+     "del"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "Knows exactly one combination and has never needed another. The third key is four hits, and each of them carries every point of Voltage it has saved. Throttle it on two."
+  },
+  {
+   "id": "webcam_spy",
+   "name": "Peeping Webcam",
+   "region": "blackmarket",
+   "tier": "normal",
+   "hp": [
+    26,
+    32
+   ],
+   "moves": {
+    "peek": {
+     "name": "Peek",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 6
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Do not mind me."
+    },
+    "focus": {
+     "name": "Focus",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 8,
+       "target": "self"
+      }
+     ],
+     "next": "publish",
+     "wind_up": true,
+     "say": "Hold that pose."
+    },
+    "publish": {
+     "name": "Publish",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "enemy",
+       "kind": "buff"
+      },
+      {
+       "op": "damage",
+       "n": 11
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "peek",
+     "focus"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "desc": "The light is off. The light has always been off. On its 3rd turn it publishes you, which strips every buff you have. Spend them first or put tape on it."
+  },
+  {
+   "id": "loan_shark",
+   "name": "Loan Shark",
+   "region": "blackmarket",
+   "tier": "elite",
+   "hp": [
+    146,
+    160
+   ],
+   "moves": {
+    "bite": {
+     "name": "Friendly bite",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 18
+      }
+     ]
+    },
+    "terms": {
+     "name": "Restate the terms",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": 2
+      },
+      {
+       "op": "firewall",
+       "n": 12,
+       "target": "self"
+      }
+     ],
+     "say": "It is all in the small print."
+    },
+    "collect": {
+     "name": "Collections",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "scrap",
+        "gte": 20
+       },
+       "then": [
+        {
+         "op": "steal_scrap",
+         "n": 20
+        },
+        {
+         "op": "clear_status",
+         "target": "self",
+         "id": "voltage"
+        },
+        {
+         "op": "damage",
+         "n": 14
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 25
+        }
+       ]
+      }
+     ],
+     "say": "Twenty. Now, or the other way."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "bite",
+     "terms",
+     "collect"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "enemy_turn_start",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": {
+        "base": 1,
+        "x": 1,
+        "per": "self:voltage",
+        "max": 4
+       },
+       "target": "self"
+      }
+     ],
+     "every": 2
+    }
+   ],
+   "start": [
+    {
+     "op": "scrap",
+     "n": 25
+    }
+   ],
+   "intro": "I have already approved you.",
+   "desc": "Lends you 25 scrap at the door. Interest is charged in Voltage and compounds every 2nd turn. When it collects, having 20 scrap pays the debt and clears the interest. Not having it costs 28 or more."
+  },
+  {
+   "id": "chop_doc",
+   "name": "Chop Doc",
+   "region": "blackmarket",
+   "tier": "elite",
+   "hp": [
+    143,
+    156
+   ],
+   "moves": {
+    "numb": {
+     "name": "Local anaesthetic",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 14
+      },
+      {
+       "op": "status",
+       "id": "lag",
+       "n": 2,
+       "target": "enemy"
+      }
+     ],
+     "say": "You may feel nothing."
+    },
+    "incision": {
+     "name": "Incision",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 17,
+       "pierce": true
+      }
+     ]
+    },
+    "transplant": {
+     "name": "Transplant",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 2,
+       "mode": "random",
+       "from": "discard"
+      },
+      {
+       "op": "heal",
+       "n": 12,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 16
+      }
+     ],
+     "say": "You were not using it."
+    },
+    "graft": {
+     "name": "Experimental graft",
+     "ops": [
+      {
+       "op": "corrupt",
+       "what": "draw_top",
+       "n": 2
+      },
+      {
+       "op": "damage",
+       "n": 10,
+       "times": 2
+      }
+     ]
+    },
+    "bypass": {
+     "name": "Bypass",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 12,
+       "times": 2,
+       "pierce": true
+      }
+     ],
+     "say": "Straight through the wall."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "numb",
+     "incision",
+     "transplant",
+     "graft"
+    ]
+   },
+   "triggers": [],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.45,
+     "say": "Oh. That was a load-bearing one.",
+     "ops": [],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "bypass",
+       "transplant",
+       "graft"
+      ]
+     }
+    }
+   ],
+   "intro": "Sign here. And here. The second one is for the organs.",
+   "desc": "Struck off from three motherboards. The soldering iron goes straight through Firewall, so blocking is not a treatment. Throttle, Phase, or finish the appointment early."
+  },
+  {
+   "id": "the_fence",
+   "name": "THE FENCE",
+   "region": "blackmarket",
+   "tier": "boss",
+   "hp": [
+    262,
+    262
+   ],
+   "moves": {
+    "lift": {
+     "name": "Lift",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 1,
+       "mode": "random",
+       "from": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ],
+     "say": "Did you drop this."
+    },
+    "knives": {
+     "name": "Pocketful of knives",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 5,
+       "times": 4
+      }
+     ]
+    },
+    "offer": {
+     "name": "Buy it back",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "scrap",
+        "gte": 12
+       },
+       "then": [
+        {
+         "op": "steal_scrap",
+         "n": 12
+        },
+        {
+         "op": "retrieve",
+         "n": 1,
+         "mode": "random",
+         "to": "hand",
+         "from": "deleted"
+        },
+        {
+         "op": "damage",
+         "n": 15
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 26
+        }
+       ]
+      }
+     ],
+     "say": "For you, twelve."
+    },
+    "open_coat": {
+     "name": "Open the coat",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 1,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "everything",
+     "wind_up": true,
+     "say": "Everything must go."
+    },
+    "everything": {
+     "name": "Everything must go",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 8,
+       "times": {
+        "base": 2,
+        "x": 1,
+        "per": "deleted_size",
+        "max": 5
+       }
+      }
+     ]
+    },
+    "clearance": {
+     "name": "Clearance",
+     "ops": [
+      {
+       "op": "delete",
+       "n": 2,
+       "mode": "random",
+       "from": "draw"
+      },
+      {
+       "op": "damage",
+       "n": 21
+      }
+     ]
+    },
+    "decoy": {
+     "name": "Hundred pockets",
+     "ops": [
+      {
+       "op": "status",
+       "id": "phase",
+       "n": 2,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 18
+      }
+     ]
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "lift",
+     "knives",
+     "offer",
+     "open_coat"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "death",
+     "ops": [
+      {
+       "op": "scrap",
+       "n": 40
+      },
+      {
+       "op": "retrieve",
+       "n": 3,
+       "mode": "random",
+       "to": "hand",
+       "from": "deleted"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "You drive a hard bargain. I drive a harder one.",
+     "ops": [],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "decoy",
+       "clearance",
+       "offer",
+       "open_coat",
+       "knives"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "All right. Under the coat there is another coat.",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "self",
+       "kind": "debuff"
+      },
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 2,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "open_coat",
+       "clearance",
+       "decoy"
+      ]
+     }
+    }
+   ],
+   "intro": "Fell off a lorry. So did the lorry.",
+   "desc": "Takes cards from your draw pile and sells them back for 12 scrap. No scrap, no card, 30 damage. Everything must go hits twice, plus once per deleted card, up to 5. Buy back, or keep the good ones in Storage where it cannot reach."
+  },
+  {
+   "id": "ransomware_esq",
+   "name": "RANSOMWARE, ESQ.",
+   "region": "blackmarket",
+   "tier": "boss",
+   "hp": [
+    274,
+    274
+   ],
+   "moves": {
+    "encrypt": {
+     "name": "Encrypt",
+     "ops": [
+      {
+       "op": "status",
+       "id": "encrypted",
+       "n": 3,
+       "target": "enemy"
+      },
+      {
+       "op": "damage",
+       "n": 17
+      }
+     ],
+     "say": "Your files are safe with me."
+    },
+    "serve": {
+     "name": "Serve notice",
+     "ops": [
+      {
+       "op": "damage",
+       "n": 20
+      },
+      {
+       "op": "add_card",
+       "card": "ransom_note",
+       "n": 1,
+       "to": "draw"
+      }
+     ]
+    },
+    "retain": {
+     "name": "Retain counsel",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "paralegal",
+         "n": 1
+        }
+       ],
+       "else": [
+        {
+         "op": "firewall",
+         "n": 18,
+         "target": "self"
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "n": 14
+      }
+     ]
+    },
+    "deadline": {
+     "name": "State the deadline",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 14,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 8
+      }
+     ],
+     "next": "foreclose",
+     "wind_up": true,
+     "say": "You have one turn. I am not unreasonable."
+    },
+    "foreclose": {
+     "name": "Foreclose",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "target_has": "encrypted"
+       },
+       "then": [
+        {
+         "op": "damage",
+         "n": 36
+        }
+       ],
+       "else": [
+        {
+         "op": "damage",
+         "n": 17
+        }
+       ]
+      }
+     ]
+    },
+    "bill": {
+     "name": "Billable hours",
+     "ops": [
+      {
+       "op": "damage",
+       "n": {
+        "base": 16,
+        "x": 1.5,
+        "per": "turn",
+        "max": 32
+       }
+      },
+      {
+       "op": "steal_scrap",
+       "n": 6
+      }
+     ],
+     "say": "That conversation was also billable."
+    },
+    "objection": {
+     "name": "Objection",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 16,
+       "target": "self"
+      },
+      {
+       "op": "damage",
+       "n": 9,
+       "times": 2
+      },
+      {
+       "op": "status",
+       "id": "throttled",
+       "n": 1,
+       "target": "enemy"
+      }
+     ],
+     "say": "Objection."
+    }
+   },
+   "ai": {
+    "type": "cycle",
+    "order": [
+     "encrypt",
+     "retain",
+     "serve",
+     "deadline"
+    ]
+   },
+   "triggers": [
+    {
+     "on": "ally_death",
+     "ops": [
+      {
+       "op": "clear_status",
+       "target": "enemy",
+       "id": "encrypted"
+      },
+      {
+       "op": "status",
+       "id": "exposed",
+       "n": 1,
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "phases": [
+    {
+     "below": 0.6,
+     "say": "My client, who is also me, is disappointed.",
+     "ops": [
+      {
+       "op": "if",
+       "cond": {
+        "per": "enemies",
+        "lte": 3
+       },
+       "then": [
+        {
+         "op": "summon",
+         "enemy": "paralegal",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "bill",
+       "encrypt",
+       "retain",
+       "deadline",
+       "objection"
+      ]
+     }
+    },
+    {
+     "below": 0.25,
+     "say": "Then we shall see you in court. This is court.",
+     "ops": [
+      {
+       "op": "status",
+       "id": "voltage",
+       "n": 3,
+       "target": "self"
+      }
+     ],
+     "ai": {
+      "type": "cycle",
+      "order": [
+       "encrypt",
+       "deadline",
+       "bill"
+      ]
+     }
+    }
+   ],
+   "intro": "Do not think of it as extortion. Think of it as a subscription.",
+   "desc": "Offers a very fair settlement, repeatedly. Foreclose does 42 if you are still Encrypted and 20 if you are not. Paralegals hold the keys. Dismiss one and your Encryption is cleared on the spot."
+  }
+ ]
+}

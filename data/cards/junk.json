@@ -1,0 +1,213 @@
+{
+ "items": [
+  {
+   "id": "popup_ad",
+   "name": "Pop-Up Ad",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable",
+    "volatile"
+   ],
+   "flavor": "You are the millionth visitor. Again."
+  },
+  {
+   "id": "bad_sector",
+   "name": "Bad Sector",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable"
+   ],
+   "flavor": "Something was written here once."
+  },
+  {
+   "id": "bloatware",
+   "name": "Bloatware",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": 1,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "delete"
+   ],
+   "flavor": "Included at no extra charge. Removed at some."
+  },
+  {
+   "id": "throttle",
+   "name": "Throttle",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable"
+   ],
+   "held": [
+    {
+     "op": "heat",
+     "n": 1
+    }
+   ],
+   "flavor": "For your comfort, everything is slower and hotter."
+  },
+  {
+   "id": "cookie",
+   "name": "Cookie",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable"
+   ],
+   "held": [
+    {
+     "op": "lose_hp",
+     "n": 1,
+     "target": "self"
+    }
+   ],
+   "flavor": "It remembers you. It is not fond of you."
+  },
+  {
+   "id": "spam",
+   "name": "Spam",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": 0,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "delete"
+   ],
+   "flavor": "Congratulations are in order. The order is spam."
+  },
+  {
+   "id": "paper_jam",
+   "name": "Paper Jam",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": 1,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "delete"
+   ],
+   "flavor": "Open tray B. There is no tray B."
+  },
+  {
+   "id": "nag_screen",
+   "name": "Nag Screen",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": 1,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "delete"
+   ],
+   "drawn": [
+    {
+     "op": "cpu",
+     "n": -1
+    }
+   ],
+   "flavor": "Day 9,131 of your thirty-day trial."
+  },
+  {
+   "id": "memory_leak",
+   "name": "Memory Leak",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable"
+   ],
+   "held": [
+    {
+     "op": "lose_hp",
+     "n": 2,
+     "target": "self"
+    },
+    {
+     "op": "copy",
+     "what": "self",
+     "n": 1,
+     "to": "discard"
+    }
+   ],
+   "flavor": "It is only a small drip. There are more of them now."
+  },
+  {
+   "id": "malware",
+   "name": "Malware",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": -2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "unplayable"
+   ],
+   "held": [
+    {
+     "op": "corrupt",
+     "what": "random",
+     "n": 1
+    }
+   ],
+   "flavor": "It came with something you wanted."
+  },
+  {
+   "id": "ransom_note",
+   "name": "Ransom Note",
+   "char": "junk",
+   "type": "junk",
+   "rarity": "special",
+   "cost": 2,
+   "target": "none",
+   "ops": [],
+   "keywords": [
+    "delete"
+   ],
+   "flavor": "Cut from nine different fonts. Somebody took their time."
+  },
+  {
+   "id": "orphan_process",
+   "name": "Orphan Process",
+   "char": "junk",
+   "type": "process",
+   "rarity": "special",
+   "cost": 1,
+   "target": "none",
+   "ops": [],
+   "keywords": [],
+   "size": 1,
+   "triggers": [],
+   "flavor": "Its parent exited without saying goodbye.",
+   "text": "Does nothing. End Task to be rid of it."
+  }
+ ]
+}

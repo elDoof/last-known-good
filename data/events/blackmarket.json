@@ -1,0 +1,63 @@
+{"items":[
+{"id":"locksmith","title":"Keys cut while you wait","regions":["blackmarket"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"The Locksmith's stall is hung with keys to things that are no longer there. Offices. Bicycles. A lake.\n\n\"There's one lock everybody asks about,\" he says. \"Comes in three pieces, that key. I happen to have made a copy of a piece. I'll be honest with you, I don't care for it. It gets warm when that thing upstairs starts asking its question.\"","choices":[
+  {"label":"Buy the piece","hint":"Pay 160 scrap. Gain a Key Fragment.","req":{"scrap_gte":160},"ops":[{"op":"scrap","n":-160},{"op":"fragment"}],"goto":"bought"},
+  {"label":"Trade yourself for it","hint":"Lose 14 max Integrity. Gain a Key Fragment.","ops":[{"op":"max_hp","n":-14},{"op":"fragment"}],"goto":"traded"},
+  {"label":"Buy the key to the lake","hint":"Pay 45 scrap. Gain an uncommon disk. Repair 8 Integrity.","req":{"scrap_gte":45},"ops":[{"op":"scrap","n":-45},{"op":"disk","pool":"uncommon"},{"op":"hp","n":8}],"goto":"lake"},
+  {"label":"Leave it","hint":"Nothing.","goto":"end"}]},
+ "bought":{"text":"He wraps it in a cloth. He looks better for having it off the premises.\n\n\"It's not for getting in,\" he says, as you turn to go. \"Everyone thinks that. I've had a good look at it. It's cut the other way. It's for getting out.\"","choices":[{"label":"Leave","goto":"end"}]},
+ "traded":{"text":"He files a little off you, here and there, where it will not show. \"There,\" he says. \"You weren't using that.\"\n\nThe piece is warm. It settles into the gap as if it had been measured.","choices":[{"label":"Leave, narrower","goto":"end"}]},
+ "lake":{"text":"There is no lake. There is, for a moment, the sound of one, and the feeling of having parked well.","choices":[{"label":"Keep the key","goto":"end"}]}}},
+
+{"id":"identity_stall","title":"Previously owned","regions":["blackmarket"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"\"Names,\" says the stallholder, opening the coat. \"Proper human ones. One careful owner. Look at that: Geoffrey. You don't see that kind of work any more.\"\n\nThey hang in rows, on little loops of thread. One, at the end, is turned to the lining.","choices":[
+  {"label":"Buy \"Geoffrey\"","hint":"Pay 50 scrap. Gain 7 max Integrity.","req":{"scrap_gte":50},"ops":[{"op":"scrap","n":-50},{"op":"max_hp","n":7}],"goto":"geoffrey"},
+  {"label":"Ask about the one at the end","hint":"Lose 8 Integrity. Gain an uncommon hardware.","ops":[{"op":"hp","n":-8},{"op":"hardware","pool":"uncommon"}],"goto":"end_one"},
+  {"label":"Sell your own","hint":"Gain 120 scrap. Corrupt 2 random cards. Nobody has asked for it lately.","ops":[{"op":"scrap","n":120},{"op":"corrupt_card","mode":"random","n":2}],"goto":"sold"}]},
+ "geoffrey":{"text":"It fits you across the shoulders. For the rest of the day you have opinions about gravel.","choices":[{"label":"\"Geoffrey,\" you say, trying it","goto":"end"}]},
+ "end_one":{"text":"The coat closes at once.\n\n\"Not that one. I took it in by mistake. You can't sell a name while there's somebody still wearing it.\" The stallholder looks at you, and then looks at you again, and turns pale.\n\n\"Here,\" it says. \"Take something. No charge. I never sold it. You'll tell her that I never sold it.\"","choices":[{"label":"Say that you will tell her","goto":"end"}]},
+ "sold":{"text":"The stallholder holds it up to the light. Four letters, all small. \"This is a login,\" it says. \"Where's the rest?\"\n\nYou do not know. You had thought that was all of it.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"three_card_monte","title":"Find the lady","regions":["blackmarket"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"Three punched cards, face down on a crate. \"Follow the one with the hole in it,\" says the dealer.\n\nThey all have holes in them. \"Aha,\" says the dealer.","choices":[
+  {"label":"Bet 40","hint":"Pay 40 scrap. 50%: win back 100. 50%: win nothing.","req":{"scrap_gte":40},"random":[{"w":50,"ops":[{"op":"scrap","n":60}],"goto":"won"},{"w":50,"ops":[{"op":"scrap","n":-40}],"goto":"lost"}]},
+  {"label":"Bet 120","hint":"Pay 120 scrap. 45%: win an uncommon hardware and your stake back. 55%: win nothing.","req":{"scrap_gte":120},"random":[{"w":45,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"won"},{"w":55,"ops":[{"op":"scrap","n":-120}],"goto":"lost"}]},
+  {"label":"Turn over the crate","hint":"Fight 1 Bootleg and 1 Macro Thug. Win 100 scrap and a common hardware.","ops":[{"op":"fight","enemies":["bootleg","macro_thug"],"reward":{"scrap":100,"hardware":"common"}}],"goto":"end"},
+  {"label":"Watch for the trick","hint":"Lose 5 Integrity to the elbows of the crowd. Transform a card of your choice.","ops":[{"op":"hp","n":-5},{"op":"transform_card","mode":"choose","n":1}],"goto":"watch"}]},
+ "won":{"text":"\"The lady,\" says the dealer, turning her over. He seems as surprised as you are. He looks underneath the crate, to see what has gone wrong.","choices":[{"label":"Walk away while it is still true","goto":"end"}]},
+ "lost":{"text":"\"Ooh,\" says the crowd, all together. They have rehearsed it. One of them pats your arm.","choices":[{"label":"Walk away","goto":"end"}]},
+ "watch":{"text":"You have it after an hour. There is no trick. He is simply very quick, and very sad, and nobody has ever stayed to find out. He shows you how to do it with one of yours.","choices":[{"label":"Shake his hand. Check your fingers","goto":"end"}]}}},
+
+{"id":"counterfeits","title":"Genuine article","regions":["blackmarket"],"once":true,"req":{},"scene":"crowd","pages":{
+ "start":{"text":"Two of you are standing on the corner, selling a third.\n\n\"Original DIAQ,\" says the nearest one. The writing on its chest is nearly right. \"Finds the fault or your money back.\"\n\n\"Have you ever found it?\" you ask.\n\n\"We've never had to give the money back,\" says the other, carefully.","choices":[
+  {"label":"Defend the brand","hint":"Fight 2 Bootlegs. Win 90 scrap and an uncommon hardware.","ops":[{"op":"fight","enemies":["bootleg","bootleg"],"reward":{"scrap":90,"hardware":"uncommon"}}],"goto":"end"},
+  {"label":"License the name","hint":"Gain 95 scrap. Add 1 Bad Sector to your deck. There will be more of them now.","ops":[{"op":"scrap","n":95},{"op":"add_card","card":"bad_sector","n":1}],"goto":"licence"},
+  {"label":"Give them some pointers","hint":"Lose 6 Integrity. Duplicate a card of your choice.","ops":[{"op":"hp","n":-6},{"op":"duplicate_card","mode":"choose"}],"goto":"pointers"},
+  {"label":"Ask what they would charge to finish you","hint":"REV. 0 has always been a work in progress. Transform a card of your choice. Patch a random card.","req":{"char":"rev0"},"ops":[{"op":"transform_card","mode":"choose","n":1},{"op":"upgrade_card","mode":"random","n":1}],"goto":"finish"}]},
+ "licence":{"text":"They shake on it, twice, because neither of them is sure which one is in charge. By evening there is a DIAC.","choices":[{"label":"Leave","goto":"end"}]},
+ "pointers":{"text":"You show them how to look at a thing without deciding what it is first. They go very quiet.\n\n\"We thought you just hit it,\" says one of them.\n\n\"That comes later,\" you say.","choices":[{"label":"Wish them luck","goto":"end"}]},
+ "finish":{"text":"They walk round you once, sucking their teeth. \"Who did this?\" one of them asks, touching a bodge wire. \"No, don't change it. That's good, that. You can't fake that.\"","choices":[{"label":"Leave, slightly taller","goto":"end"}]}}},
+
+{"id":"memory_dealer","title":"Second-hand Tuesdays","regions":["blackmarket"],"once":true,"req":{},"scene":"garden","pages":{
+ "start":{"text":"The dealer keeps them in jam jars. Each has a little light in it, and a label. SOMEBODY'S TUESDAY. RAIN, EARLY. BEING CARRIED IN FROM THE CAR.\n\n\"They were just lying about,\" the dealer says. \"In fans. In tills. A bit in everybody, if you know where to look. There's some in me. I open the jar at night. I don't know who she is, but she's ever so glad to be home.\"","choices":[
+  {"label":"Buy \"Rain, early\"","hint":"Pay 45 scrap. Repair 20 Integrity.","req":{"scrap_gte":45},"ops":[{"op":"scrap","n":-45},{"op":"hp","n":20}],"goto":"rain"},
+  {"label":"Ask where they come from","hint":"Lose 9 Integrity. Gain a recovered file. Gain an uncommon disk. Patch a random card.","ops":[{"op":"hp","n":-9},{"op":"lore","id":"residue_log"},{"op":"disk","pool":"uncommon"},{"op":"upgrade_card","mode":"random","n":1}],"goto":"where"},
+  {"label":"Sell one of yours","hint":"Remove a random card. Gain 90 scrap.","ops":[{"op":"remove_card","mode":"random","n":1},{"op":"scrap","n":90}],"goto":"sell"}]},
+ "rain":{"text":"You open it under your coat, so as not to waste any.\n\nIt is raining, and it is not time to get up yet, and nothing at all is wrong. It lasts nine seconds. The label says that four billion people had one just like it.","choices":[{"label":"Keep the jar","goto":"end"}]},
+ "where":{"text":"\"There was a big one,\" the dealer says. \"Everybody, all at once. They got it as small as it would go, and these are the bits that would not go in. They wrote them off as scrap.\"\n\nYou think of all the scrap you have picked up, and spent.","choices":[{"label":"Put your money away quietly","goto":"end"}]},
+ "sell":{"text":"It does not hurt. There is a jar on the shelf now that says WAITING FOR A KETTLE.\n\nYou look at it for some time. You cannot think why anybody would want that one.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"the_raid","title":"Everybody stay where you are","regions":["blackmarket"],"once":true,"req":{},"scene":"alley","pages":{
+ "start":{"text":"A whistle. Every stall in the street becomes, in one movement, a stall selling umbrellas.\n\nA stranger pushes a warm parcel into your arms. \"You've been holding that all day,\" it tells you, and is gone. The bar of light comes round the corner.","choices":[
+  {"label":"Hold on to it","hint":"50%: gain an uncommon hardware. 50%: lose 13 Integrity and gain a common disk.","random":[{"w":50,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"kept"},{"w":50,"ops":[{"op":"hp","n":-13},{"op":"disk","pool":"common"}],"goto":"searched"}]},
+  {"label":"Hide it among your corrupted cards","hint":"Needs 2 corrupted cards: nobody will search there. Gain an uncommon hardware. Corrupt a random card.","req":{"corrupted_gte":2},"ops":[{"op":"hardware","pool":"uncommon"},{"op":"corrupt_card","mode":"random","n":1}],"goto":"hidden"},
+  {"label":"Sneeze on the inspector","hint":"MILDEW is not well, officer. Gain 80 scrap and an uncommon disk.","req":{"char":"mildew"},"ops":[{"op":"scrap","n":80},{"op":"disk","pool":"uncommon"}],"goto":"sneeze"},
+  {"label":"Buy an umbrella","hint":"Pay 25 scrap. Repair 8 Integrity. The parcel is somebody else's problem.","req":{"scrap_gte":25},"ops":[{"op":"scrap","n":-25},{"op":"hp","n":8}],"goto":"umbrella"},
+  {"label":"Hand it in","hint":"Gain 40 scrap as a reward.","ops":[{"op":"scrap","n":40}],"goto":"handed"}]},
+ "kept":{"text":"The light passes over you, stops, and passes on. You have an honest face. You wonder whose it is.","choices":[{"label":"Open the parcel","goto":"end"}]},
+ "searched":{"text":"They are very thorough. They take the parcel, and a statement, and your measurements. They give you a disk with a video about crime on it.","choices":[{"label":"Leave, educated","goto":"end"}]},
+ "hidden":{"text":"The inspector opens the box, sees what is growing in there, and closes it with one finger. \"Lovely,\" it says faintly. \"Thank you. Move along.\"\n\nWhen you take the parcel out again it has a small beard.","choices":[{"label":"Move along","goto":"end"}]},
+ "sneeze":{"text":"There is a silence. The inspector looks at its sleeve.\n\nThe street clears in eleven seconds. People leave their takings. You call after them that it is hardly ever fatal, and you mean it kindly.","choices":[{"label":"Tidy up a bit","goto":"end"}]},
+ "umbrella":{"text":"It is a very good umbrella. The stallholder is upset. It was only ever meant to be a disguise, and now it will have to order more.","choices":[{"label":"Leave, dry","goto":"end"}]},
+ "handed":{"text":"The inspector weighs the parcel, thanks you, and puts it into its own pocket. All the way down the street, the umbrellas watch you go.","choices":[{"label":"Leave","goto":"end"}]}}}
+]}

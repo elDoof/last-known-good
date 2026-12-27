@@ -1,0 +1,142 @@
+{"items":[
+
+{"id":"rev0_strike","name":"Exposed Wiring","char":"rev0","type":"exploit","rarity":"starter","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":6}],
+ "up":{"ops":[{"op":"damage","n":9}]},
+ "flavor":"Not a defect. The enclosure was a later milestone."},
+
+{"id":"rev0_block","name":"Electrical Tape","char":"rev0","type":"utility","rarity":"starter","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":5}],
+ "up":{"ops":[{"op":"firewall","n":8}]},
+ "flavor":"Forty per cent of current body mass."},
+
+{"id":"rev0_sig1","name":"Jiggle the Cable","char":"rev0","type":"utility","rarity":"starter","cost":0,"target":"none","keywords":[],
+ "ops":[{"op":"draw","n":1},{"op":"mutate","what":"random"}],
+ "up":{"ops":[{"op":"draw","n":1},{"op":"mutate","what":"random"},{"op":"firewall","n":3}]},
+ "flavor":"There. Do not move. Nobody move."},
+
+{"id":"rev0_sig2","name":"Undocumented Feature","char":"rev0","type":"exploit","rarity":"starter","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":6},{"op":"glitch","n":1}],
+ "up":{"ops":[{"op":"damage","n":6},{"op":"glitch","n":1,"good":true}]},
+ "flavor":"It was a bug until someone started relying on it."},
+
+{"id":"works_on_my_machine","name":"Works on My Machine","char":"rev0","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"random_of","options":[[{"op":"damage","n":4}],[{"op":"damage","n":9}],[{"op":"damage","n":15}]]}],
+ "up":{"ops":[{"op":"random_of","options":[[{"op":"damage","n":9}],[{"op":"damage","n":13}],[{"op":"damage","n":17}]]}]},
+ "flavor":"Then we shall ship your machine."},
+
+{"id":"flip_a_bit","name":"Flip a Bit","char":"rev0","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"corrupt","what":"choose","n":1},{"op":"firewall","n":4}],
+ "up":{"ops":[{"op":"corrupt","what":"choose","n":2},{"op":"firewall","n":4}]},
+ "flavor":"There are only two options. You picked the exciting one."},
+
+{"id":"rowhammer","name":"Rowhammer","char":"rev0","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":8},{"op":"corrupt","what":"random","n":1}],
+ "up":{"ops":[{"op":"damage","n":11},{"op":"corrupt","what":"random","n":1}]},
+ "flavor":"Hit the same row often enough and the neighbours change their minds."},
+
+{"id":"garbage_in","name":"Garbage In","char":"rev0","type":"exploit","rarity":"common","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":12},{"op":"add_card","pool":"junk","n":1,"to":"discard"}],
+ "up":{"ops":[{"op":"damage","n":16},{"op":"add_card","pool":"junk","n":1,"to":"discard"}]},
+ "flavor":"See also: Garbage Out."},
+
+{"id": "garbage_out", "name": "Garbage Out", "char": "rev0", "type": "utility", "rarity": "common", "cost": 0, "target": "none", "keywords": [], "ops": [{"op": "draw", "n": 1}, {"op": "delete", "n": 1, "mode": "choose", "from": "hand", "filter": {"char": "junk"}}, {"op": "if", "cond": {"per": "last_count", "gte": 1}, "then": [{"op": "cpu", "n": 1}, {"op": "draw", "n": 1}], "else": []}], "up": {"ops": [{"op": "draw", "n": 1}, {"op": "delete", "n": 1, "mode": "choose", "from": "hand", "filter": {"char": "junk"}}, {"op": "if", "cond": {"per": "last_count", "gte": 1}, "then": [{"op": "cpu", "n": 1}, {"op": "draw", "n": 1}], "else": [{"op": "firewall", "n": 4}]}]}, "flavor": "See also: Garbage In."},
+
+{"id":"vaporware","name":"Vaporware","char":"rev0","type":"exploit","rarity":"common","cost":3,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":24}],
+ "up":{"ops":[{"op":"damage","n":32}]},
+ "flavor":"Announced nine times. Reviewed twice. Never once existed."},
+
+{"id":"release_candidate","name":"Release Candidate","char":"rev0","type":"exploit","rarity":"common","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":12}],
+ "drawn":[{"op":"mutate","what":"self"}],
+ "up":{"ops":[{"op":"damage","n":16}]},
+ "flavor":"Final. Final 2. Final, use this one."},
+
+{"id":"code_review","name":"Code Review","char":"rev0","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":5},{"op":"cleanse","what":"choose","n":1},{"op":"draw","n":1}],
+ "stored":[{"on":"glitch","ops":[{"op":"firewall","n":2}]}],
+ "up":{"ops":[{"op":"firewall","n":8},{"op":"cleanse","what":"choose","n":1},{"op":"draw","n":1}]},
+ "flavor":"Looks good to me. Nobody has looked."},
+
+{"id":"random_seed","name":"Random Seed","char":"rev0","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"add_card","pool":"common","n":3,"to":"hand","volatile":true}],
+ "up":{"ops":[{"op":"add_card","pool":"common","n":3,"to":"hand","volatile":true,"upgraded":true}]},
+ "flavor":"The seed is the current time. The clock stopped. Proceed."},
+
+{"id":"unshielded_cable","name":"Unshielded Cable","char":"rev0","type":"utility","rarity":"common","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"firewall","n":7},{"op":"glitch","n":1}],
+ "up":{"ops":[{"op":"firewall","n":10},{"op":"glitch","n":1}]},
+ "flavor":"Also receives two radio stations and a taxi firm."},
+
+{"id":"nightly_build","name":"Nightly Build","char":"rev0","type":"process","rarity":"uncommon","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","ops":[{"op":"draw","n":1},{"op":"mutate","what":"random"}]}],
+ "up":{"keywords":["autorun"]},
+ "flavor":"Compiled at 3 a.m. by something that does not sleep, and it shows."},
+
+{"id":"known_issue","name":"Known Issue","char":"rev0","type":"exploit","rarity":"uncommon","cost":1,"target":"enemy","keywords":[],
+ "ops":[{"op":"damage","n":{"base":6,"x":4,"per":"glitches"}}],
+ "up":{"ops":[{"op":"damage","n":{"base":7,"x":6,"per":"glitches"}}]},
+ "flavor":"Will be fixed in Rev. 1. There was no Rev. 1."},
+
+{"id":"bug_bounty","name":"Bug Bounty","char":"rev0","type":"process","rarity":"uncommon","cost":1,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"glitch","ops":[{"op":"firewall","n":4}]},{"on":"glitch","per_fight":6,"ops":[{"op":"scrap","n":2}]}],
+ "up":{"triggers":[{"on":"glitch","ops":[{"op":"firewall","n":6}]},{"on":"glitch","per_fight":6,"ops":[{"op":"scrap","n":3}]}]},
+ "flavor":"Paid per fault. You are about to become very rich."},
+
+{"id": "e_waste", "name": "E-Waste", "char": "rev0", "type": "process", "rarity": "uncommon", "cost": 1, "size": 1, "target": "none", "keywords": [], "ops": [{"op": "add_card", "pool": "junk", "n": 2, "to": "draw"}], "triggers": [{"on": "card_drawn", "type": "junk", "ops": [{"op": "hurt", "n": 4, "target": "all"}, {"op": "draw", "n": 1}]}], "up": {"triggers": [{"on": "card_drawn", "type": "junk", "ops": [{"op": "hurt", "n": 6, "target": "all"}, {"op": "draw", "n": 1}]}]}, "flavor": "One machine's rubbish is the same machine's spare organs."},
+
+{"id":"off_by_one_error","name":"Off-by-One Error","char":"rev0","type":"utility","rarity":"uncommon","cost":1,"target":"none","keywords":[],
+ "ops":[{"op":"draw","n":1},{"op":"cost","what":"choose","n":-1,"until":"fight"}],
+ "up":{"ops":[{"op":"draw","n":1},{"op":"cost","what":"choose","n":-2,"until":"fight"}]},
+ "flavor":"There are two hard problems, and this is the third."},
+
+{"id":"monte_carlo_method","name":"Monte Carlo Method","char":"rev0","type":"exploit","rarity":"uncommon","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"repeat","n":4,"ops":[{"op":"random_of","options":[[{"op":"damage","n":6}],[{"op":"firewall","n":6}],[{"op":"draw","n":1}]]}]}],
+ "up":{"ops":[{"op":"repeat","n":5,"ops":[{"op":"random_of","options":[[{"op":"damage","n":7}],[{"op":"firewall","n":7}],[{"op":"draw","n":1}]]}]}]},
+ "flavor":"If you guess often enough it becomes a science."},
+
+{"id":"write_without_verify","name":"Write Without Verify","char":"rev0","type":"utility","rarity":"uncommon","cost":2,"target":"none","keywords":["delete"],
+ "ops":[{"op":"corrupt","what":"hand"}],
+ "up":{"cost":1},
+ "flavor":"Twice as fast. Nobody has checked at what."},
+
+{"id": "parity_bit", "name": "Parity Bit", "char": "rev0", "type": "process", "rarity": "uncommon", "cost": 0, "size": 1, "target": "none", "keywords": [], "ops": [], "mods": [{"mod": "glitch_good", "n": 0.2}], "on_end": [{"op": "glitch", "n": 1, "good": true}], "up": {"mods": [{"mod": "glitch_good", "n": 0.4}]}, "flavor": "Can tell that something is wrong. Cannot tell what. Relatable."},
+
+{"id":"dumpster_dive","name":"Dumpster Dive","char":"rev0","type":"exploit","rarity":"uncommon","cost":2,"target":"enemy","keywords":[],
+ "ops":[{"op":"delete","mode":"all","from":"discard","filter":{"char":"junk"}},{"op":"damage","n":{"base":10,"x":7,"per":"last_count"}}],
+ "up":{"ops":[{"op":"delete","mode":"all","from":"discard","filter":{"char":"junk"}},{"op":"damage","n":{"base":13,"x":10,"per":"last_count"}}]},
+ "flavor":"Manuals, passwords, half a modem. Someone threw away a whole company."},
+
+{"id":"wild_pointer","name":"Wild Pointer","char":"rev0","type":"utility","rarity":"rare","cost":-1,"target":"none","keywords":[],
+ "ops":[{"op":"play_top","n":{"base":1,"x":1,"per":"x_cpu"}}],
+ "up":{"ops":[{"op":"play_top","n":{"base":2,"x":1,"per":"x_cpu"}}]},
+ "flavor":"Points at something. Runs it. Finds out what it was."},
+
+{"id":"hackathon","name":"Hackathon","char":"rev0","type":"process","rarity":"rare","cost":2,"size":2,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","ops":[{"op":"add_card","pool":"any","n":1,"to":"hand","upgraded":true,"corrupt":true,"free":true,"volatile":true}]}],
+ "on_end":[{"op":"add_card","pool":"junk","n":2,"to":"discard"}],
+ "up":{"size":1},
+ "flavor":"Forty-eight hours, no sleep, one working demo. It was a video."},
+
+{"id":"cascading_failure","name":"Cascading Failure","char":"rev0","type":"process","rarity":"rare","cost":2,"size":1,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"glitch","limit":2,"ops":[{"op":"glitch","n":1,"good":true}]}],
+ "up":{"triggers":[{"on":"glitch","limit":4,"ops":[{"op":"glitch","n":1,"good":true}]}]},
+ "flavor":"Each safeguard failed in the order it was installed."},
+
+{"id":"genetic_algorithm","name":"Genetic Algorithm","char":"rev0","type":"process","rarity":"rare","cost":2,"size":2,"target":"none","keywords":[],
+ "ops":[],
+ "triggers":[{"on":"turn_start","ops":[{"op":"mutate","what":"hand"},{"op":"cost","what":"hand","n":-1,"until":"turn"}]}],
+ "up":{"cost":1,"size":1},
+ "flavor":"Ten thousand generations produced a table leg. A superb table leg."},
+
+{"id":"fatal_exception","name":"Fatal Exception","char":"rev0","type":"exploit","rarity":"rare","cost":2,"target":"none","keywords":[],
+ "ops":[{"op":"damage","n":{"base":6,"x":2,"per":"corrupted_in_deck"},"target":"all"},{"op":"corrupt","what":"draw_top","n":2}],
+ "up":{"ops":[{"op":"damage","n":{"base":8,"x":3,"per":"corrupted_in_deck"},"target":"all"},{"op":"corrupt","what":"draw_top","n":2}]},
+ "flavor":"Press any key to continue. There is no continue. There is no key."}
+
+]}

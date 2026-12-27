@@ -1,0 +1,231 @@
+{
+ "items": [
+  {
+   "id": "redline",
+   "name": "REDLINE",
+   "title": "The Overclocker",
+   "hp": 84,
+   "color": "#E8632B",
+   "passive": "Thermal Headroom",
+   "passive_text": "Heat capacity 12. While Heat is 5 or more, exploits deal 3 more damage.",
+   "mods": [
+    {
+     "mod": "heat_cap",
+     "n": 2
+    },
+    {
+     "mod": "damage",
+     "n": 3,
+     "if": {
+      "per": "heat",
+      "gte": 5
+     }
+    }
+   ],
+   "triggers": [],
+   "deck": {
+    "redline_strike": 4,
+    "redline_block": 4,
+    "redline_sig1": 1,
+    "redline_sig2": 1
+   },
+   "unlock": {},
+   "unlock_text": "Available from the start."
+  },
+  {
+   "id": "spool",
+   "name": "SPOOL",
+   "title": "The Archivist",
+   "hp": 84,
+   "color": "#4F7F8C",
+   "passive": "Tape Library",
+   "passive_text": "3 Storage slots. Save as many cards per turn as you like. When you Load a card, gain 4 Firewall.",
+   "mods": [
+    {
+     "mod": "storage",
+     "n": 2
+    },
+    {
+     "mod": "save_uses",
+     "n": 99
+    }
+   ],
+   "triggers": [
+    {
+     "on": "card_loaded",
+     "ops": [
+      {
+       "op": "firewall",
+       "n": 4
+      }
+     ]
+    }
+   ],
+   "deck": {
+    "spool_strike": 4,
+    "spool_block": 4,
+    "spool_sig1": 1,
+    "spool_sig2": 1
+   },
+   "unlock": {
+    "stat": "best_act",
+    "gte": 2
+   },
+   "unlock_text": "Reach act 2."
+  },
+  {
+   "id": "mildew",
+   "name": "MILDEW",
+   "title": "The Virus",
+   "hp": 82,
+   "color": "#7E9B5A",
+   "passive": "Contagion",
+   "passive_text": "Start each fight by applying 4 Infection to a random enemy. When an infected enemy dies, its Infection jumps to all others.",
+   "mods": [],
+   "triggers": [
+    {
+     "on": "fight_start",
+     "ops": [
+      {
+       "op": "status",
+       "id": "infection",
+       "n": 4,
+       "target": "random"
+      }
+     ]
+    },
+    {
+     "on": "enemy_killed",
+     "ops": [
+      {
+       "op": "spread",
+       "id": "infection",
+       "target": "enemy"
+      }
+     ]
+    }
+   ],
+   "deck": {
+    "mildew_strike": 4,
+    "mildew_block": 4,
+    "mildew_sig1": 1,
+    "mildew_sig2": 1
+   },
+   "unlock": {
+    "stat": "elites",
+    "gte": 3
+   },
+   "unlock_text": "Defeat 3 elites."
+  },
+  {
+   "id": "solder",
+   "name": "SOLDER",
+   "title": "The Engineer",
+   "hp": 82,
+   "color": "#B08D4A",
+   "passive": "Hot Swap",
+   "passive_text": "4 RAM. Peripherals start with 1 more charge.",
+   "mods": [
+    {
+     "mod": "ram",
+     "n": 1
+    },
+    {
+     "mod": "charges",
+     "n": 1
+    }
+   ],
+   "triggers": [],
+   "deck": {
+    "solder_strike": 4,
+    "solder_block": 4,
+    "solder_sig1": 1,
+    "solder_sig2": 1
+   },
+   "unlock": {
+    "stat": "tasks_started",
+    "gte": 25
+   },
+   "unlock_text": "Install 25 processes or peripherals."
+  },
+  {
+   "id": "afterimage",
+   "name": "AFTERIMAGE",
+   "title": "The Ghost",
+   "hp": 54,
+   "color": "#9A90B5",
+   "passive": "Persistence of Vision",
+   "passive_text": "Start each fight with 1 Phase and 1 Stealth.",
+   "mods": [],
+   "triggers": [
+    {
+     "on": "fight_start",
+     "ops": [
+      {
+       "op": "status",
+       "id": "phase",
+       "n": 1
+      },
+      {
+       "op": "status",
+       "id": "stealth",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "deck": {
+    "afterimage_strike": 4,
+    "afterimage_block": 4,
+    "afterimage_sig1": 1,
+    "afterimage_sig2": 1
+   },
+   "unlock": {
+    "stat": "best_act",
+    "gte": 3
+   },
+   "unlock_text": "Defeat an act 2 boss."
+  },
+  {
+   "id": "rev0",
+   "name": "REV. 0",
+   "title": "The Prototype",
+   "hp": 60,
+   "color": "#C2406F",
+   "passive": "Unstable Build",
+   "passive_text": "At the start of each turn a random card in your hand mutates: its cost and numbers are rerolled for the turn.",
+   "mods": [],
+   "triggers": [
+    {
+     "on": "turn_start",
+     "ops": [
+      {
+       "op": "mutate",
+       "what": "random",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "deck": {
+    "rev0_strike": 4,
+    "rev0_block": 4,
+    "rev0_sig1": 1,
+    "rev0_sig2": 1
+   },
+   "unlock": {
+    "any": [
+     {
+      "stat": "runs_won",
+      "gte": 1
+     },
+     {
+      "stat": "max_corrupted",
+      "gte": 5
+     }
+    ]
+   },
+   "unlock_text": "Win a run, or hold 5 corrupted cards at once."
+  }
+ ]
+}

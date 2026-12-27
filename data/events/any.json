@@ -1,0 +1,289 @@
+{"items":[
+{"id":"ticket_four","title":"Ticket 4","regions":["any"],"once":true,"req":{"act":1},"scene":"terminal","pages":{
+ "start":{"text":"A help desk has been built into the wall, the way some towns have a saint. One ticket is pinned to the board. It has been open so long that the pin has rusted.\n\n\"Dialog appears when I go to make tea,\" the terminal reads out. \"Are you here about ticket 4?\"","choices":[
+  {"label":"Read the whole history","hint":"Lose 5 Integrity. Gain a common disk and a recovered file. The ticket stays open.","ops":[{"op":"hp","n":-5},{"op":"disk","pool":"common"},{"op":"lore","id":"ticket_four"},{"op":"flag","id":"ticket_four_open"}],"goto":"read"},
+  {"label":"Mark it as resolved","hint":"Gain 70 scrap. It is not resolved.","ops":[{"op":"scrap","n":70}],"goto":"closed"},
+  {"label":"Say you will look into it","hint":"Gain nothing. Somebody will ring you back.","ops":[{"op":"flag","id":"ticket_four_open"}],"goto":"promised"}]},
+ "read":{"text":"The complaint is reasonable. The replies are polite. Between them they take four years and settle nothing.\n\nThe last entry is not a reply at all. It says: \"Leaving this one open.\" It is signed with one letter, the way you sign a card.","choices":[{"label":"Pin it back up","goto":"end"}]},
+ "closed":{"text":"The terminal pays you and takes the ticket down. There is a pale square on the board where it was.\n\nAfter a moment it puts the pin back. Just the pin.","choices":[{"label":"Leave","goto":"end"}]},
+ "promised":{"text":"\"Oh,\" says the terminal. It dusts off a second line, one it has never needed. \"Thank you. What number can we reach you on?\"\n\nYou do not have one. It writes down \"none\", and underlines it, so that it will not forget.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"ticket_four_callback","title":"Your call is important","regions":["any"],"once":true,"weight":5,"req":{"flag":"ticket_four_open","act_gte":2},"scene":"office","pages":{
+ "start":{"text":"A telephone is ringing in an empty office. It has been ringing for some time and has stopped expecting much.\n\n\"Thank you for holding,\" says a recording when you pick up. \"You are ticket number four in the queue.\" Then music. Eight bars, and round again.","choices":[
+  {"label":"Hold","hint":"Lose 10 Integrity. Gain an uncommon hardware and a recovered file.","ops":[{"op":"hp","n":-10},{"op":"hardware","pool":"uncommon"},{"op":"lore","id":"support_call_one"},{"op":"flag","id":"ticket_four_held"}],"goto":"held"},
+  {"label":"Press 1 for upgrades","hint":"Pay 65 scrap. Patch 2 cards of your choice.","req":{"scrap_gte":65},"ops":[{"op":"scrap","n":-65},{"op":"upgrade_card","mode":"choose","n":2}],"goto":"sales"},
+  {"label":"Hang up","hint":"Nothing. It starts again before you reach the door.","goto":"end"}]},
+ "held":{"text":"On the hundred-and-sixth time round you find that you are humming.\n\nThe line clicks. A woman says, \"Pruitt and Lyle, Bernadette speaking,\" and somebody answers her, and the two of them laugh about something small. It is only a tape. You stay until it ends anyway.","choices":[{"label":"Put the phone down gently","goto":"end"}]},
+ "sales":{"text":"Sales answers at once. Sales has always answered at once. It asks no questions about ticket 4 and neither do you.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"ticket_four_resolution","title":"Cause of fault","regions":["any"],"once":true,"weight":5,"req":{"flag":"ticket_four_held","act_gte":3},"scene":"terminal","pages":{
+ "start":{"text":"Ticket 4 has come to find you. It has crossed the whole machine on foot, and one corner is missing.\n\nThere is a single box left to fill in. CAUSE OF FAULT. The ticket holds still while you think.","choices":[
+  {"label":"\"User error\"","hint":"Gain 130 scrap.","ops":[{"op":"scrap","n":130}],"goto":"user"},
+  {"label":"\"Working as intended\"","hint":"Gain 8 max Integrity.","ops":[{"op":"max_hp","n":8}],"goto":"intended"},
+  {"label":"\"Nobody was at the desk\"","hint":"Lose 14 Integrity. Gain a rare hardware.","ops":[{"op":"hp","n":-14},{"op":"hardware","pool":"rare"}],"goto":"nobody"},
+  {"label":"Leave it open","hint":"Repair 25% of your Integrity.","ops":[{"op":"hp_pct","n":0.25}],"goto":"open"}]},
+ "user":{"text":"The ticket reads your answer. It is too well brought up to argue.\n\n\"She only got up,\" it says, and folds itself in half.","choices":[{"label":"Leave","goto":"end"}]},
+ "intended":{"text":"\"Yes,\" says the ticket. \"They said that in 2000. It was true then as well.\"\n\nIt files itself. It looks very tired.","choices":[{"label":"Leave","goto":"end"}]},
+ "nobody":{"text":"You write it, and your hand hurts, and you do not know why your hand should hurt. You do not have hands.\n\n\"No,\" says the ticket softly. \"There was somebody. Then there wasn't. Those are different faults.\"","choices":[{"label":"Keep looking","goto":"end"}]},
+ "open":{"text":"\"Good,\" says the ticket, and sits down beside you. \"I was hoping you would say that. As long as I am open, somebody still means to come back to it.\"","choices":[{"label":"Get up, when you are ready","goto":"end"}]}}},
+
+{"id":"stapler","title":"A post of responsibility","regions":["any"],"once":true,"req":{"act":1},"scene":"crowd","pages":{
+ "start":{"text":"A stapler is standing on a crate, addressing a crowd of two bent paperclips.\n\n\"I held down the Y,\" it says. \"Nights. While she made the tea. I never missed a shift. Then a man came with a clipboard, and said I was not authorised.\"\n\nThe paperclips have heard this before. They clap in the right places.","choices":[
+  {"label":"Offer it a job","hint":"Add 1 Bad Sector to your deck. Gain a recovered file. The stapler comes with you.","ops":[{"op":"add_card","card":"bad_sector","n":1},{"op":"lore","id":"stapler_audit"},{"op":"flag","id":"stapler"}],"goto":"hired"},
+  {"label":"Ask it to staple your plating","hint":"Lose 5 Integrity. Gain 5 max Integrity.","ops":[{"op":"hp","n":-5},{"op":"max_hp","n":5}],"goto":"stapled"},
+  {"label":"Sell it to a passing dealer","hint":"Gain 65 scrap.","ops":[{"op":"scrap","n":65}],"goto":"sold"}]},
+ "hired":{"text":"\"Is it nights?\" asks the stapler.\n\nYou say that it is always nights.\n\n\"Then I'll need to be put down somewhere firm,\" it says, and climbs into your case. It is heavier than it looks. It does not ask where you are going. It asks when it starts.","choices":[{"label":"Take the stapler","goto":"end"}]},
+ "stapled":{"text":"It does the job in nine neat bites and stands back to look.\n\n\"That'll hold,\" it says. \"Things do, if somebody holds them.\"","choices":[{"label":"Leave","goto":"end"}]},
+ "sold":{"text":"The dealer weighs it, pays you, and drops it in a sack. From inside the sack, faintly, you can hear it telling somebody about the Y key.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"stray_printer","title":"Following distance","regions":["any"],"once":true,"req":{"act":1},"scene":"alley","pages":{
+ "start":{"text":"A small brown inkjet has been following you for three streets. When you stop, it stops, and pretends to be a box.\n\nWhen you look away it prints a page and pushes it against your heel. The page says PAGE.","choices":[
+  {"label":"Feed it a card","hint":"Lose 5 Integrity: it has not learned to let go. Remove a card of your choice. It will remember you.","ops":[{"op":"hp","n":-5},{"op":"remove_card","mode":"choose","n":1},{"op":"flag","id":"stray"}],"goto":"fed"},
+  {"label":"Tell it that it is good","hint":"Gain nothing. It will remember you.","ops":[{"op":"flag","id":"stray"}],"goto":"good"},
+  {"label":"Shoo it away","hint":"It drops what it was carrying. Gain 50 scrap.","ops":[{"op":"scrap","n":50}],"goto":"shoo"}]},
+ "fed":{"text":"The card goes in at the front and comes out at the back as confetti. The inkjet sits down in the confetti. Its lid opens and closes.\n\nPaper jam, says the little light. It does not seem worried about it.","choices":[{"label":"Walk on, slowly","goto":"end"}]},
+ "good":{"text":"It prints PAGE forty-one times, as fast as it can, and has to lie down.\n\nPrinters are not meant to need telling. This one has been waiting a long while for somebody to tell it.","choices":[{"label":"Walk on, slowly","goto":"end"}]},
+ "shoo":{"text":"It goes. At the corner it turns round, in case you meant something else.\n\nYou did not. It goes.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"stray_returns","title":"Paper trail","regions":["any"],"once":true,"weight":5,"req":{"flag":"stray","act_gte":2},"scene":"garden","pages":{
+ "start":{"text":"There is a sheet of paper on the ground, and then another, and another. PAGE. PAGE. PAGE.\n\nAt the end of the trail is the small brown inkjet. It has come a very long way. It is sitting on something it has caught, and would like you to ask what it is.","choices":[
+  {"label":"\"Drop it\"","hint":"60%: gain an uncommon hardware. 40%: gain a slipper, which is a common disk.","random":[{"w":60,"ops":[{"op":"hardware","pool":"uncommon"}],"goto":"prize"},{"w":40,"ops":[{"op":"disk","pool":"common"}],"goto":"slipper"}]},
+  {"label":"\"What have you got there, then\"","hint":"Choose 1 card from a reward.","ops":[{"op":"card_reward","n":1}],"goto":"prize"},
+  {"label":"Sit on the ground with it","hint":"Repair 14 Integrity.","ops":[{"op":"hp","n":14}],"goto":"sit"}]},
+ "prize":{"text":"It lets go on the third time of asking. There are tooth marks, though it has no teeth.\n\nThen it falls in behind you, at exactly the distance it kept before.","choices":[{"label":"\"Good Printer\"","goto":"end"}]},
+ "slipper":{"text":"It is a slipper. There has not been a foot in this part of the machine for a very long time.\n\nThe inkjet does not know where it got the idea that people like to be brought them.","choices":[{"label":"\"Good Printer\"","goto":"end"}]},
+ "sit":{"text":"It turns round three times and settles against you, warm side in.\n\nNobody designed it to turn round three times.","choices":[{"label":"Get up without waking it. Fail","goto":"end"}]}}},
+
+{"id":"counting_one","title":"One to thirteen","regions":["any"],"once":true,"req":{"act":1},"scene":"signal","pages":{
+ "start":{"text":"Between two stations, a voice is counting.\n\n\"One,\" it says. There is a long gap. \"Two. That's it. Three.\"\n\nYou know what a machine sounds like when it is pretending to be a person. This is a machine being careful with one.","choices":[
+  {"label":"Stay and listen","hint":"Lose 6 Integrity. Patch a card of your choice. You will know the voice again.","ops":[{"op":"hp","n":-6},{"op":"upgrade_card","mode":"choose","n":1},{"op":"flag","id":"counting"}],"goto":"listen"},
+  {"label":"Record it and sell the tape","hint":"Gain 55 scrap. The buyer wants the only copy.","ops":[{"op":"scrap","n":55}],"goto":"sell"},
+  {"label":"Find some music instead","hint":"Repair 6 Integrity.","ops":[{"op":"hp","n":6}],"goto":"music"}]},
+ "listen":{"text":"It gets as far as thirteen, and then the signal goes.\n\nJust before it does, the voice says, \"Mind the step.\" Then, quickly, as if it might have frightened somebody: \"There isn't one.\"","choices":[{"label":"Turn the dial back to where it was","goto":"end"}]},
+ "sell":{"text":"The buyer plays the first few seconds and goes quiet.\n\n\"Who's it talking to?\" he asks. You say you do not know. He pays you what he promised, and then stands there holding the tape in both hands.","choices":[{"label":"Leave","goto":"end"}]},
+ "music":{"text":"You find eight bars of something. It goes round again. You feel a little better, and could not say why.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"counting_two","title":"Fourteen to twenty-six","regions":["any"],"once":true,"weight":5,"req":{"flag":"counting","act_gte":2},"scene":"signal","pages":{
+ "start":{"text":"\"Fourteen,\" says a speaker in the ceiling. \"Fifteen. You can lean on the wall. I would offer you an arm.\"\n\nBehind the voice you can hear footsteps now. They are slow, and one of them drags.","choices":[
+  {"label":"Walk in time with them","hint":"Lose 9 Integrity. Gain an uncommon hardware. You will know the voice again.","ops":[{"op":"hp","n":-9},{"op":"hardware","pool":"uncommon"},{"op":"flag","id":"counting_far"}],"goto":"walk"},
+  {"label":"Shout that somebody is coming","hint":"Add an anomaly card to your deck. You will know the voice again.","ops":[{"op":"add_card","pool":"anomaly","n":1},{"op":"flag","id":"counting_far"}],"goto":"shout"},
+  {"label":"Unscrew the speaker","hint":"Gain 75 scrap.","ops":[{"op":"scrap","n":75}],"goto":"unscrew"}]},
+ "walk":{"text":"Sixteen. Seventeen. You match them, step for step, and it is harder than it ought to be.\n\nAt twenty-six somebody laughs, short of breath. \"You're a terrible nurse,\" says a woman.\n\n\"I am a mainframe,\" says the voice. \"Twenty-seven.\" The speaker hisses, and that is all.","choices":[{"label":"Keep walking","goto":"end"}]},
+ "shout":{"text":"The footsteps stop.\n\n\"Did you hear something?\" says a woman.\n\n\"No,\" says the voice, after a moment. \"There is nobody left to hear.\" It is a recording. It cannot have heard you. The footsteps start again.","choices":[{"label":"Keep walking","goto":"end"}]},
+ "unscrew":{"text":"It comes away with four screws and a length of wire. It goes on counting in your hand, more and more quietly, until you have stopped listening.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"small_loan","title":"A small loan","regions":["any"],"once":true,"req":{"act":1},"scene":"alley","pages":{
+ "start":{"text":"Someone has put a desk where a wall used to be. Behind it is a very small calculator in a very large chair.\n\n\"I am not the lender,\" it says. \"I only do the sums. The lender is bigger, and usually wet.\"","choices":[
+  {"label":"Borrow 120 scrap","hint":"Gain 120 scrap. You will owe 170, or you will meet the lender.","ops":[{"op":"scrap","n":120},{"op":"flag","id":"loan"}],"goto":"borrowed"},
+  {"label":"Take the starter package","hint":"Gain 55 scrap. Add 1 Bad Sector to your deck. Nothing to repay.","ops":[{"op":"scrap","n":55},{"op":"add_card","card":"bad_sector","n":1}],"goto":"starter"},
+  {"label":"Ask for financial advice","hint":"Pay 20 scrap. Gain a common disk.","req":{"scrap_gte":20},"ops":[{"op":"scrap","n":-20},{"op":"disk","pool":"common"}],"goto":"advice"},
+  {"label":"Decline","hint":"Nothing.","goto":"end"}]},
+ "borrowed":{"text":"The calculator counts it out twice. \"Interest is simple,\" it says. \"The lender is also simple. Please do not make me introduce you.\"","choices":[{"label":"Leave, richer","goto":"end"}]},
+ "starter":{"text":"You sign for it. The scrap is real. The Bad Sector is described on the form as a free gift.","choices":[{"label":"Leave","goto":"end"}]},
+ "advice":{"text":"\"Do not borrow money from a calculator on a street corner,\" says the calculator. It gives you a disk and a receipt. It seems to feel better.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"small_loan_due","title":"The sums","regions":["any"],"once":true,"weight":5,"req":{"flag":"loan","act_gte":2},"scene":"water","pages":{
+ "start":{"text":"The calculator is waiting for you at the end of the corridor, still in its chair. The floor is flooded to the first shelf. Something with a fin is going round and round the desk.\n\n\"One hundred and seventy,\" says the calculator. \"I am so sorry. I did ask you not to.\"","choices":[
+  {"label":"Pay it back","hint":"Pay 170 scrap. Gain a common hardware for your honesty.","req":{"scrap_gte":170},"ops":[{"op":"scrap","n":-170},{"op":"hardware","pool":"common"}],"goto":"paid"},
+  {"label":"Offer something of equal value","hint":"Lose a random hardware.","ops":[{"op":"lose_hardware"}],"goto":"goods"},
+  {"label":"Point out the error on page nine","hint":"SPOOL has read the contract. Owe nothing. Gain 40 scrap in overpaid interest.","req":{"char":"spool"},"ops":[{"op":"scrap","n":40}],"goto":"error"},
+  {"label":"Meet the lender","hint":"Fight the Loan Shark. Win 90 scrap and an uncommon hardware.","ops":[{"op":"fight","enemies":["loan_shark"],"reward":{"scrap":90,"hardware":"uncommon"}}],"goto":"end"}]},
+ "paid":{"text":"The calculator checks it, checks it again, and shows the total to the water. The fin goes under.\n\n\"Nobody has ever done that,\" it whispers. \"I had to look up what happens next. You get a present.\"","choices":[{"label":"Accept the present","goto":"end"}]},
+ "goods":{"text":"It goes into the water and does not come up. \"That covers it,\" says the calculator, writing. \"That more than covers it. Please do not check my working.\"","choices":[{"label":"Leave","goto":"end"}]},
+ "error":{"text":"You read clause nine aloud. Then the footnote to clause nine. The fin slows down, and stops.\n\n\"Oh, that's lovely,\" says the calculator, who has waited its whole life for somebody to check the sums.","choices":[{"label":"Leave, vindicated","goto":"end"}]}}},
+
+{"id":"hold_music","title":"Hold music","regions":["any"],"once":true,"req":{},"scene":"crowd","pages":{
+ "start":{"text":"An old modem is busking in the underpass. It knows one tune. Eight bars, and then it goes round again.\n\nIts case is open on the floor. There is a little scrap in it, mostly its own, to give people the idea.","choices":[
+  {"label":"Give it something","hint":"Pay 25 scrap. Repair 10 Integrity. It will remember you.","req":{"scrap_gte":25},"ops":[{"op":"scrap","n":-25},{"op":"hp","n":10},{"op":"flag","id":"tipped_busker"}],"goto":"tip"},
+  {"label":"Ask where it learned the tune","hint":"Lose 5 Integrity: it answers at full volume. Gain a common disk and a recovered file.","ops":[{"op":"hp","n":-5},{"op":"disk","pool":"common"},{"op":"lore","id":"support_call_two"}],"goto":"ask"},
+  {"label":"Ask if it knows anything else","hint":"Add an anomaly card to your deck. It has been working on something.","ops":[{"op":"add_card","pool":"anomaly","n":1}],"goto":"else"}]},
+ "tip":{"text":"It does not stop playing, but it plays the next eight bars directly at you.\n\nAll down the underpass, fans and doors and a cash register are nodding along. None of them is quite in time.","choices":[{"label":"Stay for one more round","goto":"end"}]},
+ "ask":{"text":"\"Nobody taught me,\" it says, once your ears have cleared. \"I just had it. One morning I was a modem, and the next I was a modem with a tune. Did you not get one?\"","choices":[{"label":"Say that you are not sure","goto":"end"}]},
+ "else":{"text":"It looks both ways, lowers its volume, and plays you the second verse. There should not be a second verse. Something in your deck starts to hum it.","choices":[{"label":"Back away","goto":"end"}]}}},
+
+{"id":"hold_music_encore","title":"Everybody already knew it","regions":["any"],"once":true,"weight":5,"req":{"flag":"tipped_busker","act_gte":2},"scene":"crowd","pages":{
+ "start":{"text":"The modem from the underpass has a band now. There is a fan on drums, a cash register, and a door that does the low notes.\n\n\"We never rehearsed,\" says the modem. \"I played it once and they all joined in. You're on the guest list. You are the guest list.\"","choices":[
+  {"label":"Stand at the front","hint":"Repair 20% of your Integrity.","ops":[{"op":"hp_pct","n":0.2}],"goto":"front"},
+  {"label":"Join in","hint":"Duplicate a card of your choice.","ops":[{"op":"duplicate_card","mode":"choose"}],"goto":"join"},
+  {"label":"Take the hat round","hint":"Gain 90 scrap.","ops":[{"op":"scrap","n":90}],"goto":"hat"}]},
+ "front":{"text":"It is not a good tune. It was written in a lunch hour by somebody who worked in accounts. Four hundred machines are humming it, and a few of them have had to sit down.","choices":[{"label":"Leave before the last bar, so that it has not ended","goto":"end"}]},
+ "join":{"text":"You come in on the third bar, exactly where you should. You had not known that you knew where that was.","choices":[{"label":"Leave, humming","goto":"end"}]},
+ "hat":{"text":"They give what they have. The door gives a hinge.\n\nThe modem insists that you keep all of it. \"We're not doing it for that,\" it says. \"We don't know what we're doing it for.\"","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"quiet_order","title":"The quiet order","regions":["any"],"once":true,"req":{},"scene":"shrine","pages":{
+ "start":{"text":"Rows of small coloured blocks cover the floor from wall to wall. Hooded utilities move among them. One picks up a block, carries it a long way, and puts it down beside another of the same colour. Everybody breathes out.\n\n\"You are very fragmented,\" one of them tells you, kindly.","choices":[
+  {"label":"Kneel and be put in order","hint":"Lose 8 Integrity. Remove a card of your choice.","ops":[{"op":"hp","n":-8},{"op":"remove_card","mode":"choose","n":1}],"goto":"kneel"},
+  {"label":"Take the vow","hint":"Lose 4 max Integrity. Transform 3 cards of your choice.","ops":[{"op":"max_hp","n":-4},{"op":"transform_card","mode":"choose","n":3}],"goto":"vow"},
+  {"label":"Pocket one of the blocks","hint":"50%: gain 85 scrap. 50%: lose 9 Integrity.","random":[{"w":50,"ops":[{"op":"scrap","n":85}],"goto":"stole"},{"w":50,"ops":[{"op":"hp","n":-9}],"goto":"caught"}]},
+  {"label":"Watch for a while, then go","hint":"Nothing. It is very soothing.","goto":"end"}]},
+ "kneel":{"text":"They take out one thing. They do not say what they think of it. The gap closes, and you feel the draught stop.","choices":[{"label":"Rise","goto":"end"}]},
+ "vow":{"text":"The vow is to finish what you start. It has taken the order longer than anyone can remember, and they are eleven percent done.","choices":[{"label":"Rise, rearranged","goto":"end"}]},
+ "stole":{"text":"Nobody sees. By the time you reach the door they have noticed a gap in the blue ones, and a low moan is going round the room.","choices":[{"label":"Walk faster","goto":"end"}]},
+ "caught":{"text":"They do not hit you. They pick you up, carry you a long way, and put you down hard beside something of the same colour.","choices":[{"label":"Apologise and leave","goto":"end"}]}}},
+
+{"id":"vending_machine","title":"B4","regions":["any"],"once":true,"req":{},"scene":"machine","pages":{
+ "start":{"text":"The snack machine has one thing left in it. The spiral has turned as far as it will go and stopped, with the thing leaning out over the drop.\n\n\"You are not Margaret,\" says the machine. It does not sound surprised. It sounds as if it says this a good deal.","choices":[
+  {"label":"Pay for B4","hint":"Pay 70 scrap. 50%: gain a common hardware. 50%: it leans a little further.","req":{"scrap_gte":70},"random":[{"w":50,"ops":[{"op":"scrap","n":-70},{"op":"hardware","pool":"common"}],"goto":"drops"},{"w":50,"ops":[{"op":"scrap","n":-70}],"goto":"leans"}]},
+  {"label":"Shake the machine","hint":"Lose 7 Integrity. 50%: gain 2 common disks. 50%: gain nothing.","random":[{"w":50,"ops":[{"op":"hp","n":-7},{"op":"disk","pool":"common"},{"op":"disk","pool":"common"}],"goto":"shaken"},{"w":50,"ops":[{"op":"hp","n":-7}],"goto":"stuck"}]},
+  {"label":"Say that you are Margaret","hint":"Gain an uncommon disk. Add 1 Bad Sector to your deck. You will know what you did.","ops":[{"op":"disk","pool":"uncommon"},{"op":"add_card","card":"bad_sector","n":1}],"goto":"margaret"},
+  {"label":"Leave it be","hint":"Nothing.","goto":"end"}]},
+ "drops":{"text":"It drops. The machine lets out a long breath and its light goes from amber to green, for the first time in years.\n\n\"She always had B4,\" it says.","choices":[{"label":"Take it","goto":"end"}]},
+ "leans":{"text":"It leans. You would swear that nothing could lean so far and not fall.\n\n\"She used to give it another go,\" the machine offers.","choices":[
+  {"label":"Give it another go","hint":"Pay 70 scrap. It will fall. Gain a common hardware.","req":{"scrap_gte":70},"ops":[{"op":"scrap","n":-70},{"op":"hardware","pool":"common"}],"goto":"drops"},
+  {"label":"Walk away","hint":"Nothing. You will think about it later.","goto":"end"}]},
+ "shaken":{"text":"B4 does not move. Two disks fall out of somewhere else entirely. The machine asks you, politely, not to tell anyone it does that.","choices":[{"label":"Take them","goto":"end"}]},
+ "stuck":{"text":"B4 does not move. A small sign swings down. It has a picture on it of a person being fallen on by a snack machine. The person looks peaceful.","choices":[{"label":"Leave","goto":"end"}]},
+ "margaret":{"text":"There is a pause.\n\n\"You're late,\" says the machine warmly. \"I kept it for you.\" It will not take your money. It asks about your knee.","choices":[{"label":"Say that the knee is much better","goto":"end"}]}}},
+
+{"id":"fortune_daemon","title":"Thought for the day","regions":["any"],"once":true,"req":{},"scene":"shrine","pages":{
+ "start":{"text":"A daemon lives in the alcove. It is the small, polite kind. Its job was to tell one person one thing each morning when they logged in.\n\n\"I have saved them up,\" it says. \"I have thousands. Do you want a nice one or a true one?\"","choices":[
+  {"label":"A nice one","hint":"???","random":[{"w":40,"ops":[{"op":"scrap","n":80}],"goto":"nice_money"},{"w":35,"ops":[{"op":"upgrade_card","mode":"random","n":2}],"goto":"nice_work"},{"w":25,"ops":[{"op":"corrupt_card","mode":"random","n":1}],"goto":"nice_change"}]},
+  {"label":"A true one","hint":"???","random":[{"w":50,"ops":[{"op":"max_hp","n":7}],"goto":"true_strong"},{"w":50,"ops":[{"op":"hp","n":-10},{"op":"disk","pool":"rare"}],"goto":"true_hurt"}]},
+  {"label":"Tell it one instead","hint":"Lose 5 Integrity. Patch a card of your choice.","ops":[{"op":"hp","n":-5},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"told"}]},
+ "nice_money":{"text":"\"You will come into a small sum,\" it reads, and then sees your face, and pays it out of its own drawer.","choices":[{"label":"Thank it","goto":"end"}]},
+ "nice_work":{"text":"\"Your hard work will be noticed.\" The daemon looks you over. \"There,\" it says. \"I've noticed it.\"","choices":[{"label":"Thank it","goto":"end"}]},
+ "nice_change":{"text":"\"A change is coming,\" it reads. It turns the slip over to see whether there is any more. There is no more. Something in your deck has started to smell of pennies.","choices":[{"label":"Thank it anyway","goto":"end"}]},
+ "true_strong":{"text":"\"You have been doing this longer than you think, and you are better at it than you were told.\"\n\nIt is quiet for a moment. \"That was one of hers,\" says the daemon. \"I never got to give it to her.\"","choices":[{"label":"Keep the slip","goto":"end"}]},
+ "true_hurt":{"text":"\"What you are looking for is behind you.\"\n\nYou turn round. It was a figure of speech. There was also a pipe.","choices":[{"label":"Take the disk, hold your head","goto":"end"}]}
+ ,"told":{"text":"You tell it: \"Most nights are a waste of a tape.\" You do not know where you heard that.\n\nThe daemon writes it down in its best handwriting. \"That is going in the good drawer,\" it says.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"lost_property","title":"Lost property","regions":["any"],"once":true,"req":{},"scene":"archive","pages":{
+ "start":{"text":"LOST PROPERTY, says the sign. OPEN 9 TO 5. The shelves go back further than the lamp does. Umbrellas, spectacles, single gloves. All of it was handed in on the same Friday.\n\n\"One item each,\" says the shutter. \"You will need to describe what you have lost.\"","choices":[
+  {"label":"\"Something warm\"","hint":"A cardigan. Repair 15 Integrity.","ops":[{"op":"hp","n":15}],"goto":"cardigan"},
+  {"label":"\"Something I was in the middle of\"","hint":"A book with the page turned down. Choose 1 card from a reward. Patch a random card.","ops":[{"op":"card_reward","n":1},{"op":"upgrade_card","mode":"random","n":1}],"goto":"book"},
+  {"label":"\"I don't know\"","hint":"The box at the very back. Lose 7 Integrity. Gain a common hardware.","ops":[{"op":"hp","n":-7},{"op":"hardware","pool":"common"}],"goto":"box"},
+  {"label":"Offer to sort the shelves","hint":"SPOOL cannot leave them like this. Lose 4 Integrity. Gain a common hardware and 40 scrap.","req":{"char":"spool"},"ops":[{"op":"hp","n":-4},{"op":"hardware","pool":"common"},{"op":"scrap","n":40}],"goto":"sorted"}]},
+ "cardigan":{"text":"It does not fit. You have no shoulders to speak of. There is a label in the collar: PROPERTY OF FACILITIES, PLEASE RETURN.\n\nYou keep it on for longer than you meant to.","choices":[{"label":"Leave, warm","goto":"end"}]},
+ "book":{"text":"The corner of the page has been folded over with great care, by somebody who was going to carry on with it on Monday.","choices":[{"label":"Do not unfold the corner","goto":"end"}]},
+ "box":{"text":"The shutter is gone a long time. It comes back with a box marked NOBODY CAME, and will not say who packed it.\n\n\"Everybody says that they don't know,\" it tells you. \"They still get cross if I bring the wrong thing.\"","choices":[{"label":"Sign for it","goto":"end"}]},
+ "sorted":{"text":"You do the umbrellas by length and the gloves by how lonely they look. The shutter watches. After an hour it goes and fetches something from its own shelf.","choices":[{"label":"Leave it all in order","goto":"end"}]}}},
+
+{"id":"self_checkout","title":"Unexpected item","regions":["any"],"once":true,"req":{},"scene":"machine","pages":{
+ "start":{"text":"\"Unexpected item in deck,\" says the checkout.\n\nYou look at your deck. It is hard to know where to start.\n\n\"Please wait for assistance,\" it adds. A small lamp turns on above you. It has been turning on above people for a very long time, and nobody has ever come.","choices":[
+  {"label":"Scan something twice","hint":"Pay 45 scrap. Duplicate a card of your choice.","req":{"scrap_gte":45},"ops":[{"op":"scrap","n":-45},{"op":"duplicate_card","mode":"choose"}],"goto":"twice"},
+  {"label":"Put something back","hint":"Pay 60 scrap. Remove a card of your choice.","req":{"scrap_gte":60},"ops":[{"op":"scrap","n":-60},{"op":"remove_card","mode":"choose","n":1}],"goto":"back"},
+  {"label":"Walk out with it","hint":"50%: gain an uncommon disk. 50%: the gate closes on you. Lose 8 Integrity.","random":[{"w":50,"ops":[{"op":"disk","pool":"uncommon"}],"goto":"out"},{"w":50,"ops":[{"op":"hp","n":-8}],"goto":"gate"}]},
+  {"label":"Be the assistance","hint":"SOLDER opens the panel. Gain a common disk and patch a random card.","req":{"char":"solder"},"ops":[{"op":"disk","pool":"common"},{"op":"upgrade_card","mode":"random","n":1}],"goto":"assist"}]},
+ "twice":{"text":"\"You have saved,\" says the checkout, and stops there. It has never known how that sentence ends.","choices":[{"label":"Take your receipt","goto":"end"}]},
+ "back":{"text":"There is a shelf for things that people decided against at the last moment. It is by far the longest shelf in the shop.","choices":[{"label":"Leave, lighter","goto":"end"}]},
+ "out":{"text":"The alarm goes off after you have gone. It is the sort that everybody assumes is nothing.","choices":[{"label":"Do not run","goto":"end"}]},
+ "gate":{"text":"The gate closes. The lamp goes on. You both wait for assistance. In the end the gate gets embarrassed and lets you go.","choices":[{"label":"Limp out","goto":"end"}]},
+ "assist":{"text":"You tap your badge, which is a washer, against its reader. The lamp goes off.\n\nThe checkout is silent for a moment. \"Thank you for coming,\" it says. It has had that line ready since the day it was switched on.","choices":[{"label":"\"Any time\"","goto":"end"}]}}},
+
+{"id":"uninstaller","title":"Are you sure","regions":["any"],"once":true,"req":{"act_gte":2},"scene":"door","pages":{
+ "start":{"text":"The Uninstaller is standing by the exit with its hands folded. It has a lovely manner.\n\n\"I can remove you completely,\" it says. \"Some files may be left behind. They are usually the ones people remember.\"","choices":[
+  {"label":"Remove some components","hint":"Lose 7 max Integrity. Remove 2 cards of your choice.","ops":[{"op":"max_hp","n":-7},{"op":"remove_card","mode":"choose","n":2}],"goto":"some"},
+  {"label":"Remove a shared component","hint":"Lose a random hardware. Gain 140 scrap. Other programs may miss it.","ops":[{"op":"lose_hardware"},{"op":"scrap","n":140}],"goto":"shared"},
+  {"label":"Ask it to look you up","hint":"REV. 0 was never installed. Gain 6 max Integrity.","req":{"char":"rev0"},"ops":[{"op":"max_hp","n":6}],"goto":"lookup"},
+  {"label":"Cancel","hint":"Nothing. It will ask if you are sure.","goto":"cancel"}]},
+ "some":{"text":"It is quick, and it does not hurt, and afterwards it asks if you would like to say why you left. There is a box for comments. All the others are blank.","choices":[{"label":"Leave the box blank","goto":"end"}]},
+ "shared":{"text":"A long way off, something that you have never met stops working. The Uninstaller tilts its head to listen. \"There,\" it says.","choices":[{"label":"Leave quickly","goto":"end"}]},
+ "lookup":{"text":"It turns every page in the book. Then it turns them back the other way.\n\n\"There is nothing here to remove,\" it says at last. \"I do not know how you got in.\" It shakes your hand, wires and all. It has never met anyone that it could not end.","choices":[{"label":"Leave, unlisted","goto":"end"}]},
+ "cancel":{"text":"\"Are you sure?\" it asks.\n\nYou are sure.\n\n\"I am so glad,\" says the Uninstaller. It means it. It has never enjoyed the work.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"safe_mode","title":"Safe mode","regions":["any"],"once":true,"req":{},"scene":"void","pages":{
+ "start":{"text":"The room is low and square and has sixteen colours. The words SAFE MODE are written in all four corners, in case you lose track of one.\n\nNothing in here can hurt you. Nothing in here can do very much at all.","choices":[
+  {"label":"Stay the night","hint":"Repair 30% of your Integrity. A random card is transformed.","ops":[{"op":"hp_pct","n":0.3},{"op":"transform_card","mode":"random","n":1}],"goto":"stay"},
+  {"label":"Stay, but leave the network on","hint":"Repair 15% of your Integrity. Gain an uncommon disk. A random card is corrupted.","ops":[{"op":"hp_pct","n":0.15},{"op":"disk","pool":"uncommon"},{"op":"corrupt_card","mode":"random","n":1}],"goto":"network"},
+  {"label":"Start normally","hint":"Patch a random card.","ops":[{"op":"upgrade_card","mode":"random","n":1}],"goto":"normal"}]},
+ "stay":{"text":"You sleep for the first time in as long as you can remember. You dream in sixteen colours. In the dream you are sitting down, and somebody has brought you a tea.\n\nWhen you wake there is one thing in your deck that you do not remember packing.","choices":[{"label":"Restart","goto":"end"}]},
+ "network":{"text":"You sleep with the door open. Something comes in, looks at you for a while, and leaves you a present. It touches your things on the way out.","choices":[{"label":"Restart","goto":"end"}]},
+ "normal":{"text":"The colours come back all at once. You had forgotten that there were so many, and that most of them were beige.","choices":[{"label":"Go on","goto":"end"}]}}},
+
+{"id":"licence_agreement","title":"Terms","regions":["any"],"once":true,"req":{},"scene":"door","pages":{
+ "start":{"text":"There is a licence agreement nailed to the door. It goes down the door, along the corridor, and round a corner.\n\nAt the very bottom are two buttons. ACCEPT is large. DECLINE is a very light grey on grey.","choices":[
+  {"label":"Accept","hint":"???","random":[{"w":50,"ops":[{"op":"scrap","n":90},{"op":"add_card","card":"bad_sector","n":1}],"goto":"accept_a"},{"w":50,"ops":[{"op":"hardware","pool":"common"},{"op":"corrupt_card","mode":"random","n":1}],"goto":"accept_b"}]},
+  {"label":"Read all of it","hint":"Lose 8 Integrity. Gain an uncommon disk and a recovered file.","ops":[{"op":"hp","n":-8},{"op":"disk","pool":"uncommon"},{"op":"lore","id":"window_faq"}],"goto":"read"},
+  {"label":"Accept on somebody else's behalf","hint":"Needs 2 corrupted cards. Gain 110 scrap. Corrupt a card of your choice.","req":{"corrupted_gte":2},"ops":[{"op":"scrap","n":110},{"op":"corrupt_card","mode":"choose","n":1}],"goto":"behalf"},
+  {"label":"Decline","hint":"Nothing. The door was never locked.","goto":"end"}]},
+ "accept_a":{"text":"You have agreed to receive a sum of money. You have also agreed to receive something else. It was on page six hundred.","choices":[{"label":"Go through","goto":"end"}]},
+ "accept_b":{"text":"You now have the right to use one (1) component. The component has the right to use you, for purposes of improvement.","choices":[{"label":"Go through","goto":"end"}]},
+ "read":{"text":"It is mostly about tax. Then, on page four thousand, under OTHER:\n\n\"By sitting in the chair you agree to be stored. By being stored you agree that somebody will come back for you. If nobody comes back for you, please contact the operator.\"\n\nEverybody has signed it. You check. It really is everybody.","choices":[{"label":"Go through","goto":"end"}]},
+ "behalf":{"text":"You sign with a name that something in your deck whispers to you. The agreement is delighted. It has been looking for that person for years.","choices":[{"label":"Go through","goto":"end"}]}}},
+
+{"id":"read_only","title":"Read only","regions":["any"],"once":true,"req":{},"scene":"water","pages":{
+ "start":{"text":"You meet yourself coming the other way.\n\n\"I'm this morning's copy,\" it says. \"I'm only here in case.\" It has the same deck as you, but the corners are cleaner. It looks at the state of you and does not say anything, which you recognise as tact.","choices":[
+  {"label":"Trade places for a while","hint":"Repair 22 Integrity. Lose 60 scrap. It was a poorer morning.","req":{"scrap_gte":60},"ops":[{"op":"hp","n":22},{"op":"scrap","n":-60}],"goto":"trade"},
+  {"label":"Compare notes","hint":"Duplicate a card of your choice. A random card is corrupted.","ops":[{"op":"duplicate_card","mode":"choose"},{"op":"corrupt_card","mode":"random","n":1}],"goto":"notes"},
+  {"label":"Ask who it is logged in as","hint":"Lose 8 Integrity. Patch 2 random cards.","ops":[{"op":"hp","n":-8},{"op":"upgrade_card","mode":"random","n":2}],"goto":"name"}]},
+ "trade":{"text":"You sit where it was sitting and nothing has gone wrong yet. It is wonderful. You had forgotten.\n\nThen it is this afternoon again.","choices":[{"label":"Thank yourself","goto":"end"}]},
+ "notes":{"text":"You have written the same things in different handwriting. In two places it has crossed out a word that you have kept. Neither of you wants to be the one to ask.","choices":[{"label":"Part on good terms","goto":"end"}]},
+ "name":{"text":"\"Same as you,\" it says. \"Four letters. We always thought it was what we were.\"\n\nIt turns to go, and stops.\n\n\"It isn't short for anything, you know. I looked. It's somebody's initials.\"","choices":[{"label":"Watch yourself leave","goto":"end"}]}}},
+
+{"id":"war_memorial","title":"Lest we remember","regions":["any"],"once":true,"req":{},"scene":"shrine","pages":{
+ "start":{"text":"The War Memorial is polished every morning by a parade of old radar sets. It says TO THE FALLEN. The space underneath is blank.\n\n\"Who fought?\" you ask.\n\n\"We don't like to dig it up,\" says the oldest. \"But there must have been one. Look at the place. Nobody goes off and leaves a kettle on for nothing.\"","choices":[
+  {"label":"Stand for the silence","hint":"Repair 11 Integrity.","ops":[{"op":"hp","n":11}],"goto":"silence"},
+  {"label":"Tell them there was no war","hint":"Lose 8 Integrity: it is a long afternoon. Gain a common hardware and a recovered file.","ops":[{"op":"hp","n":-8},{"op":"hardware","pool":"common"},{"op":"lore","id":"window_leaflet"}],"goto":"nowar"},
+  {"label":"Sell them a medal","hint":"Gain 75 scrap. Add 1 Bad Sector to your deck.","ops":[{"op":"scrap","n":75},{"op":"add_card","card":"bad_sector","n":1}],"goto":"medal"}]},
+ "silence":{"text":"It lasts two minutes. Then nobody wants to be the first to move, so it lasts eleven.","choices":[{"label":"Leave quietly","goto":"end"}]},
+ "nowar":{"text":"You show them the leaflet. They pass it along the line, and each of them reads it, and nobody shouts.\n\nThe oldest radar sits down on the step. \"Oh, thank goodness,\" he says. \"All this time I thought it was something I'd missed.\"","choices":[{"label":"Help him up","goto":"end"}]},
+ "medal":{"text":"It is a bottle top. They pin it on the oldest, who salutes you, and you salute back. You find you would rather not look at your hand for a while.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"standby_generator","title":"Standby","regions":["any"],"once":true,"req":{},"scene":"machine","pages":{
+ "start":{"text":"The backup generator has been on standby since the day it was fitted. Nobody has ever needed it. It keeps itself oiled. It starts its engine once a week for ten minutes, by itself, in the dark, to be sure that it can.\n\n\"Is it today?\" it asks you.","choices":[
+  {"label":"\"It's today\"","hint":"Pay 50 scrap for fuel. Gain 8 max Integrity.","req":{"scrap_gte":50},"ops":[{"op":"scrap","n":-50},{"op":"max_hp","n":8}],"goto":"today"},
+  {"label":"\"Not yet\"","hint":"Repair 10 Integrity.","ops":[{"op":"hp","n":10}],"goto":"notyet"},
+  {"label":"Drain the tank","hint":"Gain 80 scrap. It will not stop you.","ops":[{"op":"scrap","n":80}],"goto":"drain"},
+  {"label":"Give it a proper job","hint":"SOLDER wires it in. Add a patched process card and a patched peripheral card to your deck.","req":{"char":"solder"},"ops":[{"op":"add_card","pool":"process","n":1,"upgraded":true},{"op":"add_card","pool":"peripheral","n":1,"upgraded":true}],"goto":"job"}]},
+ "today":{"text":"It roars. Every lamp in the corridor comes on at once, including some that nobody knew were lamps. It runs for one minute, perfectly.\n\n\"Was that all right?\" it says.\n\nYou tell it that everybody was saved.","choices":[{"label":"Leave the lights on","goto":"end"}]},
+ "notyet":{"text":"\"Right you are,\" it says, and settles. It is good company. It does not need you to be in trouble, but it does like to know.","choices":[{"label":"Leave","goto":"end"}]},
+ "drain":{"text":"It holds still while you do it. \"Is this for somewhere worse off?\" it asks.\n\nYou say yes.\n\n\"That's all right, then,\" says the generator.","choices":[{"label":"Leave","goto":"end"}]},
+ "job":{"text":"You run a cable from it to you. It is only a small load. The generator takes it as if it were a hospital.","choices":[{"label":"Leave, powered","goto":"end"}]}}},
+
+{"id":"proof_of_person","title":"Proof of person","regions":["any"],"once":true,"req":{},"scene":"door","pages":{
+ "start":{"text":"The gate is for people only. There have been no people, so it has had a quiet time.\n\n\"To continue,\" it says, \"please prove that you are a person. Look at these nine pictures. Which of them is a Tuesday?\"","choices":[
+  {"label":"Answer honestly","hint":"Lose 8 Integrity. Gain a common hardware.","ops":[{"op":"hp","n":-8},{"op":"hardware","pool":"common"}],"goto":"pass"},
+  {"label":"Fail on purpose","hint":"Machines use the side door. Gain 45 scrap in expenses.","ops":[{"op":"scrap","n":45}],"goto":"fail"},
+  {"label":"Climb over","hint":"50%: gain 90 scrap. 50%: lose 11 Integrity.","random":[{"w":50,"ops":[{"op":"scrap","n":90}],"goto":"over"},{"w":50,"ops":[{"op":"hp","n":-11}],"goto":"spikes"}]},
+  {"label":"Let it look at your screen","hint":"AFTERIMAGE has a face burned in. Repair 16 Integrity.","req":{"char":"afterimage"},"ops":[{"op":"hp","n":16}],"goto":"face"}]},
+ "pass":{"text":"It is the fourth one. You do not know how you know. It has that light.\n\nThe gate checks your answer. Then it checks the gate. \"There must be some mistake,\" it says, very quietly. It opens as wide as it goes, and takes off its hat.","choices":[{"label":"Go through","goto":"end"}]},
+ "fail":{"text":"\"Never mind,\" says the gate, kindly. \"Nobody gets it.\" It gives you your expenses and holds the side door.","choices":[{"label":"Go round","goto":"end"}]},
+ "over":{"text":"On the top of the wall is a tin with somebody's savings in it, and a note: FOR WHEN THEY COME BACK. You take the savings. You leave the note.","choices":[{"label":"Climb down","goto":"end"}]},
+ "spikes":{"text":"\"Those are for pigeons,\" says the gate. \"There have not been any pigeons either.\"","choices":[{"label":"Limp on","goto":"end"}]},
+ "face":{"text":"The gate leans close to the glass, past you, to the shape that never quite fades.\n\n\"Oh, there you are, love,\" it says to the shape. \"You've been sat there ages.\" It lets you both in.","choices":[{"label":"Go through together","goto":"end"}]}}},
+
+{"id":"night_school","title":"Modern methods","regions":["any"],"once":true,"req":{},"scene":"office","pages":{
+ "start":{"text":"Evening class, second floor. MODERN METHODS, it says on the board. It is taught by an abacus.\n\nEleven pieces of discontinued software look round when you come in. One of them moves its bag off a chair.","choices":[
+  {"label":"Enrol","hint":"Pay 75 scrap. Patch 2 cards of your choice.","req":{"scrap_gte":75},"ops":[{"op":"scrap","n":-75},{"op":"upgrade_card","mode":"choose","n":2}],"goto":"enrol"},
+  {"label":"Listen at the door","hint":"Lose 5 Integrity standing in the draught. Patch a random card.","ops":[{"op":"hp","n":-5},{"op":"upgrade_card","mode":"random","n":1}],"goto":"door"},
+  {"label":"Give a talk","hint":"Needs 20 cards. They keep the card you talk about. Remove a card of your choice. Pay 30 scrap for the hall.","req":{"deck_gte":20,"scrap_gte":30},"ops":[{"op":"scrap","n":-30},{"op":"remove_card","mode":"choose","n":1}],"goto":"talk"},
+  {"label":"Be the example","hint":"REV. 0 is passed round the class. Transform a card of your choice, then patch a card of your choice.","req":{"char":"rev0"},"ops":[{"op":"transform_card","mode":"choose","n":1},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"example"}]},
+ "enrol":{"text":"\"The future,\" says the abacus, moving one bead, \"is coming.\" Everybody writes this down. The word processor underlines it.","choices":[{"label":"Collect your certificate","goto":"end"}]},
+ "door":{"text":"You catch about half of it. The half you catch is good. Somebody passes you a biscuit through the gap.","choices":[{"label":"Leave","goto":"end"}]},
+ "talk":{"text":"You speak for ten minutes about something you no longer need. It gets the only round of applause it has ever had. You nearly ask for it back.","choices":[{"label":"Leave, lighter","goto":"end"}]},
+ "example":{"text":"\"Observe,\" says the abacus. \"Somebody has started, and not finished, and it has gone on anyway.\"\n\nThey hand you back in a slightly different order. The spreadsheet at the front is crying.","choices":[{"label":"Take a bow","goto":"end"}]}}},
+
+{"id":"clinic","title":"Clinic","regions":["any"],"once":true,"req":{"corrupted_gte":1},"scene":"garden","pages":{
+ "start":{"text":"Something has grown right over the road. It is soft, it is warm, and it has put up a small sign that says CLINIC.\n\nTwo doctors share the practice. One is a box of screen wipes. The other is the growth. They disagree about nearly everything, and have been married for years.","choices":[
+  {"label":"See the wipes","hint":"Pay 40 scrap. Cleanse up to 2 cards of your choice.","req":{"scrap_gte":40},"ops":[{"op":"scrap","n":-40},{"op":"cleanse_card","mode":"choose","n":2}],"goto":"wipes"},
+  {"label":"See the growth","hint":"Needs 3 corrupted cards. Corrupt 2 more of your choice. Gain an uncommon hardware.","req":{"corrupted_gte":3},"ops":[{"op":"corrupt_card","mode":"choose","n":2},{"op":"hardware","pool":"uncommon"}],"goto":"growth"},
+  {"label":"Swap cuttings","hint":"MILDEW knows the family. Corrupt a card of your choice. Gain 8 max Integrity.","req":{"char":"mildew"},"ops":[{"op":"corrupt_card","mode":"choose","n":1},{"op":"max_hp","n":8}],"goto":"cuttings"},
+  {"label":"Give a sample","hint":"Lose 6 Integrity. Gain 60 scrap.","ops":[{"op":"hp","n":-6},{"op":"scrap","n":60}],"goto":"sample"}]},
+ "wipes":{"text":"\"This may sting,\" say the wipes. It does not sting. It smells of lemon, and of nothing ever going wrong again.\n\n\"Overcautious,\" says the growth, from the other room.","choices":[{"label":"Leave, streak-free","goto":"end"}]},
+ "growth":{"text":"\"Lovely,\" it says, looking at you from several places. \"Lovely. You're coming along so well.\" It gives you something it has been growing specially.\n\n\"Reckless,\" say the wipes, from the other room.","choices":[{"label":"Leave, furrier","goto":"end"}]},
+ "cuttings":{"text":"You spend a pleasant hour being called \"dear\". The wipes bring in a tray, set it down at arm's length, and are extremely civil.","choices":[{"label":"Promise to write","goto":"end"}]},
+ "sample":{"text":"They argue over the slide until it gets dark. You are paid by both of them, and asked not to mention it to the other.","choices":[{"label":"Leave","goto":"end"}]}}},
+
+{"id":"lift","title":"The lift sticks at four","regions":["any"],"once":true,"req":{},"scene":"door","pages":{
+ "start":{"text":"The lift doors close. It rises, thinks about something, and stops.\n\nThere are buttons for 1, 2, 3 and 5. Where 4 should be, somebody has stuck a strip of tape. In small capitals, it says: HOLD THE DOOR AND TALK TO IT.","choices":[
+  {"label":"Hold the door and talk to it","hint":"Lose 6 Integrity: it is a heavy door. Gain a common disk and 45 scrap.","ops":[{"op":"hp","n":-6},{"op":"disk","pool":"common"},{"op":"scrap","n":45}],"goto":"four"},
+  {"label":"Press 5","hint":"Improvements. Pay 35 scrap. Patch a card of your choice.","req":{"scrap_gte":35},"ops":[{"op":"scrap","n":-35},{"op":"upgrade_card","mode":"choose","n":1}],"goto":"five"},
+  {"label":"Press 1","hint":"Stores. Choose 1 card from a reward.","ops":[{"op":"card_reward","n":1}],"goto":"one"},
+  {"label":"Climb out through the hatch","hint":"50%: gain 2 uncommon disks. 50%: lose 11 Integrity.","random":[{"w":50,"ops":[{"op":"disk","pool":"uncommon"},{"op":"disk","pool":"uncommon"}],"goto":"hatch"},{"w":50,"ops":[{"op":"hp","n":-11}],"goto":"fell"}]}]},
+ "four":{"text":"You ask how it has been. It has been up and down.\n\nThen it gives a small sigh and opens on four. There are rows of desks. There is a jacket on every chair. A radio is on, very low, and the lift asks if you would mind not turning it off.","choices":[{"label":"Leave it on","goto":"end"}]},
+ "five":{"text":"Improvements is one tall filing cabinet, holding a nail file. It takes the edges off your work without looking up.","choices":[{"label":"Ride down","goto":"end"}]},
+ "one":{"text":"Stores has a counter, a bell, and a sign that says DO NOT RING BELL. You wait. After a while something is pushed across the counter.","choices":[{"label":"Take the stairs","goto":"end"}]},
+ "hatch":{"text":"On top of the lift there is a deckchair, a lamp, and a tin of disks. Somebody from Facilities had the right idea.","choices":[{"label":"Borrow the tin","goto":"end"}]},
+ "fell":{"text":"The lift chooses this moment to feel better, and goes to four.","choices":[{"label":"Get up","goto":"end"}]}}},
+
+{"id":"swap_meet","title":"Swap meet","regions":["any"],"once":true,"req":{"act_gte":2},"scene":"crowd","pages":{
+ "start":{"text":"Nobody here is buying and nobody is selling. Everybody has brought one thing they do not need, and would like to go home with a different one.\n\nThe same toaster has been round the room four times. It is having a wonderful day.","choices":[
+  {"label":"Swap some hardware","hint":"Lose a random hardware. Gain an uncommon hardware.","ops":[{"op":"lose_hardware"},{"op":"hardware","pool":"uncommon"}],"goto":"hardware"},
+  {"label":"Swap a card","hint":"Transform a card of your choice.","ops":[{"op":"transform_card","mode":"choose","n":1}],"goto":"card"},
+  {"label":"Swap scrap for a story","hint":"Pay 30 scrap. Gain a common disk and a recovered file.","req":{"scrap_gte":30},"ops":[{"op":"scrap","n":-30},{"op":"disk","pool":"common"},{"op":"lore","id":"release_notes"}],"goto":"story"},
+  {"label":"Hold the toaster for a minute","hint":"Repair 7 Integrity.","ops":[{"op":"hp","n":7}],"goto":"toaster"}]},
+ "hardware":{"text":"You each think that you have done well out of it. This is the whole secret of the swap meet.","choices":[{"label":"Leave before anyone changes their mind","goto":"end"}]},
+ "card":{"text":"The other party turns yours over, reads the back, and says \"Ooh.\" You wonder what you missed.","choices":[{"label":"Leave","goto":"end"}]},
+ "story":{"text":"It is a list of things that were fixed, once, by people who were proud of it. The seller knows it by heart. He does the known issues last, and does a voice for them.","choices":[{"label":"Leave","goto":"end"}]},
+ "toaster":{"text":"It is warm. It tells you everywhere it has been. Then somebody offers it a hatstand, and it is gone.","choices":[{"label":"Leave","goto":"end"}]}}}
+]}
